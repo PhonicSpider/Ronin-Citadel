@@ -437,6 +437,7 @@
   let _pendingConfirm   = null;
   let _deletePending    = null;
   let _initialMachSlug  = null;
+  let _openAddOnLoad    = false;
 
   // ── Init ──────────────────────────────────────────────────────────────────
   initShell('servers', async function (user, orgSlug) {
@@ -447,10 +448,20 @@
       document.getElementById('navSettings').href  = '/' + orgSlug + '/settings';
     }
     bindEvents();
-    const { param: machSlug } = Router.parse();
-    _initialMachSlug = machSlug ?? null;
+    // The spider web sends people here with a hash: #add (new machine) or
+    // #tokens/{machine} (that machine's agent tokens).
+    const intent = readIntent();
+    _initialMachSlug = intent.machine;
+    _openAddOnLoad   = intent.add;
     await loadOrgs(orgSlug);
   });
+
+  function readIntent() {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash === 'add') return { add: true, machine: null };
+    const m = /^tokens\/([^/]+)$/.exec(hash);
+    return { add: false, machine: m ? decodeURIComponent(m[1]) : null };
+  }
 
   function bindEvents() {
     document.getElementById('addMachineBtn').addEventListener('click', openNewMachineModal);
@@ -525,11 +536,18 @@
     const org = _orgs.find(o => o.id === orgId);
     _orgRole  = org?.role ?? 'viewer';
 
-    const canManage = _orgRole === 'admin' || _orgRole === 'owner';
+    // Setting up machines (adding one, agent tokens) is the owner's job.
+    const canManage = _orgRole === 'owner';
     document.getElementById('addMachineBtn').disabled = !canManage;
 
     clearMachineDetail();
     await loadMachines(orgId);
+
+    if (_openAddOnLoad) {
+      _openAddOnLoad = false;
+      if (canManage) openNewMachineModal();
+      else showPageAlert('error', 'Only the organization owner can add a machine.');
+    }
   }
 
   // ── Machines ──────────────────────────────────────────────────────────────
@@ -597,7 +615,7 @@
 
     if (updateUrl && m?.slug) {
       const org = _orgs.find(o => o.id === _selectedOrgId);
-      if (org) Router.push('/' + org.slug + '/machines/' + m.slug);
+      if (org) Router.push('/' + org.slug + '/machine-setup#tokens/' + encodeURIComponent(m.slug));
     }
 
     const [mRes, tokRes, srvRes] = await Promise.all([
@@ -626,7 +644,7 @@
 
   function renderMachineDetail() {
     const { id, name, description, status, tokens, servers } = _selectedMachine;
-    const canManage    = _orgRole === 'admin' || _orgRole === 'owner';
+    const canManage    = _orgRole === 'owner';
     const online       = status?.toLowerCase() === 'online';
     const activeTokens = tokens.filter(t => !t.revoked);
 
@@ -963,7 +981,7 @@
 
   // ── Browser back/forward ──────────────────────────────────────────────────
   window.addEventListener('popstate', async () => {
-    const { param: machSlug } = Router.parse();
+    const { machine: machSlug } = readIntent();
     if (machSlug) {
       const m = _machines.find(x => x.slug === machSlug);
       if (m) await selectMachine(m.id, { updateUrl: false });

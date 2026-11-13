@@ -16,7 +16,8 @@
   'use strict';
 
   // ── Shared context ──────────────────────────────────────────────────────────
-  const ctx = { orgSlug: null, orgId: null, role: 'viewer', machine: null };
+  // orgs and machines feed the spider web's data-driven levels (Change Org, Machines).
+  const ctx = { orgSlug: null, orgId: null, role: 'viewer', machine: null, orgs: [], machines: [] };
 
   function escHtml(s) {
     return String(s)
@@ -43,18 +44,15 @@
   // ── Boot ─────────────────────────────────────────────────────────────────────
   initShell('dashboard', async function (user, orgSlug) {
     ctx.orgSlug = orgSlug || null;
-
-    if (orgSlug) {
-      document.getElementById('navOrgs').href     = '/' + orgSlug + '/orgs';
-      document.getElementById('navMachines').href = '/' + orgSlug + '/machines';
-      document.getElementById('navSettings').href = '/' + orgSlug + '/settings';
-    }
+    setNavLinks();
 
     // Resolve the user's role for the *selected* org. Role is per-org, so we read
     // it from the org list (each row carries the caller's membership role).
     ctx.role = await resolveOrgRole(orgSlug, user);
+    await loadMachines();
+    setNavLinks();
 
-    // Start the spider web with the resolved role (filters gated branches).
+    // Start the spider web with the resolved role (dims the nodes it can't use).
     if (typeof webInit === 'function') webInit(ctx.role);
 
     if (RC.DEV_MODE) {
@@ -82,13 +80,56 @@
       const org = wanted
         ? data.orgs.find(o => o.slug === wanted)
         : data.orgs[0];
+      ctx.orgs = data.orgs;
       if (org) {
         ctx.orgId = org.id;
+        ctx.orgSlug = org.slug;
         ctx._defaultMachineSlug = org.default_machine_slug || null;
         return org.role || 'viewer';
       }
     } catch { /* fall through */ }
     return 'viewer';
+  }
+
+  // Sidebar links follow the selected org. /dashboard stands in until one is known.
+  function setNavLinks() {
+    const slug = ctx.orgSlug || 'dashboard';
+    const set = (id, path) => { const a = document.getElementById(id); if (a) a.href = '/' + slug + path; };
+    set('navOrgs', '/orgs');
+    set('navMachines', '/machines');
+    set('navSettings', '/settings');
+  }
+
+  // Machines of the selected org, for the web's Machines level. A failure leaves the
+  // list empty; the web then shows only what it can (Add Machine for an owner).
+  async function loadMachines() {
+    ctx.machines = [];
+    if (RC.DEV_MODE || !ctx.orgId) return;
+    try {
+      const res  = await RC.apiFetch(`/api/machines?orgId=${ctx.orgId}`);
+      const data = await res.json();
+      if (res.ok) ctx.machines = data.machines ?? [];
+    } catch { /* leave empty */ }
+  }
+
+  function setMachine(machine) {
+    ctx.machine = machine ? { id: machine.id, slug: machine.slug, name: machine.name } : null;
+  }
+
+  // Switch to another organization: role, machines and links follow it. The web
+  // redraws Home afterwards.
+  async function switchOrg(slug) {
+    const org = ctx.orgs.find(o => o.slug === slug);
+    if (!org) throw new Error('Organization not found.');
+    ctx.orgId = org.id;
+    ctx.orgSlug = org.slug;
+    ctx.role = org.role || 'viewer';
+    ctx._defaultMachineSlug = org.default_machine_slug || null;
+    setMachine(null);
+    closeFirewall();
+    await loadMachines();
+    setNavLinks();
+    if (typeof window.webSetRole === 'function') window.webSetRole(ctx.role);
   }
 
   // ── Sidebar servers ───────────────────────────────────────────────────────────
@@ -151,8 +192,7 @@
     if (!chosen) chosen = await pickMachine(machines);
     if (!chosen) return null;
 
-    ctx.machine = { id: chosen.id, slug: chosen.slug, name: chosen.name };
-    if (typeof window.RC_setSelectedMachine === 'function') window.RC_setSelectedMachine(ctx.machine);
+    setMachine(chosen);
     return ctx.machine;
   }
 
@@ -351,7 +391,12 @@
   }
 
   // Expose the controller for spiderweb.js's action dispatcher.
-  window.RC_dashboard = { ensureMachine, openFirewall, closeFirewall, refreshFirewall, rsmStatus, rsmRestart, openConsole };
+  window.RC_dashboard = {
+    ensureMachine, openFirewall, closeFirewall, refreshFirewall, rsmStatus, rsmRestart, openConsole,
+    // data for the spider web
+    orgSlug: () => ctx.orgSlug, orgs: () => ctx.orgs, machines: () => ctx.machines, machine: () => ctx.machine,
+    setMachine, switchOrg,
+  };
 
   // ── Change-password modal ──────────────────────────────────────────────────────
   function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }

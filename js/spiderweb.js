@@ -42,6 +42,7 @@ const CFG = {
   nodeFill:         '#040c0d',
   nodeStrokeWidth:  2,
   nodeDefaultColor: '#00e5ff',
+  nodeLockedColor:  '#5a5a5a',   // nodes the user's role cannot use (still shown, click explains why)
   innerDotR:        3,
   innerDotOpacity:  0.65,
 
@@ -141,19 +142,38 @@ _reducedMotionMQ.addEventListener('change', e => {
 });
 
 // ── Role gating ────────────────────────────────────────────────────────────────
-// Mirrors the backend hierarchy (backend/src/routes/*). Client-side filtering is
-// a UX convenience only — the backend independently enforces every gated action.
+// Mirrors the backend hierarchy (backend/src/routes/*). Every node is always
+// drawn; one the user's role cannot use is dimmed and explains itself when
+// clicked. This is display only: the backend independently enforces every action.
 const ROLE_HIERARCHY = ['viewer', 'community_admin', 'admin', 'owner'];
+const ROLE_LABEL = { viewer: 'viewer', community_admin: 'moderator', admin: 'admin', owner: 'owner' };
 let _userRole = 'viewer'; // set by webInit() from the selected org's membership role
 function _roleIndex(role) {
   const i = ROLE_HIERARCHY.indexOf(role ?? 'viewer');
   return i === -1 ? 0 : i;
 }
+function _hasRole(minRole) {
+  return !minRole || _roleIndex(_userRole) >= _roleIndex(minRole);
+}
+function _lockedMessage(node) {
+  return `${node.label} needs the ${ROLE_LABEL[node.minRole]} role or higher. Your role here is ${ROLE_LABEL[_userRole]}.`;
+}
 
-// ── Selected machine context ────────────────────────────────────────────────────
-// Machine-level sections (firewall, system) act on a specific machine. The
-// dashboard resolves it lazily via window.RC_dashboard.ensureMachine().
-let _selectedMachine = null; // { id, slug, name } | null
+// ── Dashboard context ───────────────────────────────────────────────────────────
+// dashboard.js owns the data (orgs, machines, the selected machine) and exposes it
+// on window.RC_dashboard. Levels are built from it each time they are drawn.
+const _dash = () => window.RC_dashboard || null;
+const _orgSlug  = () => _dash()?.orgSlug?.() || (typeof Router !== 'undefined' ? Router.parse().orgSlug : null) || 'dashboard';
+const _machine  = () => _dash()?.machine?.() || null;
+const _machines = () => _dash()?.machines?.() || [];
+const _orgs     = () => _dash()?.orgs?.() || [];
+
+// With a single machine most people do not need a list to pick from, so Machines
+// opens it directly. Owners always get the list: Add Machine lives there.
+const SKIP_MACHINE_LIST_WHEN_SINGLE = true;
+function _skipMachineList() {
+  return SKIP_MACHINE_LIST_WHEN_SINGLE && _machines().length === 1 && _userRole !== 'owner';
+}
 
 function computeDims() {
   const W = svg.clientWidth  || svg.parentElement.clientWidth  || 900;
@@ -163,147 +183,202 @@ function computeDims() {
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
-// LEVEL DEFINITIONS
+// LEVEL DEFINITIONS  (design: Ronin_Vault/Projects/Citadel Web Navigation.md)
 // Node flags:
-//   isBack  — navigates up the navStack
-//   isNav   — immediately loads page (href required)
-//   isModal — opens an inline modal on dashboard.html (modalId required)
-//   isAction — shows the confirm/deny action panel
-//   isLeaf  — pulses but has no sub-level
+//   isBack    — navigates up the navStack
+//   isNav     — loads a page; href may contain {org} and {machine}
+//   isModal   — opens an inline modal on dashboard.html (modalId required)
+//   isAction  — runs a dashboard action (console, firewall, RSM status/restart)
+//   isOrg     — switches to the organization with this slug
+//   isMachine — selects the machine with this slug and opens its web
+//   isLeaf    — pulses and says "coming soon"; no sub-level
+//   minRole   — dims the node and explains why when the role is too low
+//   resolve   — optional function returning the level id to open instead of node.id
+// A level has either fixed `nodes` or a `build()` that makes them from live data.
+// spreadAngles() places built nodes evenly with Back on the left.
 // ══════════════════════════════════════════════════════════════════════════════
+const BACK = (desc) => ({ id: '_back', label: '↩ Back', desc, color: '#886644', isBack: true });
+
+// buildWeb() expects nodes in ascending angle order, Back last at 180°.
+function spreadAngles(nodes) {
+  const items  = nodes.filter(n => !n.isBack);
+  const back   = nodes.find(n => n.isBack);
+  const step   = 360 / (items.length + 1);
+  const placed = items.map((n, i) => ({ ...n, angle: -180 + step * (i + 1) }));
+  if (back) placed.push({ ...back, angle: 180 });
+  return placed;
+}
+
 const LEVELS = {
 
-  // ── Root ───────────────────────────────────────────────────────────────────
+  // ── Home ───────────────────────────────────────────────────────────────────
   root: {
     label: 'Home',
     nodes: [
-      { id: 'orgs',     label: 'Organizations', angle: -90,  desc: 'Manage server groups and team members',   color: '#00e5ff' },
-      { id: 'servers',  label: 'Servers',        angle: -30,  desc: 'Manage and monitor your game servers' },
-      { id: 'firewall', label: 'Firewall',       angle:  30,  desc: 'Windows Firewall port management via Portier', minRole: 'admin' },
-      { id: 'storage',  label: 'Storage',        angle:  90,  desc: 'Disk usage analysis, duplicates, and safe file cleanup', minRole: 'admin' },
-      { id: 'system',   label: 'System',         angle: 150,  desc: 'RSM process control and system settings', minRole: 'admin' },
-      { id: 'account',  label: 'Account',        angle: -150, desc: 'Profile, security, and team management',  color: '#cc8877' },
+      { id: 'orgs',     label: 'My Orgs',  angle: -90, desc: 'Your organization and the others you belong to', color: '#00e5ff' },
+      { id: 'machines', label: 'Machines', angle:  30, desc: 'RSM installs for this organization: console, firewall, system and more', color: '#00e5ff',
+        resolve: () => (_skipMachineList() ? (_dash()?.setMachine?.(_machines()[0]), 'machine') : 'machines') },
+      { id: 'account',  label: 'Account',  angle: 150, desc: 'Password, two-factor, sessions and profile', color: '#cc8877' },
     ],
   },
 
-  // ── Organizations ──────────────────────────────────────────────────────────
+  // ── My Orgs ────────────────────────────────────────────────────────────────
   orgs: {
-    label: 'Organizations',
-    nodes: [
-      { id: '_orgs-list',  label: 'My Orgs',    angle: -108, desc: 'View and manage your organizations',  color: '#00e5ff', isNav: true, href: 'orgs.html' },
-      { id: '_orgs-new',   label: 'New Org',    angle:  -36, desc: 'Create a new organization',          color: '#00cc44', isNav: true, href: 'orgs.html' },
-      { id: '_orgs-inv',   label: 'Add Member', angle:   36, desc: 'Invite a user to your organization', color: '#00e5ff', isNav: true, href: 'orgs.html', minRole: 'admin' },
-      { id: '_orgs-roles', label: 'Roles',      angle:  108, desc: 'Assign and manage member roles',     color: '#00e5ff', isNav: true, href: 'orgs.html', minRole: 'admin' },
-      { id: '_back',       label: '↩ Back',     angle:  180, desc: 'Return to main web',                 color: '#886644', isBack: true },
-    ],
+    label: 'My Orgs',
+    build: () => spreadAngles([
+      { id: '_orgs-current', label: 'Current Org', desc: 'Open your current organization: members, roles and invitations', color: '#00e5ff', isNav: true, href: '/{org}/orgs' },
+      { id: 'change-org',    label: 'Change Org',  desc: 'Switch to another organization you belong to', color: '#00e5ff' },
+      BACK('Return to main web'),
+    ]),
   },
 
-  // ── Servers ────────────────────────────────────────────────────────────────
-  servers: {
-    label: 'Servers',
-    nodes: [
-      { id: 'srv-portal', label: 'Portal',       angle: -108, desc: 'Register servers and manage agent tokens',    color: '#00e5ff' },
-      { id: '_srv-live',  label: 'Live Console', angle:  -36, desc: 'Stream live console output from a machine', color: '#00e5ff', isAction: true, apiAction: 'srv-console', action: 'Open live console', minRole: 'community_admin' },
-      { id: '_srv-forge', label: 'Forge',        angle:   36, desc: 'Provision game servers via Ronin Forge',      color: '#888888', isLeaf: true, minRole: 'admin' },
-      { id: '_srv-add',   label: 'Add Server',   angle:  108, desc: 'Register an existing RSM machine',            color: '#44aa55', isNav: true, href: 'servers.html' },
-      { id: '_back',      label: '↩ Back',       angle:  180, desc: 'Return to main web',                          color: '#886644', isBack: true },
-    ],
+  'change-org': {
+    label: 'Change Org',
+    build: () => {
+      const current = _orgSlug();
+      const nodes = _orgs().map(o => ({
+        id:    '_org-' + o.slug,
+        label: o.name,
+        desc:  o.slug === current ? `Current organization (you are ${ROLE_LABEL[o.role] || o.role})` : `Switch to this organization (you are ${ROLE_LABEL[o.role] || o.role})`,
+        color: o.slug === current ? '#00cc44' : '#00e5ff',
+        isOrg: o.slug,
+      }));
+      nodes.push(BACK('Return to My Orgs'));
+      return spreadAngles(nodes);
+    },
   },
 
-  'srv-portal': {
-    label: 'Portal',
-    nodes: [
-      { id: '_srv-list',     label: 'Server List',  angle: -90, desc: 'View all registered RSM servers',  color: '#00e5ff', isNav: true, href: 'servers.html' },
-      { id: '_srv-tokens',   label: 'Agent Tokens', angle:   0, desc: 'Generate and manage agent tokens', color: '#00e5ff', isNav: true, href: 'servers.html' },
-      { id: '_srv-register', label: 'Register New', angle:  90, desc: 'Register a new RSM machine',       color: '#00cc44', isNav: true, href: 'servers.html' },
-      { id: '_back',         label: '↩ Back',       angle: 180, desc: 'Return to Servers',                color: '#886644', isBack: true },
-    ],
+  // ── Machines ───────────────────────────────────────────────────────────────
+  machines: {
+    label: 'Machines',
+    build: () => {
+      const nodes = _machines().map(m => {
+        const online = String(m.status || '').toLowerCase() === 'online';
+        return {
+          id:        '_mach-' + m.slug,
+          label:     m.name,
+          desc:      (online ? 'Online' : 'Offline') + (m.description ? ' · ' + m.description : ''),
+          color:     online ? '#00cc44' : '#cc3300',
+          isMachine: m.slug,
+        };
+      });
+      nodes.push({ id: '_mach-add', label: 'Add Machine', desc: 'Register a new RSM installation with this organization', color: '#44aa55', isNav: true, href: '/{org}/machine-setup#add', minRole: 'owner' });
+      nodes.push(BACK('Return to main web'));
+      return spreadAngles(nodes);
+    },
   },
 
-  // ── Firewall ───────────────────────────────────────────────────────────────
-  firewall: {
-    label: 'Firewall',
-    nodes: [
-      { id: '_fw-view',    label: 'View Rules',  angle: -108, desc: 'See all active firewall rules', color: '#00e5ff', isAction: true, apiAction: 'fw-view',    action: 'View firewall rules',        minRole: 'community_admin' },
-      { id: '_fw-add',     label: 'Add Port',    angle:  -36, desc: 'Open a new firewall port',      color: '#00cc44', isAction: true, apiAction: 'fw-add',     action: 'Open a new firewall port?',  minRole: 'admin' },
-      { id: '_fw-remove',  label: 'Remove Port', angle:   36, desc: 'Close a firewall port rule',    color: '#cc3300', isAction: true, apiAction: 'fw-remove',  action: 'Remove a firewall port rule?', minRole: 'admin' },
-      { id: '_fw-refresh', label: 'Refresh',     angle:  108, desc: 'Refresh the port rules list',   color: '#00e5ff', isAction: true, apiAction: 'fw-refresh', action: 'Refresh firewall rules?',    minRole: 'community_admin' },
-      { id: '_back',       label: '↩ Back',      angle:  180, desc: 'Return to main web',            color: '#886644', isBack: true },
-    ],
+  // ── One machine ────────────────────────────────────────────────────────────
+  machine: {
+    label: () => _machine()?.name || 'Machine',
+    build: () => spreadAngles([
+      { id: '_m-tokens',  label: 'Tokens',       desc: 'Agent token that connects this machine to the portal', color: '#00e5ff', isNav: true, href: '/{org}/machine-setup#tokens/{machine}', minRole: 'owner' },
+      { id: '_m-console', label: 'Console',      desc: 'Live console output from this machine', color: '#00e5ff', isAction: true, apiAction: 'srv-console', minRole: 'admin' },
+      { id: '_m-firewall',label: 'Firewall',     desc: 'Rules and ports on this machine', color: '#00e5ff', isAction: true, apiAction: 'fw-view', minRole: 'admin' },
+      { id: '_m-servers', label: 'Game Servers', desc: 'Coming soon: the game servers on this machine', color: '#888888', isLeaf: true, minRole: 'community_admin' },
+      { id: '_m-storage', label: 'Storage',      desc: 'Coming soon: disk usage and file tools', color: '#888888', isLeaf: true, minRole: 'community_admin' },
+      { id: 'system',     label: 'System',       desc: 'RSM status and control', color: '#00e5ff', minRole: 'community_admin' },
+      { id: '_m-forge',   label: 'Forge',        desc: 'Coming soon: install and update game servers', color: '#888888', isLeaf: true, minRole: 'admin' },
+      BACK('Go back'),
+    ]),
   },
 
-  // ── Storage ────────────────────────────────────────────────────────────────
-  storage: {
-    label: 'Storage',
-    nodes: [
-      { id: '_scan',   label: 'Scan Drive', angle: -108, desc: 'Storage integration coming soon', color: '#00e5ff', isLeaf: true, minRole: 'admin' },
-      { id: '_browse', label: 'Browse',     angle:  -36, desc: 'Storage integration coming soon', color: '#00e5ff', isLeaf: true, minRole: 'admin' },
-      { id: '_move',   label: 'Move Files', angle:   36, desc: 'Storage integration coming soon', color: '#cc8800', isLeaf: true, minRole: 'admin' },
-      { id: '_delete', label: 'Delete',     angle:  108, desc: 'Storage integration coming soon', color: '#cc3300', isLeaf: true, minRole: 'admin' },
-      { id: '_back',   label: '↩ Back',     angle:  180, desc: 'Return to main web',               color: '#886644', isBack: true },
-    ],
-  },
-
-  // ── System ─────────────────────────────────────────────────────────────────
   system: {
     label: 'System',
-    nodes: [
-      { id: '_rsm-status',  label: 'RSM Status',  angle: -90, desc: 'View RSM process status',            color: '#00e5ff', isAction: true, apiAction: 'rsm-status',  action: 'Check RSM status',             minRole: 'community_admin' },
-      { id: '_rsm-restart', label: 'RSM Restart', angle:   0, desc: 'Restart the RSM process',            color: '#cc8800', isAction: true, apiAction: 'rsm-restart', action: 'Restart Ronin Server Manager?', minRole: 'admin' },
-      { id: '_rsm-stop',    label: 'RSM Stop',    angle:  90, desc: 'Stop RSM — coming in a future release', color: '#cc3300', isLeaf: true, minRole: 'owner' },
-      { id: '_back',        label: '↩ Back',      angle: 180, desc: 'Return to main web',                 color: '#886644', isBack: true },
-    ],
+    build: () => spreadAngles([
+      { id: '_rsm-status',  label: 'RSM Status',  desc: 'Version, platform and servers online', color: '#00e5ff', isAction: true, apiAction: 'rsm-status',  minRole: 'community_admin' },
+      { id: '_rsm-restart', label: 'RSM Restart', desc: 'Restart the RSM process on this machine', color: '#cc8800', isAction: true, apiAction: 'rsm-restart', action: 'Restart Ronin Server Manager?', minRole: 'admin' },
+      BACK('Go back to this machine'),
+    ]),
   },
 
   // ── Account ────────────────────────────────────────────────────────────────
   account: {
     label: 'Account',
-    nodes: [
-      { id: '_acct-profile', label: 'Profile',  angle: -120, desc: 'View and edit your profile',       color: '#00e5ff', isNav: true,   href: 'settings.html' },
-      { id: '_acct-pass',    label: 'Password', angle:  -60, desc: 'Change your account password',     color: '#00e5ff', isModal: true, modalId: 'changePasswordModal' },
-      { id: '_acct-2fa',     label: '2FA',      angle:    0, desc: 'Manage two-factor authentication', color: '#00e5ff', isNav: true,   href: 'settings.html' },
-      { id: '_acct-team',    label: 'Team',     angle:   60, desc: 'Invite and manage team members',   color: '#00e5ff', isNav: true,   href: 'orgs.html' },
-      { id: '_back',         label: '↩ Back',   angle:  120, desc: 'Return to main web',               color: '#886644', isBack: true },
-    ],
+    build: () => spreadAngles([
+      { id: '_acct-pass',     label: 'Change Password',      desc: 'Change your account password', color: '#00e5ff', isModal: true, modalId: 'changePasswordModal' },
+      { id: '_acct-image',    label: 'Update Profile Image', desc: 'Coming soon: add a profile picture (initials stay the default)', color: '#888888', isLeaf: true },
+      { id: '_acct-2fa',      label: 'Update 2FA',           desc: 'Add, change or remove two-factor authentication', color: '#00e5ff', isNav: true, href: '/{org}/settings#twofa' },
+      { id: '_acct-info',     label: 'Update Info',          desc: 'Open your full profile page', color: '#00e5ff', isNav: true, href: '/{org}/settings' },
+      { id: '_acct-sessions', label: 'Active Sessions',      desc: 'See where you are signed in and sign devices out', color: '#00e5ff', isNav: true, href: '/{org}/settings#sessions' },
+      BACK('Return to main web'),
+    ]),
   },
 };
 
-// ── URL ↔ level mapping ───────────────────────────────────────────────────────
-// Maps LEVELS keys to their URL segment (the part after /{orgSlug}/).
-// Only levels that appear in the URL path need an entry.
-const LEVEL_SEGMENT = {
-  root:         '',
-  orgs:         'orgs',
-  servers:      'servers',
-  firewall:     'firewall',
-  storage:      'storage',
-  system:       'system',
-  account:      'account',
-  'srv-portal': 'portal',
-};
-const SEGMENT_LEVEL = Object.fromEntries(
-  Object.entries(LEVEL_SEGMENT).map(([k, v]) => [v, k])
-);
-
-function urlForState(orgSlug, stack, level) {
-  const parts = [orgSlug];
-  const levels = [...stack.filter(l => l !== 'root'), ...(level !== 'root' ? [level] : [])];
-  levels.forEach(l => {
-    const seg = LEVEL_SEGMENT[l];
-    if (seg) parts.push(seg);
-  });
-  return '/' + parts.join('/');
+function getLevel(id) {
+  const level = LEVELS[id];
+  if (!level) return null;
+  return { label: levelLabel(id), nodes: level.build ? level.build() : level.nodes };
 }
 
-function stateFromUrl(orgSlug) {
-  const parts = window.location.pathname.split('/').filter(Boolean);
-  // parts[0] = orgSlug, parts[1] = section, parts[2] = sub-section
-  const section    = parts[1] ? SEGMENT_LEVEL[parts[1]] : null;
-  const subSection = parts[2] ? SEGMENT_LEVEL[parts[2]] : null;
+function levelLabel(id) {
+  const level = LEVELS[id];
+  if (!level) return id;
+  return typeof level.label === 'function' ? level.label() : level.label;
+}
 
-  if (!section || section === 'root') return { navStack: [], currentLevel: 'root' };
-  if (subSection) return { navStack: ['root', section], currentLevel: subSection };
-  return { navStack: ['root'], currentLevel: section };
+function _resolveHref(href) {
+  const machine = _machine();
+  return href
+    .replace('{org}', encodeURIComponent(_orgSlug()))
+    .replace('{machine}', encodeURIComponent(machine ? machine.slug : ''));
+}
+
+// ── URL ↔ level mapping ───────────────────────────────────────────────────────
+//   /{org}                          Home
+//   /{org}/my-orgs[/change]         My Orgs, Change Org
+//   /{org}/machines                 machine list
+//   /{org}/machines/{mach}[/system] one machine (and its System level)
+//   /{org}/account                  Account
+// The agent connects to /{org}/machines/{mach} over WSS; a plain GET there is this page.
+function _segmentsFor(level) {
+  const slug = _machine()?.slug;
+  switch (level) {
+    case 'orgs':       return ['my-orgs'];
+    case 'change-org': return ['my-orgs', 'change'];
+    case 'machines':   return ['machines'];
+    case 'machine':    return slug ? ['machines', slug] : ['machines'];
+    case 'system':     return slug ? ['machines', slug, 'system'] : ['machines'];
+    case 'account':    return ['account'];
+    default:           return [];
+  }
+}
+
+function urlForLevel(orgSlug, level) {
+  return '/' + [orgSlug, ..._segmentsFor(level)].join('/');
+}
+
+function _pushUrl() {
+  if (typeof Router !== 'undefined') Router.push(urlForLevel(_orgSlug(), currentLevel));
+}
+
+// Reads the address bar. Selecting a machine from the URL is a side effect, so the
+// machine-scoped levels know which machine they belong to.
+function stateFromUrl() {
+  const [section, second, third] = window.location.pathname.split('/').filter(Boolean).slice(1);
+
+  if (section === 'my-orgs') {
+    return second === 'change'
+      ? { navStack: ['root', 'orgs'], currentLevel: 'change-org' }
+      : { navStack: ['root'],         currentLevel: 'orgs' };
+  }
+  if (section === 'account') return { navStack: ['root'], currentLevel: 'account' };
+
+  if (section === 'machines') {
+    const direct = _skipMachineList();
+    const wanted = second
+      ? _machines().find(m => m.slug === second)
+      : (direct ? _machines()[0] : null);
+    if (!wanted) return { navStack: ['root'], currentLevel: 'machines' };
+
+    _dash()?.setMachine?.(wanted);
+    const base = direct ? ['root'] : ['root', 'machines'];
+    if (second && third === 'system') return { navStack: [...base, 'machine'], currentLevel: 'system' };
+    return { navStack: base, currentLevel: 'machine' };
+  }
+
+  return { navStack: [], currentLevel: 'root' };
 }
 
 // ── State ────────────────────────────────────────────────────────────────────
@@ -332,7 +407,7 @@ function el(tag, attrs = {}) {
 
 // ── Build / render a web level ────────────────────────────────────────────────
 function buildWeb(levelId) {
-  const level = LEVELS[levelId];
+  const level = getLevel(levelId);
   if (!level) return;
 
   if (centerAnim) { centerAnim.kill(); centerAnim = null; }
@@ -345,11 +420,9 @@ function buildWeb(levelId) {
   svg.setAttribute('role', 'navigation');
   svg.setAttribute('aria-label', `${level.label} navigation web`);
 
-  // Role filter: hide nodes the current user's role can't reach. `_back` and
-  // un-gated nodes always pass.
-  const nodes = level.nodes.filter(n =>
-    !n.minRole || _roleIndex(_userRole) >= _roleIndex(n.minRole)
-  );
+  // Every node is drawn. Ones the user's role can't use are dimmed (see `locked`
+  // below) and say why when clicked, so nothing is hidden or guessed at.
+  const nodes = level.nodes;
 
   // ── Defs ─────────────────────────────────────────────────────────────────
   const defs     = el('defs');
@@ -452,13 +525,18 @@ function buildWeb(levelId) {
     const rad   = node.angle * Math.PI / 180;
     const nx    = cx + Math.cos(rad) * nodeRadius;
     const ny    = cy + Math.sin(rad) * nodeRadius;
-    const color = node.color || CFG.nodeDefaultColor;
+    const locked = !_hasRole(node.minRole);
+    const color  = locked ? CFG.nodeLockedColor : (node.color || CFG.nodeDefaultColor);
+    const tipDesc = locked
+      ? `${node.desc ? node.desc.replace(/\.?$/, '. ') : ''}Needs the ${ROLE_LABEL[node.minRole]} role or higher.`
+      : (node.desc || '');
 
-    const g = el('g', { class: 'wnode', 'data-id': node.id });
-    g.style.cursor = 'pointer';
+    const g = el('g', { class: locked ? 'wnode locked' : 'wnode', 'data-id': node.id });
+    g.style.cursor = locked ? 'not-allowed' : 'pointer';
     g.setAttribute('role', 'button');
     g.setAttribute('tabindex', '0');
-    g.setAttribute('aria-label', node.label + (node.desc ? ': ' + node.desc : ''));
+    if (locked) g.setAttribute('aria-disabled', 'true');
+    g.setAttribute('aria-label', node.label + (tipDesc ? ': ' + tipDesc : ''));
 
     const glowRing = el('circle', {
       cx: nx, cy: ny,
@@ -506,7 +584,7 @@ function buildWeb(levelId) {
     const label = el('text', {
       x: lx, y: ly,
       'text-anchor': anchor,
-      fill: CFG.labelColor,
+      fill: locked ? CFG.nodeLockedColor : CFG.labelColor,
       'font-size': CFG.labelFontSize,
       'font-family': CFG.labelFont,
       'font-weight': CFG.labelFontWeight,
@@ -521,7 +599,7 @@ function buildWeb(levelId) {
       gsap.to(glowRing, { opacity: CFG.hoverGlowOpacity,          duration: CFG.hoverDuration });
       gsap.to(dot,      { attr: { r: CFG.hoverDotR }, opacity: 1, duration: CFG.hoverDuration });
       tooltipTitle.textContent = node.label;
-      tooltipDesc.textContent  = node.desc || '';
+      tooltipDesc.textContent  = tipDesc;
       tooltip.classList.add('visible');
     });
 
@@ -539,7 +617,7 @@ function buildWeb(levelId) {
     // Keyboard focus should surface the same tooltip as hover.
     g.addEventListener('focus', () => {
       tooltipTitle.textContent = node.label;
-      tooltipDesc.textContent  = node.desc || '';
+      tooltipDesc.textContent  = tipDesc;
       tooltip.classList.add('visible');
     });
     g.addEventListener('blur', () => tooltip.classList.remove('visible'));
@@ -584,16 +662,51 @@ function buildWeb(levelId) {
 function handleClick(node, nx, ny) {
   tooltip.classList.remove('visible');
 
-  if (node.isBack)   { navigateBack();                    return; }
-  if (node.isNav)    { window.location.href = node.href;  return; }
-  if (node.isModal)  { openNodeModal(node.modalId);       return; }
-  if (node.isAction) { _dispatchAction(node);             return; }
-  if (node.isLeaf || !LEVELS[node.id]) {
-    pulseNode(nx, ny, node.color || CFG.nodeDefaultColor);
+  if (node.isBack) { navigateBack(); return; }
+
+  // A node the role can't use still reacts, and says why.
+  if (!_hasRole(node.minRole)) {
+    pulseNode(nx, ny, CFG.nodeLockedColor);
+    _toast(_lockedMessage(node), 'error');
     return;
   }
 
-  navigateTo(node, nx, ny);
+  if (node.isNav)     { window.location.href = _resolveHref(node.href); return; }
+  if (node.isModal)   { openNodeModal(node.modalId);                    return; }
+  if (node.isAction)  { _dispatchAction(node);                          return; }
+  if (node.isOrg)     { _switchOrg(node.isOrg);                         return; }
+  if (node.isMachine) { _enterMachine(node.isMachine, node, nx, ny);    return; }
+  if (node.isLeaf || !LEVELS[node.id]) {
+    pulseNode(nx, ny, node.color || CFG.nodeDefaultColor);
+    _toast(`${node.label} is coming soon.`, 'info');
+    return;
+  }
+
+  navigateTo(node, nx, ny, node.resolve ? node.resolve() : node.id);
+}
+
+function _enterMachine(slug, node, nx, ny) {
+  const machine = _machines().find(m => m.slug === slug);
+  if (!machine) { _toast('That machine is no longer available.', 'error'); return; }
+  _dash()?.setMachine?.(machine);
+  navigateTo(node, nx, ny, 'machine');
+}
+
+// Picks another organization: the dashboard reloads its role and machines, then the
+// web starts again from Home with that organization loaded.
+async function _switchOrg(slug) {
+  const dash = _dash();
+  if (!dash?.switchOrg) { _toast('Dashboard controller not ready.', 'error'); return; }
+  try {
+    await dash.switchOrg(slug);
+  } catch (err) {
+    _toast(err.message || 'Could not switch organization.', 'error');
+    return;
+  }
+  navStack = [];
+  currentLevel = 'root';
+  _pushUrl();
+  _returnHome();
 }
 
 function openNodeModal(modalId) {
@@ -602,14 +715,10 @@ function openNodeModal(modalId) {
 }
 
 // ── Forward navigation ────────────────────────────────────────────────────────
-function navigateTo(node, nx, ny) {
+function navigateTo(node, nx, ny, targetId = node.id) {
   navStack.push(currentLevel);
-  currentLevel = node.id;
-
-  if (typeof Router !== 'undefined') {
-    const { orgSlug } = Router.parse();
-    if (orgSlug) Router.push(urlForState(orgSlug, navStack, currentLevel));
-  }
+  currentLevel = targetId;
+  _pushUrl();
 
   const svgRect  = svg.getBoundingClientRect();
   const cRect    = webContainer.getBoundingClientRect();
@@ -642,11 +751,7 @@ function navigateTo(node, nx, ny) {
 function navigateBack() {
   if (navStack.length === 0) return;
   currentLevel = navStack.pop();
-
-  if (typeof Router !== 'undefined') {
-    const { orgSlug } = Router.parse();
-    if (orgSlug) Router.push(urlForState(orgSlug, navStack, currentLevel));
-  }
+  _pushUrl();
 
   const tl = gsap.timeline();
   tl.to(webContainer, { opacity: 0, scale: CFG.backOutScale, duration: CFG.backOutDuration, ease: CFG.backOutEase })
@@ -705,18 +810,24 @@ function _confirmAction(node, onConfirm) {
 
     currentLevel = 'root';
     navStack = [];
-    const tl = gsap.timeline();
-    tl.to(webContainer, { scale: CFG.confirmOutScale, opacity: 0, duration: CFG.confirmOutDuration, ease: CFG.confirmOutEase })
-    .call(() => {
-      buildWeb('root');
-      gsap.set(webContainer, { scale: CFG.confirmInScale, opacity: 0 });
-    })
-    .to(webContainer, { scale: 1, opacity: 1, duration: CFG.confirmInDuration, ease: CFG.confirmInEase });
+    _pushUrl();
+    _returnHome();
   };
 
   actionDeny.onclick = () => {
     actionPanel.classList.remove('visible');
   };
+}
+
+// Zoom-out back to Home, shared by confirmed actions and organization switches.
+function _returnHome() {
+  const tl = gsap.timeline();
+  tl.to(webContainer, { scale: CFG.confirmOutScale, opacity: 0, duration: CFG.confirmOutDuration, ease: CFG.confirmOutEase })
+  .call(() => {
+    buildWeb('root');
+    gsap.set(webContainer, { scale: CFG.confirmInScale, opacity: 0 });
+  })
+  .to(webContainer, { scale: 1, opacity: 1, duration: CFG.confirmInDuration, ease: CFG.confirmInEase });
 }
 
 // ── Node pulse (leaf / unimplemented) ────────────────────────────────────────
@@ -733,14 +844,21 @@ function pulseNode(nx, ny, color) {
 }
 
 // ── Breadcrumb ────────────────────────────────────────────────────────────────
+function _escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function updateBreadcrumb() {
   const stack = ['root', ...navStack.filter(l => l !== 'root')];
   if (currentLevel !== 'root') stack.push(currentLevel);
 
   breadcrumb.innerHTML = stack.map((lid, i) => {
     const isLast = i === stack.length - 1;
-    const lbl    = LEVELS[lid]?.label || lid;
-    let html = `<span class="crumb ${isLast ? 'active' : ''}" data-lid="${lid}">${lbl}</span>`;
+    // Machine names come from the database, so they are escaped before innerHTML.
+    const lbl    = _escHtml(levelLabel(lid));
+    let html = `<span class="crumb ${isLast ? 'active' : ''}" data-lid="${_escHtml(lid)}">${lbl}</span>`;
     if (!isLast) html += `<span class="crumb-sep">›</span>`;
     return html;
   }).join('');
@@ -758,10 +876,7 @@ function updateBreadcrumb() {
           currentLevel = targetId;
         }
       }
-      if (typeof Router !== 'undefined') {
-        const { orgSlug } = Router.parse();
-        if (orgSlug) Router.push(urlForState(orgSlug, navStack, currentLevel));
-      }
+      _pushUrl();
       const tl = gsap.timeline();
       tl.to(webContainer, { opacity: 0, scale: CFG.crumbOutScale, duration: CFG.crumbOutDuration, ease: CFG.crumbOutEase })
       .call(() => {
@@ -786,27 +901,19 @@ function webInit(userRole) {
   if (_webInitDone) { buildWeb(currentLevel); return; }
   _webInitDone = true;
 
-  if (typeof Router !== 'undefined') {
-    const { orgSlug } = Router.parse();
-    if (orgSlug) {
-      const restored = stateFromUrl(orgSlug);
-      navStack     = restored.navStack;
-      currentLevel = restored.currentLevel;
-    }
-  }
+  const restored = stateFromUrl();
+  navStack     = restored.navStack;
+  currentLevel = restored.currentLevel;
+  // Settle on the canonical address (for example /dashboard becomes /{org}).
+  if (typeof Router !== 'undefined') Router.replace(urlForLevel(_orgSlug(), currentLevel));
   buildWeb(currentLevel);
 
   // Browser back/forward: re-derive state from the new URL.
   window.addEventListener('popstate', () => {
-    if (typeof Router !== 'undefined') {
-      const { orgSlug } = Router.parse();
-      if (orgSlug) {
-        const restored = stateFromUrl(orgSlug);
-        navStack     = restored.navStack;
-        currentLevel = restored.currentLevel;
-        buildWeb(currentLevel);
-      }
-    }
+    const state = stateFromUrl();
+    navStack     = state.navStack;
+    currentLevel = state.currentLevel;
+    buildWeb(currentLevel);
   });
 
   // ResizeObserver is more accurate than window.resize and avoids firing on
@@ -818,6 +925,7 @@ function webInit(userRole) {
   ro.observe(webContainer);
 }
 
-// Expose for the (optional) dashboard controller.
+// Expose for the dashboard controller. webSetRole() is used when the organization
+// changes: the role is per organization, and the caller redraws afterwards.
 window.webInit = webInit;
-window.RC_setSelectedMachine = (m) => { _selectedMachine = m; };
+window.webSetRole = (role) => { _userRole = role || 'viewer'; };
