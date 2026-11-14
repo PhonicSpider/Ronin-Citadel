@@ -84,7 +84,6 @@
       if (org) {
         ctx.orgId = org.id;
         ctx.orgSlug = org.slug;
-        ctx._defaultMachineSlug = org.default_machine_slug || null;
         return org.role || 'viewer';
       }
     } catch { /* fall through */ }
@@ -100,17 +99,23 @@
     set('navSettings', '/settings');
   }
 
-  // Machines of the selected org, for the web's Machines level. A failure leaves the
-  // list empty; the web then shows only what it can (Add Machine for an owner).
+  // Machines of the selected org, for the web's Machines level. The old list stays
+  // in place until the new one arrives (the web may be drawing from it); a failure
+  // keeps what we had. Callers that change org clear it first.
   async function loadMachines() {
-    ctx.machines = [];
-    if (RC.DEV_MODE || !ctx.orgId) return;
+    if (RC.DEV_MODE || !ctx.orgId) { ctx.machines = []; return; }
+    const orgId = ctx.orgId;
     try {
-      const res  = await RC.apiFetch(`/api/machines?orgId=${ctx.orgId}`);
+      const res  = await RC.apiFetch(`/api/machines?orgId=${orgId}`);
       const data = await res.json();
-      if (res.ok) ctx.machines = data.machines ?? [];
-    } catch { /* leave empty */ }
+      if (res.ok && orgId === ctx.orgId) ctx.machines = data.machines ?? [];
+    } catch { /* keep the previous list */ }
   }
+
+  // The machine the signed-in user lands on (a per-user, per-org setting kept on the org row).
+  const currentOrg = () => ctx.orgs.find(o => o.id === ctx.orgId) || null;
+  const defaultMachineSlug = () => currentOrg()?.default_machine_slug || null;
+  function setDefaultMachineSlug(slug) { const org = currentOrg(); if (org) org.default_machine_slug = slug; }
 
   function setMachine(machine) {
     ctx.machine = machine ? { id: machine.id, slug: machine.slug, name: machine.name } : null;
@@ -124,7 +129,7 @@
     ctx.orgId = org.id;
     ctx.orgSlug = org.slug;
     ctx.role = org.role || 'viewer';
-    ctx._defaultMachineSlug = org.default_machine_slug || null;
+    ctx.machines = [];
     setMachine(null);
     closeFirewall();
     await loadMachines();
@@ -136,92 +141,51 @@
   async function loadSidebarServers() {
     const section = document.getElementById('sidebarServers');
 
-    const orgsRes  = await RC.apiFetch('/api/orgs');
-    const orgsData = await orgsRes.json();
-
-    if (!orgsRes.ok || !orgsData.orgs?.length) {
+    // The org list was already fetched at boot (resolveOrgRole); no second request.
+    if (!ctx.orgs.length) {
       section.innerHTML = '<div class="sb-label">Servers</div>'
         + '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">No orgs yet — <a href="/register" style="color:var(--cyan-dim);">create one</a>.</div>';
       return;
     }
 
     const results = await Promise.all(
-      orgsData.orgs.map(org => RC.apiFetch(`/api/servers?orgId=${org.id}`).then(r => r.json()))
+      ctx.orgs.map(org => RC.apiFetch(`/api/servers?orgId=${org.id}`)
+        .then(async r => ({ ok: r.ok, ...(await r.json().catch(() => ({}))) }))
+        .catch(() => ({ ok: false })))
     );
 
     const servers = results.flatMap(r => r.servers ?? []);
     section.innerHTML = `<div class="sb-label">Servers (${servers.length})</div>`;
 
     if (servers.length === 0) {
-      section.innerHTML += '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">No servers yet.</div>';
+      // A viewer is refused the server list (moderators and above see it); say so rather than "none".
+      const refused = results.length > 0 && results.every(r => !r.ok);
+      section.innerHTML += '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">'
+        + (refused ? 'Server lists are for moderators and above.' : 'No servers yet.') + '</div>';
       return;
     }
 
     servers.forEach(srv => {
       const div = document.createElement('div');
       div.className = 'server-entry ' + (srv.status?.toLowerCase() === 'online' ? 'online' : 'offline');
-      div.innerHTML = `<span class="status-dot"></span><span class="server-name">${escHtml(srv.name)}</span>`;
+      const dot  = document.createElement('span');
+      dot.className = 'status-dot';
+      const name = document.createElement('span');
+      name.className = 'server-name';
+      name.textContent = srv.name;          // server names come from the database
+      div.append(dot, name);
       section.appendChild(div);
     });
   }
 
   // ── Machine context ───────────────────────────────────────────────────────────
-  // Resolve which machine the machine-level actions target. Priority:
-  //   1. already-selected machine for this session
-  //   2. the org's default machine
-  //   3. the only machine, if exactly one
-  //   4. otherwise prompt with a picker modal
-  // Returns the machine row { id, slug, name } or null (and toasts on failure).
+  // Machine-level actions act on the machine chosen in the web (Machines level, or
+  // the machine address). There is nothing to guess or prompt for any more.
+  // Returns { id, slug, name }, or null with a message if none is selected.
   async function ensureMachine() {
     if (ctx.machine) return ctx.machine;
-    if (!ctx.orgId) { showToast('No organization selected.', 'error'); return null; }
-
-    const res  = await RC.apiFetch(`/api/machines?orgId=${ctx.orgId}`);
-    const data = await res.json();
-    if (!res.ok) { showToast(data.error || 'Failed to load machines.', 'error'); return null; }
-
-    const machines = data.machines ?? [];
-    if (machines.length === 0) {
-      showToast('No machines registered for this organization.', 'error');
-      return null;
-    }
-
-    let chosen = null;
-    if (ctx._defaultMachineSlug) chosen = machines.find(m => m.slug === ctx._defaultMachineSlug);
-    if (!chosen && machines.length === 1) chosen = machines[0];
-    if (!chosen) chosen = await pickMachine(machines);
-    if (!chosen) return null;
-
-    setMachine(chosen);
-    return ctx.machine;
-  }
-
-  function pickMachine(machines) {
-    return new Promise(resolve => {
-      const modal = document.getElementById('machinePickerModal');
-      const list  = document.getElementById('machinePickerList');
-      if (!modal || !list) { resolve(machines[0]); return; }
-
-      list.innerHTML = '';
-      machines.forEach(m => {
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-ghost';
-        btn.style.cssText = 'width:100%;text-align:left;margin-bottom:6px;';
-        btn.textContent = `${m.name} (${m.slug})`;
-        btn.addEventListener('click', () => { close(m); });
-        list.appendChild(btn);
-      });
-
-      function close(result) {
-        modal.classList.remove('open');
-        modal.removeEventListener('click', onBackdrop);
-        resolve(result || null);
-      }
-      function onBackdrop(e) { if (e.target === modal) close(null); }
-
-      modal.addEventListener('click', onBackdrop);
-      modal.classList.add('open');
-    });
+    showToast('Open a machine from Machines first.', 'error');
+    return null;
   }
 
   // ── Relay helper ──────────────────────────────────────────────────────────────
@@ -394,8 +358,9 @@
   window.RC_dashboard = {
     ensureMachine, openFirewall, closeFirewall, refreshFirewall, rsmStatus, rsmRestart, openConsole,
     // data for the spider web
-    orgSlug: () => ctx.orgSlug, orgs: () => ctx.orgs, machines: () => ctx.machines, machine: () => ctx.machine,
-    setMachine, switchOrg,
+    orgSlug: () => ctx.orgSlug, orgId: () => ctx.orgId, orgs: () => ctx.orgs, machines: () => ctx.machines, machine: () => ctx.machine,
+    setMachine, switchOrg, reloadMachines: loadMachines,
+    defaultMachineSlug, setDefaultMachineSlug,
   };
 
   // ── Change-password modal ──────────────────────────────────────────────────────

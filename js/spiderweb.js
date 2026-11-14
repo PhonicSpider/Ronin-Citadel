@@ -262,7 +262,7 @@ const LEVELS = {
           isMachine: m.slug,
         };
       });
-      nodes.push({ id: '_mach-add', label: 'Add Machine', desc: 'Register a new RSM installation with this organization', color: '#44aa55', isNav: true, href: '/{org}/machine-setup#add', minRole: 'owner' });
+      nodes.push({ id: '_mach-add', label: 'Add Machine', desc: 'Register a new RSM installation with this organization', color: '#44aa55', isAction: true, apiAction: 'add-machine', minRole: 'owner' });
       nodes.push(BACK('Return to main web'));
       return spreadAngles(nodes);
     },
@@ -272,7 +272,7 @@ const LEVELS = {
   machine: {
     label: () => _machine()?.name || 'Machine',
     build: () => spreadAngles([
-      { id: '_m-tokens',  label: 'Tokens',       desc: 'Agent token that connects this machine to the portal', color: '#00e5ff', isNav: true, href: '/{org}/machine-setup#tokens/{machine}', minRole: 'owner' },
+      { id: '_m-setup',   label: 'Setup',        desc: 'Agent tokens, the sign-in default and deleting this machine', color: '#00e5ff', isAction: true, apiAction: 'tokens', minRole: 'owner' },
       { id: '_m-console', label: 'Console',      desc: 'Live console output from this machine', color: '#00e5ff', isAction: true, apiAction: 'srv-console', minRole: 'admin' },
       { id: '_m-firewall',label: 'Firewall',     desc: 'Rules and ports on this machine', color: '#00e5ff', isAction: true, apiAction: 'fw-view', minRole: 'admin' },
       { id: '_m-servers', label: 'Game Servers', desc: 'Coming soon: the game servers on this machine', color: '#888888', isLeaf: true, minRole: 'community_admin' },
@@ -685,6 +685,17 @@ function handleClick(node, nx, ny) {
   navigateTo(node, nx, ny, node.resolve ? node.resolve() : node.id);
 }
 
+// The machine list is loaded once at boot, so status dots and new machines can be
+// stale. Entering the Machines level refetches it (one request) and redraws only if
+// something changed.
+function _refreshMachines() {
+  const signature = () => JSON.stringify(_machines().map(m => [m.id, m.status]));
+  const before = signature();
+  Promise.resolve(_dash()?.reloadMachines?.()).then(() => {
+    if (currentLevel === 'machines' && signature() !== before) buildWeb('machines');
+  });
+}
+
 function _enterMachine(slug, node, nx, ny) {
   const machine = _machines().find(m => m.slug === slug);
   if (!machine) { _toast('That machine is no longer available.', 'error'); return; }
@@ -719,6 +730,7 @@ function navigateTo(node, nx, ny, targetId = node.id) {
   navStack.push(currentLevel);
   currentLevel = targetId;
   _pushUrl();
+  if (targetId === 'machines') _refreshMachines();
 
   const svgRect  = svg.getBoundingClientRect();
   const cRect    = webContainer.getBoundingClientRect();
@@ -774,13 +786,12 @@ function _dispatchAction(node) {
   if (!dash) { _toast('Dashboard controller not ready.', 'error'); return; }
 
   switch (node.apiAction) {
-    case 'fw-view':
-    case 'fw-remove':   dash.openFirewall('list');          break;
-    case 'fw-refresh':  dash.openFirewall('list', true);    break;
-    case 'fw-add':      dash.openFirewall('add');           break;
+    case 'fw-view':     dash.openFirewall('list');          break;
     case 'rsm-status':  dash.rsmStatus();                   break;
     case 'rsm-restart': _confirmAction(node, () => dash.rsmRestart()); break;
     case 'srv-console': dash.openConsole();                 break;
+    case 'add-machine': window.RC_machineModals?.openAddMachine(); break;
+    case 'tokens':      window.RC_machineModals?.openTokens(dash.machine()); break;
     default:            _toast(`Unknown action: ${node.apiAction}`, 'error');
   }
 }
@@ -929,3 +940,7 @@ function webInit(userRole) {
 // changes: the role is per organization, and the caller redraws afterwards.
 window.webInit = webInit;
 window.webSetRole = (role) => { _userRole = role || 'viewer'; };
+// Redraws the current level after data changed under it (a machine was added).
+window.webRefresh = () => buildWeb(currentLevel);
+// Back to Home, for when the level on screen no longer exists (its machine was deleted).
+window.webGoHome = () => { navStack = []; currentLevel = 'root'; _pushUrl(); buildWeb('root'); };

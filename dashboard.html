@@ -558,6 +558,38 @@
     .modal-error.visible { display: block; }
     .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
 
+    /* ── Machine setup modals (Add Machine, Agent Tokens) ── */
+    .mm-token-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; max-height: 200px; overflow-y: auto; }
+    .mm-token-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px;
+      background: #131313; border: 1px solid #222; border-radius: 4px;
+      font-size: 12px;
+    }
+    .mm-token-row .mm-token-main { flex: 1; min-width: 0; }
+    .mm-token-row .mm-token-label { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mm-token-row .mm-token-meta  { color: var(--text-dim); font-size: 11px; }
+    .mm-token-row.revoked { opacity: 0.5; }
+    .mm-empty { font-size: 12px; color: var(--text-dim); padding: 6px 0; }
+    .mm-reveal {
+      margin-bottom: 14px; padding: 12px;
+      border: 1px solid rgba(200,140,0,0.35); background: rgba(200,140,0,0.08); border-radius: 4px;
+      font-size: 12px; color: var(--text);
+    }
+    .mm-reveal-value {
+      margin: 8px 0; padding: 8px 10px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all;
+      background: #0a0a0a; border: 1px solid #222; border-radius: 4px; user-select: all;
+    }
+    .mm-reveal dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 10px; }
+    .mm-reveal dt { color: var(--text-dim); }
+    .mm-reveal dd { margin: 0; font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+    .mm-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid #1e1e1e; }
+    .mm-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
+    .mm-danger .modal-input { flex: 1; }
+    .mm-danger-btn { background: transparent; color: var(--red-bright); border: 1px solid var(--red-bright); }
+    .mm-danger-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
     /* ── Dev mode banner ── */
     .dev-badge {
       display: none;
@@ -847,12 +879,78 @@
     </div>
   </div>
 
-  <!-- ── Machine Picker Modal ── -->
-  <div class="modal-overlay" id="machinePickerModal">
+  <!-- ── Add Machine Modal (owner) ── -->
+  <div class="modal-overlay" id="addMachineModal">
     <div class="modal-card">
-      <div class="modal-title">Select a Machine</div>
-      <div class="modal-sub">This organization has more than one machine. Choose which one to act on.</div>
-      <div id="machinePickerList"></div>
+      <div class="modal-title">Add Machine</div>
+      <div class="modal-sub">Register a new RSM installation with this organization. Its agent token comes next.</div>
+
+      <div class="modal-error" id="addMachineError"></div>
+
+      <div class="modal-field">
+        <label class="modal-label" for="addMachineName">Name</label>
+        <input class="modal-input" type="text" id="addMachineName" placeholder="Home Server" maxlength="64" autocomplete="off">
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="addMachineDesc">Description (optional)</label>
+        <input class="modal-input" type="text" id="addMachineDesc" placeholder="Short description" maxlength="256" autocomplete="off">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="addMachineSubmit">Add Machine</button>
+        <button class="btn btn-ghost"   id="addMachineCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Agent Tokens Modal (owner) ── -->
+  <div class="modal-overlay" id="tokensModal">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-title">Machine setup: <span id="tokensMachineName"></span></div>
+      <div class="modal-sub">A token lets this machine's RSM connect to the portal. A new token is shown once, when you generate it.</div>
+
+      <div class="modal-error" id="tokensError"></div>
+
+      <div class="mm-reveal" id="tokenReveal" hidden>
+        <strong>Copy this token now. It will not be shown again.</strong>
+        <div class="mm-reveal-value" id="tokenRevealValue"></div>
+        <dl>
+          <dt>Portal address</dt><dd id="tokenRevealPortal"></dd>
+          <dt>Organization</dt><dd id="tokenRevealOrg"></dd>
+          <dt>Machine</dt><dd id="tokenRevealMachine"></dd>
+        </dl>
+        <div>Enter these in RSM under Settings, Ronin Citadel Portal.</div>
+        <button class="btn btn-primary" id="tokenRevealCopy" style="margin-top:10px;">Copy token</button>
+      </div>
+
+      <div class="mm-token-list" id="tokensList" aria-live="polite"></div>
+
+      <div class="modal-field">
+        <label class="modal-label" for="tokenLabelInput">New token label</label>
+        <input class="modal-input" type="text" id="tokenLabelInput" placeholder="Home RSM" maxlength="80" autocomplete="off">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="tokenGenerate">Generate token</button>
+        <button class="btn btn-ghost"   id="tokensClose">Close</button>
+      </div>
+
+      <div class="mm-section">
+        <div class="modal-label">Sign-in landing</div>
+        <div class="mm-setting-row">
+          <span id="defaultMachineText"></span>
+          <button class="btn btn-ghost" id="defaultMachineBtn">Make default</button>
+        </div>
+      </div>
+
+      <div class="mm-section mm-danger">
+        <div class="modal-label">Delete this machine</div>
+        <div class="mm-empty">Removes the machine, its tokens and its game servers from the portal and disconnects its RSM. This cannot be undone. Type the machine name to confirm.</div>
+        <div class="mm-setting-row">
+          <input class="modal-input" type="text" id="deleteMachineInput" autocomplete="off" spellcheck="false" aria-label="Type the machine name to confirm deletion">
+          <button class="btn mm-danger-btn" id="deleteMachineBtn" disabled>Delete</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -906,6 +1004,7 @@
        dashboard.js boots the page and calls webInit() after initShell resolves. -->
   <script src="/js/spiderweb.js"></script>
   <script src="/js/console.js"></script>
+  <script src="/js/machine-modals.js"></script>
   <script src="/js/dashboard.js"></script>
   <script src="/js/cookie-notice.js" defer></script>
 </body>
