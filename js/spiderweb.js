@@ -276,7 +276,7 @@ const LEVELS = {
       { id: '_m-setup',   label: 'Setup',        desc: 'Agent tokens, the sign-in default and deleting this machine', color: '#00e5ff', isAction: true, apiAction: 'tokens', minRole: 'owner' },
       { id: '_m-console', label: 'Console',      desc: 'Live console output from this machine', color: '#00e5ff', isAction: true, apiAction: 'srv-console', minRole: 'admin' },
       { id: '_m-firewall',label: 'Firewall',     desc: 'Rules and ports on this machine', color: '#00e5ff', isAction: true, apiAction: 'fw-view', minRole: 'admin' },
-      { id: '_m-servers', label: 'Game Servers', desc: 'Coming soon: the game servers on this machine', color: '#888888', isLeaf: true, minRole: 'community_admin' },
+      { id: '_m-servers', label: 'Game Servers', desc: 'The game servers on this machine: start, stop, restart and commands', color: '#00e5ff', isAction: true, apiAction: 'servers', minRole: 'community_admin' },
       { id: '_m-storage', label: 'Storage',      desc: 'Coming soon: disk usage and file tools', color: '#888888', isLeaf: true, minRole: 'community_admin' },
       { id: 'system',     label: 'System',       desc: 'RSM status and control', color: '#00e5ff', minRole: 'community_admin' },
       { id: '_m-forge',   label: 'Forge',        desc: 'Coming soon: install and update game servers', color: '#888888', isLeaf: true, minRole: 'admin' },
@@ -795,6 +795,7 @@ function _dispatchAction(node) {
     case 'rsm-status':  dash.rsmStatus();                   break;
     case 'rsm-restart': _confirmAction(node, () => dash.rsmRestart()); break;
     case 'srv-console': dash.openConsole();                 break;
+    case 'servers':     dash.openServers();                 break;
     case 'add-machine': window.RC_machineModals?.openAddMachine(); break;
     case 'tokens':      window.RC_machineModals?.openTokens(dash.machine()); break;
     default:            _toast(`Unknown action: ${node.apiAction}`, 'error');

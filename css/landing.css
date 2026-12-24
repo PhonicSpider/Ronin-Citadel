@@ -168,6 +168,9 @@
 }
 
 .feature-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
   position: relative;
   height: var(--card-height);
   border-radius: var(--card-radius);
@@ -331,7 +334,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--red-bright);
+  color: var(--red-text);
   margin-bottom: 5px;
 }
 
@@ -405,7 +408,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--red-bright);
+  color: var(--red-text);
   margin-bottom: 14px;
 }
 
@@ -419,7 +422,7 @@
 }
 
 .hero-title span {
-  color: var(--red-bright);
+  color: var(--red-text);
   text-shadow: 0 0 32px var(--red-glow);
 }
 
@@ -566,7 +569,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--red-bright);
+  color: var(--red-text);
   margin-bottom: 6px;
 }
 

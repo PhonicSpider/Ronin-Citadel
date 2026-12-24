@@ -19,6 +19,7 @@
   --border-2:     #282828;
   --red:          #8b1500;
   --red-bright:   #cc2200;
+  --red-text:     #ef4a30;   /* red for text: 4.5:1 or better on every dark background */
   --red-dim:      #3a0800;
   --red-glow:     rgba(204, 34, 0, 0.35);
   --cyan:         #00e5ff;
@@ -26,7 +27,7 @@
   --cyan-glow:    rgba(0, 229, 255, 0.2);
   --text:         #f0f0f0;
   --text-dim:     #b5b4b4;
-  --text-muted:   #797878;
+  --text-muted:   #878686;
   --online:       #00cc44;
   --offline:      #444444;
   --scrollbar-thumb:       #2a2a2a;

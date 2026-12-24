@@ -132,7 +132,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--red-bright);
+      color: var(--red-text);
       margin-bottom: 12px;
     }
 
@@ -153,7 +153,7 @@
       background: transparent;
       border: 1px solid var(--red);
       border-radius: var(--radius-md);
-      color: var(--red-bright);
+      color: var(--red-text);
       font-size: var(--font-sm);
       font-weight: 600;
       cursor: pointer;
@@ -165,6 +165,8 @@
     .btn-danger:hover {
       background: rgba(204, 34, 0, 0.12);
     }
+    .member-role-select { font: inherit; font-size: var(--font-xs); background: var(--bg-card); color: var(--text-dim);
+      border: 1px solid var(--border-2); border-radius: var(--radius); padding: 2px 4px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -305,9 +307,9 @@
     <div class="field">
       <label class="field-label" for="inviteRole">Role</label>
       <select class="field-input" id="inviteRole">
-        <option value="viewer">Viewer — can view servers</option>
-        <option value="community_admin">Community Admin — can manage community</option>
-        <option value="admin">Admin — can manage servers and members</option>
+        <option value="viewer">Viewer — signs in, sees no servers</option>
+        <option value="community_admin">Community Admin — sees the server list and agent status</option>
+        <option value="admin">Admin — console, firewall, restarts and invites</option>
       </select>
     </div>
 
@@ -482,19 +484,17 @@
     const isSelf     = m.user_id === _currentUser?.id;
     const showRemove = canManage && !isOwner && !isSelf && (actorIsOwner || m.role !== 'admin');
     const showRole   = actorIsOwner && !isOwner && !isSelf;
-    const nextRole   = m.role === 'admin' ? 'viewer' : 'admin';
     return `
       <div class="member-row" id="member-${m.user_id}">
         <div class="member-avatar">${escHtml(m.username.charAt(0).toUpperCase())}</div>
         <div class="member-username">${escHtml(m.username)}</div>
-        <span class="role-badge ${m.role}">${roleLabel(m.role)}</span>
+        ${showRole ? '' : `<span class="role-badge ${m.role}">${roleLabel(m.role)}</span>`}
         ${showRole
-          ? `<button class="btn-icon" title="Change to ${nextRole}"
-                     data-act="change-role" data-user-id="${escHtml(m.user_id)}" data-next-role="${nextRole}"
-                     style="font-size:10px;padding:2px 6px;border-radius:3px;border:1px solid var(--border-2);
-                            background:transparent;color:var(--text-dim);cursor:pointer;font-family:inherit;">
-               ${nextRole}
-             </button>`
+          ? `<select class="member-role-select" aria-label="Role for ${escHtml(m.username)}"
+                     data-user-id="${escHtml(m.user_id)}">
+               ${['viewer', 'community_admin', 'admin'].map(r =>
+                 `<option value="${r}" ${r === m.role ? 'selected' : ''}>${roleLabel(r)}</option>`).join('')}
+             </select>`
           : ''}
         ${showRemove
           ? `<button class="btn-icon" title="Remove member"
@@ -748,7 +748,7 @@
   async function changeRole(orgId, userId, username, newRole) {
     openConfirmModal(
       'Change Role',
-      `Change ${username}'s role to ${newRole}?`,
+      `Change ${username}'s role to ${newRole.replace(/_/g, ' ')}?`,
       'Confirm',
       async () => {
         const res  = await RC.apiFetch(`/api/orgs/${orgId}/members/${userId}`, {
@@ -821,6 +821,17 @@
   // Names and emails are looked up from state here, never spliced into inline
   // JS: HTML-escaping stops protecting a value once it sits inside onclick="…",
   // because the browser decodes &#39; back to ' before running the handler.
+  // Role picker. It snaps back until the change is confirmed and the list reloads.
+  document.addEventListener('change', (e) => {
+    const pick = e.target.closest('.member-role-select');
+    if (!pick || !_selectedOrg) return;
+    const m = _selectedOrg.members.find(x => x.user_id === pick.dataset.userId);
+    if (!m) return;
+    const next = pick.value;
+    pick.value = m.role;
+    changeRole(_selectedOrg.id, m.user_id, m.username, next);
+  });
+
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-act]');
     if (!btn || !_selectedOrg) return;
@@ -830,11 +841,6 @@
     switch (btn.dataset.act) {
       case 'delete-org': openDeleteOrgModal(org.id, org.name); break;
       case 'leave-org':  leaveOrg(org.id, org.name); break;
-      case 'change-role': {
-        const m = member();
-        if (m) changeRole(org.id, m.user_id, m.username, btn.dataset.nextRole);
-        break;
-      }
       case 'remove-member': {
         const m = member();
         if (m) removeMember(org.id, m.user_id, m.username);

@@ -146,7 +146,7 @@
 
     .form-error {
       font-size: var(--font-xs);
-      color: var(--red-bright);
+      color: var(--red-text);
       display: none;
     }
 
@@ -452,7 +452,7 @@
       </div>
 
       <div class="auth-footer" id="authFooter">
-        Don't have an account? <a href="/register">Create one</a>
+        Don't have an account? <a href="/register" id="registerLink">Create one</a>
       </div>
 
     </div>
@@ -612,6 +612,11 @@
           btn.textContent = 'Sign In';
         });
     });
+
+    // Someone sent here on the way to another page keeps that destination if
+    // they create an account first.
+    const returnTo = new URLSearchParams(window.location.search).get('redirect');
+    if (returnTo) document.getElementById('registerLink').href = '/register?redirect=' + encodeURIComponent(returnTo);
 
     // Allow Enter key on step 1 fields
     ['identifier', 'password'].forEach(id => {

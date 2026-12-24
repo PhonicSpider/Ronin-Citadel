@@ -341,7 +341,7 @@
           <div class="modal-actions">
             <button class="btn btn-ghost" id="exportDataBtn" type="button">Download my data</button>
             <button class="btn btn-ghost" id="openDeleteAccountBtn" type="button"
-                    style="color:var(--red-bright); border-color:var(--red-bright);">Delete my account</button>
+                    style="color:var(--red-text); border-color:var(--red-bright);">Delete my account</button>
           </div>
         </div>
 
@@ -362,6 +362,9 @@
               <span>ℹ</span>
               <span>Without 2FA, your account relies solely on your password. We recommend enabling it.</span>
             </div>
+            <label for="tfaPassword" style="display:block;margin:var(--space-md) 0 4px;">Your password, to start setup</label>
+            <input type="password" class="field-input" id="tfaPassword" autocomplete="current-password" maxlength="128">
+            <div class="alert alert-error" id="tfaStartAlert" role="alert" style="display:none;margin-top:var(--space-sm);"></div>
           </div>
 
           <!-- View B: setup in progress -->
@@ -714,17 +717,22 @@
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   async function startTfaSetup() {
-    const res  = await RC.apiFetch('/api/auth/totp/setup', { method: 'POST' });
+    const field = document.getElementById('tfaPassword');
+    const startAlert = document.getElementById('tfaStartAlert');
+    startAlert.style.display = 'none';
+    if (!field.value) { startAlert.textContent = 'Enter your password first.'; startAlert.style.display = 'flex'; field.focus(); return; }
+    const res  = await RC.apiFetch('/api/auth/totp/setup', { method: 'POST', body: JSON.stringify({ password: field.value }) });
     const data = await res.json();
 
     if (!res.ok) {
       if (res.status === 409) { await loadProfile(); return; }
-      const el = document.getElementById('tfaSetupAlert');
+      const el = startAlert;
       el.innerHTML = `<span>&#x26A0;</span><span>${escHtml(data.error ?? 'Failed to start 2FA setup. Please try again.')}</span>`;
       el.style.display = 'flex';
       return;
     }
 
+    field.value = '';
     _otpauthUrl = data.otpauthUrl;
     _manualCode = data.manualCode;
 
@@ -1018,6 +1026,7 @@
 
   document.getElementById('pwdSaveBtn').addEventListener('click', changePassword);
   document.getElementById('tfaStartBtn').addEventListener('click', startTfaSetup);
+  document.getElementById('tfaPassword').addEventListener('keydown', e => { if (e.key === 'Enter') startTfaSetup(); });
   document.getElementById('tfaCopyBtn').addEventListener('click', copyManualCode);
   document.getElementById('tfaEnableBtn').addEventListener('click', enableTfa);
   document.getElementById('tfaCancelSetupBtn').addEventListener('click', cancelTfaSetup);

@@ -377,7 +377,7 @@
         // Not logged in — show auth options
         const redirectParam = encodeURIComponent(pageUrl);
         document.getElementById('signInLink').href   = `/login?redirect=${redirectParam}`;
-        document.getElementById('registerLink').href = `/register`;
+        document.getElementById('registerLink').href = `/register?redirect=${redirectParam}`;
         document.getElementById('guestSub').textContent =
           `${_invitation.invitedBy} has invited you to join ${_invitation.orgName} as a ${_invitation.role}.`;
         document.getElementById('guestDetail').innerHTML = detailHtml(_invitation);

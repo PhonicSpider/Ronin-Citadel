@@ -52,7 +52,7 @@
       display: inline-block; font-size: var(--font-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       padding: 1px 7px; margin: 0 4px 2px 0; border-radius: var(--radius-md); border: 1px solid var(--border-2); color: var(--text-dim);
     }
-    .st-pill.owner  { color: var(--red-bright); border-color: var(--red-bright); }
+    .st-pill.owner  { color: var(--red-text); border-color: var(--red-bright); }
     .st-pill.role   { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 50%, transparent); }
     .st-pill.low    { color: #44dd88; border-color: rgba(0, 170, 68, 0.5); }
     .st-pill.medium { color: #e6a817; border-color: rgba(230, 168, 23, 0.5); }
@@ -333,7 +333,7 @@
     <div id="decideAlert" class="alert alert-error" style="display:none;"></div>
     <div class="modal-actions">
       <button class="btn btn-primary" id="decideApprove" type="button">Approve and generate</button>
-      <button class="btn btn-ghost" id="decideReject" type="button" style="color:var(--red-bright); border-color:var(--red-bright);">Reject</button>
+      <button class="btn btn-ghost" id="decideReject" type="button" style="color:var(--red-text); border-color:var(--red-bright);">Reject</button>
       <button class="btn btn-ghost" id="decideCancel" type="button">Cancel</button>
     </div>
   </div>
@@ -703,7 +703,7 @@
         '<div class="st-meta">' + esc(r.description || 'No description.') + '</div>' +
         '<div style="margin-bottom:var(--space-md);">' +
         (r.canEdit ? '<button class="btn btn-ghost btn-sm" type="button" data-role-edit="' + esc(r.id) + '">Edit role</button> ' : '') +
-        (r.canDelete ? '<button class="btn btn-ghost btn-sm" type="button" data-role-delete="' + esc(r.id) + '" style="color:var(--red-bright); border-color:var(--red-bright);">Delete role</button>' : '') +
+        (r.canDelete ? '<button class="btn btn-ghost btn-sm" type="button" data-role-delete="' + esc(r.id) + '" style="color:var(--red-text); border-color:var(--red-bright);">Delete role</button>' : '') +
         (!r.canEdit && r.builtinKey === 'master_admin' ? '<span class="st-empty">Master admin always holds every permission and cannot be edited.</span>' : '') +
         '</div>' +
         '<h3>What it can do (' + held.length + ')</h3>' +

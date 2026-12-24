@@ -93,7 +93,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--red-bright);
+  color: var(--red-text);
   margin-bottom: 10px;
 }
 
@@ -350,7 +350,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--red-bright);
+  color: var(--red-text);
 }
 
 .tool-info-panel--dev   .info-panel-label { color: #bbbb44; }

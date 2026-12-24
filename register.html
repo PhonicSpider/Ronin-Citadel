@@ -152,7 +152,7 @@
 
     .form-error {
       font-size: var(--font-xs);
-      color: var(--red-bright);
+      color: var(--red-text);
       margin-top: 2px;
       display: none;
     }
@@ -556,7 +556,10 @@
             btn.textContent = 'Create Account';
             return;
           }
-          window.location.href = '/login?registered=1';
+          // Carry on to where they were headed (an invitation, say). The sign-in
+          // page is what checks that the address belongs to this site.
+          const next = new URLSearchParams(window.location.search).get('redirect');
+          window.location.href = '/login?registered=1' + (next ? '&redirect=' + encodeURIComponent(next) : '');
         })
         .catch(() => {
           document.getElementById('globalErrorText').textContent = 'Could not reach the server. Is it running?';

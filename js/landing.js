@@ -71,16 +71,19 @@ PAGE_CONFIG.featureList.forEach((item, i) => {
   li.className = 'feature-item' + (i === 0 ? ' active' : '');
   li.dataset.card = item.card;
   li.textContent = item.label;
+  li.tabIndex = 0;
+  li.setAttribute('role', 'button');
   listEl.appendChild(li);
 });
 
 // ── Render feature cards ─────────────────────────────────────────────────────
 const cardsEl = document.getElementById('featureCards');
 PAGE_CONFIG.cards.forEach(card => {
-  const div = document.createElement('div');
+  // A real link, so it can be tabbed to and opened in a new tab.
+  const div = document.createElement(card.href ? 'a' : 'div');
   div.className = 'feature-card';
   div.id = 'card-' + card.id;
-  if (card.href) div.addEventListener('click', () => { window.location = card.href; });
+  if (card.href) div.href = card.href;
 
   const imgStyle = card.img ? ` style="background-image:url('${card.img}')"` : '';
   div.innerHTML = `
@@ -109,8 +112,15 @@ listEl.addEventListener('click', e => {
   if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
+listEl.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  e.target.click();
+});
+
 // ── Search filter ────────────────────────────────────────────────────────────
 const searchInput = document.getElementById('searchInput');
+searchInput.setAttribute('aria-label', 'Search features');
 searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') filterCards(); });
 
 function filterCards() {

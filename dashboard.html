@@ -587,7 +587,7 @@
     .mm-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid #1e1e1e; }
     .mm-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
     .mm-danger .modal-input { flex: 1; }
-    .mm-danger-btn { background: transparent; color: var(--red-bright); border: 1px solid var(--red-bright); }
+    .mm-danger-btn { background: transparent; color: var(--red-text); border: 1px solid var(--red-bright); }
     .mm-danger-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     /* ── Dev mode banner ── */
@@ -768,6 +768,25 @@
     }
     .fw-add-form input:focus { border-color: var(--red); }
     .fw-proto { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
+
+    /* ── Game server rows ── */
+    .gs-server {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; border: 1px solid var(--border);
+      border-radius: 5px; margin-bottom: 8px; background: var(--bg-2);
+    }
+    .gs-head { display: flex; align-items: center; gap: 10px; }
+    .gs-status { font-size: 11px; color: var(--text-muted); }
+    .gs-status.gs-online { color: var(--online); }
+    .gs-status.gs-starting, .gs-status.gs-unreachable { color: #ffaa00; }
+    .gs-command { display: flex; gap: 6px; }
+    .gs-input {
+      flex: 1; min-width: 0; padding: 6px 10px; background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: 4px; color: var(--text); font: 12px 'Cascadia Code','Consolas',monospace;
+    }
+    .gs-input:focus-visible { border-color: var(--cyan); }
+    .gs-note { font-size: 12px; color: var(--text-muted); padding: 6px 0; }
+    .gs-error { color: var(--red-text); }
 
     /* ── Console panel ── */
     .console-output {
@@ -978,6 +997,16 @@
     </div>
   </aside>
 
+  <!-- ── Game Servers Panel ── -->
+  <aside class="side-panel" id="serversPanel" aria-label="Game servers" hidden>
+    <div class="side-panel-header">
+      <span class="sp-title" id="serversPanelTitle">Game servers</span>
+      <button class="sp-iconbtn" id="serversRefresh" aria-label="Refresh servers" title="Refresh">⟳</button>
+      <button class="sp-iconbtn" id="serversClose"   aria-label="Close">✕</button>
+    </div>
+    <div class="side-panel-body" id="serversList"></div>
+  </aside>
+
   <!-- ── Console Panel ── -->
   <aside class="side-panel" id="consolePanel" aria-label="Server console" hidden>
     <div class="side-panel-header">
@@ -1004,6 +1033,7 @@
        dashboard.js boots the page and calls webInit() after initShell resolves. -->
   <script src="/js/spiderweb.js"></script>
   <script src="/js/console.js"></script>
+  <script src="/js/game-servers.js"></script>
   <script src="/js/machine-modals.js"></script>
   <script src="/js/dashboard.js"></script>
   <script src="/js/cookie-notice.js" defer></script>

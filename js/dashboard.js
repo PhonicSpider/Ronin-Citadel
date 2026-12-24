@@ -138,6 +138,7 @@
     ctx.machines = [];
     setMachine(null);
     closeFirewall();
+    window.RC_gameServers?.close();
     await loadMachines();
     setNavLinks();
     if (typeof window.webSetRole === 'function') window.webSetRole(ctx.role);
@@ -150,7 +151,7 @@
     // The org list was already fetched at boot (resolveOrgRole); no second request.
     if (!ctx.orgs.length) {
       section.innerHTML = '<div class="sb-label">Servers</div>'
-        + '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">No orgs yet — <a href="/register" style="color:var(--cyan-dim);">create one</a>.</div>';
+        + '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">No orgs yet — <a href="/dashboard/orgs" style="color:var(--cyan-dim);">create one</a>.</div>';
       return;
     }
 
@@ -179,6 +180,7 @@
       const name = document.createElement('span');
       name.className = 'server-name';
       name.textContent = srv.name;          // server names come from the database
+      if (srv.status === 'unreachable') div.title = "Can't reach this server";
       div.append(dot, name);
       section.appendChild(div);
     });
@@ -242,7 +244,7 @@
       const data = await relay(machine.id, { action: 'firewall', firewall: { op: 'list' } });
       rules = Array.isArray(data?.rules) ? data.rules : [];
     } catch (err) {
-      listEl.innerHTML = `<div style="color:var(--red-bright);font-size:12px;">${escHtml(err.message)}</div>`;
+      listEl.innerHTML = `<div style="color:var(--red-text);font-size:12px;">${escHtml(err.message)}</div>`;
       return;
     }
 
@@ -360,9 +362,15 @@
     window.RC_openConsole(machine.id, machine.name);
   }
 
+  async function openServers() {
+    const machine = await ensureMachine();
+    if (machine) window.RC_gameServers?.open(machine);
+  }
+
   // Expose the controller for spiderweb.js's action dispatcher.
   window.RC_dashboard = {
-    ensureMachine, openFirewall, closeFirewall, refreshFirewall, rsmStatus, rsmRestart, openConsole,
+    ensureMachine, openFirewall, closeFirewall, refreshFirewall, rsmStatus, rsmRestart, openConsole, openServers,
+    role: () => ctx.role,
     // data for the spider web
     orgSlug: () => ctx.orgSlug, orgId: () => ctx.orgId, orgs: () => ctx.orgs, machines: () => ctx.machines, machine: () => ctx.machine,
     setMachine, switchOrg, reloadMachines: loadMachines,
