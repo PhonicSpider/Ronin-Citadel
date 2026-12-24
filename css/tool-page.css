@@ -488,3 +488,5 @@
     --tool-hero-name-size: 24px;
   }
 }
+
+.tool-version { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }

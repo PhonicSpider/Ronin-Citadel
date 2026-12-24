@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ronin Citadel is a web portal for managing your game servers, firewall rules and team from anywhere, with no inbound ports to open.">
+  <meta name="description" content="Ronin Citadel: professional tools built for everyday people. Run your game servers from anywhere and look after your PC.">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -14,81 +14,146 @@
   <link rel="stylesheet" href="/css/landing.css">
 </head>
 <body>
+  <div class="webbg" aria-hidden="true"><svg id="web" viewBox="-550 -550 1100 1100"></svg></div>
   <div class="top-accent-bar"></div>
 
-  <nav class="navbar">
-    <a href="/" class="nav-logo" id="navLogo"></a>
-    <div class="nav-center">
-      <span class="nav-title" id="navTitle"></span>
-    </div>
-    <div class="nav-actions" id="navActions"></div>
+  <nav class="navbar home-nav">
+    <a href="/" class="home-logo"><img src="/images/screenshots/rclogo.webp" alt="Ronin Citadel"></a>
+    <a class="home-link" href="#servers">Game servers</a>
+    <a class="home-link" href="#pc">Your PC</a>
+    <a class="home-link" href="#more">More tools</a>
+    <a class="home-link" href="#developer">About me</a>
+    <a class="btn btn-ghost" href="/login" data-auth="out">Sign In</a>
+    <a class="btn btn-primary" href="/register" data-auth="out">Sign Up</a>
+    <a class="btn btn-primary" href="/dashboard" data-auth="in" hidden>Open Dashboard</a>
   </nav>
 
-  <div class="page-layout">
-
-    <aside class="sidebar-left">
-      <div class="sidebar-heading">Features</div>
-      <ul class="feature-list" id="featureList"></ul>
-    </aside>
-
-    <main class="main-content">
-
-      <div class="hero" id="hero"></div>
-
-      <div class="hero-divider"></div>
-
-      <div id="features">
-        <div class="search-container">
-          <input
-            type="text"
-            class="search-input"
-            id="searchInput"
-            placeholder="Search features and documentation..."
-          >
-          <button class="search-btn" onclick="filterCards()">Search</button>
+  <main>
+    <header class="home-hero">
+      <div class="hero-in">
+        <div class="kicker intro">Ronin Citadel</div>
+        <h1 class="intro">Professional tools.<span>Built for everyday people.</span></h1>
+        <p class="hero-lead intro">Where would you like to start?</p>
+        <div class="doors intro">
+          <a class="door" href="#servers" style="--accent:#8b96ff"><small>Game servers</small><strong>Run your game servers</strong><em>Control them from anywhere.</em><b>Server Manager + Citadel Portal →</b></a>
+          <a class="door" href="#pc" style="--accent:#ff6a4f"><small>Your computer</small><strong>Look after your PC</strong><em>Find out what is wrong and fix it.</em><b>Ronin Vitals →</b></a>
         </div>
-
-        <div class="section-label">Getting Started</div>
-        <div id="guideBanner"></div>
-
-        <div class="section-label" style="margin-top:32px;">Core Applications</div>
-        <div class="feature-cards" id="featureCards"></div>
       </div>
+    </header>
 
-    </main>
+    <section class="flag" id="servers" style="--accent:#8b96ff">
+      <div class="wrap two">
+        <div class="reveal">
+          <a class="frame" href="/server-manager" data-app="rsm" data-event="card"><img src="/images/apps/portal-servers.webp" alt="The Citadel Portal listing game servers with start, stop and restart buttons" loading="lazy"></a>
+          <div class="readout" aria-hidden="true"><span>Example</span><pre>&gt; start "Survival World"
+[info] Loading world...
+[info] Listening on port 25565
+[chat] Alex joined the game</pre></div>
+        </div>
+        <div class="reveal">
+          <div class="kick">Game servers</div>
+          <h2>Run your game servers</h2>
+          <p class="lede">Ronin Server Manager runs your servers on your own machine. Connect it to the Citadel Portal and control them from any browser, with friends helping if you like.</p>
+          <div class="points">
+          <div><h3>Start and stop</h3><p>One click, no command line.</p></div>
+          <div><h3>Live console</h3><p>See what your server is doing.</p></div>
+          <div><h3>From anywhere</h3><p>No open ports on your machine.</p></div>
+          <div><h3>Your team</h3><p>Choose what each friend can do.</p></div>
+          </div>
+          <div class="actions"><a class="btn btn-primary" href="/register" data-auth="out">Create account</a><a class="btn btn-primary" href="/dashboard" data-auth="in" hidden>Open Dashboard</a><a class="btn btn-ghost" href="/server-manager" data-app="rsm" data-event="card">About Server Manager</a><a class="btn btn-ghost" href="https://github.com/PhonicSpider/Ronin-Server-Manager/releases/latest" data-download="rsm" data-app="rsm" data-event="download">Download <span data-version="rsm"></span></a></div>
+          <p class="fine">The portal needs an account. Windows 10 or 11. <a href="/get-started">Setup guide</a><br>
+          In the portal: <a href="/live-console">console</a>, <a href="/remote-access">remote access</a>, <a href="/team-management">teams</a>, <a href="/role-based-access">roles</a>, <a href="/two-factor-auth">two-factor sign-in</a></p>
+        </div>
+      </div>
+    </section>
 
-    <aside class="sidebar-right"></aside>
+    <section class="flag flip" id="pc" style="--accent:#ff6a4f">
+      <div class="wrap two">
+        <div class="reveal">
+          <a class="frame" href="/system-health" data-app="vitals" data-event="card"><img src="/images/apps/vitals-home.webp" alt="Ronin Vitals home screen asking which area you would like to check" loading="lazy"></a>
+          <div class="readout" aria-hidden="true"><span>Example</span><pre>Checking your drives... OK
+Checking Windows updates... 2 waiting
+Checking recent crashes... none
+Checking startup programs... done</pre></div>
+        </div>
+        <div class="reveal">
+          <div class="kick">Your computer</div>
+          <h2>Look after your PC</h2>
+          <p class="lede">Ronin Vitals checks your hardware, software and security. Pick the symptom that matches your problem and follow the guided steps.</p>
+          <div class="points">
+          <div><h3>Health checks</h3><p>Spot problems before they grow.</p></div>
+          <div><h3>Guided fixes</h3><p>Start from what you see going wrong.</p></div>
+          <div><h3>Security checks</h3><p>Look for suspicious files and tasks.</p></div>
+          <div><h3>Debloating</h3><p>Remove what you do not need.</p></div>
+          </div>
+          <div class="actions"><a class="btn btn-primary" href="https://github.com/PhonicSpider/Ronin-Vitals/releases/latest" data-download="vitals" data-app="vitals" data-event="download">Download Vitals <span data-version="vitals"></span></a><a class="btn btn-ghost" href="/system-health" data-app="vitals" data-event="card">Learn more</a></div>
+          <p class="fine">No account needed. Windows 10 or 11.</p>
+        </div>
+      </div>
+    </section>
 
-  </div>
+    <section class="band" id="more">
+      <div class="wrap">
+        <h2 class="reveal">More tools</h2>
+        <p class="sub reveal">Smaller helpers that each do one job.</p>
+        <div class="cards">
+          <article class="card reveal">
+            <a class="card-media" href="/disk-manager" data-app="disk" data-event="card"><img src="/images/cards/tree-view.webp" alt="Ronin Disk Manager showing folder sizes" loading="lazy"></a>
+            <div class="card-body">
+              <div class="eyebrow">Storage <span data-version="disk"></span></div>
+              <h3><a href="/disk-manager" data-app="disk" data-event="card">Ronin Disk Manager</a></h3>
+              <p>See what is filling your drives, find duplicates and clean up safely to the Recycle Bin.</p>
+              <div class="tags"><span>Tree and treemap</span><span>Duplicates</span><span>Safe cleanup</span></div>
+              <div class="actions"><a class="btn btn-primary" href="https://github.com/PhonicSpider/Ronin-Disk-Manager/releases/latest" data-download="disk" data-app="disk" data-event="download">Download</a><a class="btn btn-ghost" href="/disk-manager" data-app="disk" data-event="card">Learn more</a></div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <a class="card-media" href="/firewall" data-app="portier" data-event="card"><img src="/images/screenshots/portier-overview.png" alt="Ronin Portier listing firewall rules" loading="lazy"></a>
+            <div class="card-body">
+              <div class="eyebrow">Firewall <span data-version="portier"></span></div>
+              <h3><a href="/firewall" data-app="portier" data-event="card">Ronin Portier</a></h3>
+              <p>See which program is using which port, then allow or block it. No command line.</p>
+              <div class="tags"><span>Live lookup</span><span>Port profiles</span><span>Conflict warnings</span></div>
+              <div class="actions"><a class="btn btn-primary" href="https://github.com/PhonicSpider/Ronin-Portier/releases/latest" data-download="portier" data-app="portier" data-event="download">Download</a><a class="btn btn-ghost" href="/firewall" data-app="portier" data-event="card">Learn more</a></div>
+            </div>
+          </article>
+        </div>
+        <p class="sub soon reveal">Coming soon: <a href="/forge" data-app="forge" data-event="card">Ronin Forge</a>, for downloading and setting up game servers.</p>
+      </div>
+    </section>
 
-  <!-- landing-config.js must load before landing.js -->
-  <script src="/js/landing-config.js"></script>
-  <script src="/js/landing.js"></script>
+    <section class="band" id="developer">
+      <div class="wrap dev">
+        <img class="face reveal" src="/images/home/phonicspider.webp" alt="Cartoon portrait of PhonicSpider in a brown hat and red jacket, with a robot spider" loading="lazy">
+        <div class="reveal">
+          <h2>Hi, I’m PhonicSpider.</h2>
 
-  <script>
-    // If the visitor already has a live session, swap the CTAs so they don't
-    // see "Sign Up / Open Portal" — instead give them direct portal nav links.
-    (function () {
-      // Display hint only: the access token lives in memory and cannot be read
-      // here, so use the non-secret user record that api.js keeps in sessionStorage.
-      // The dashboard still verifies the real session before showing anything.
-      try {
-        if (!JSON.parse(sessionStorage.getItem('rc_user'))?.username) return;
-      } catch { return; }
+          <div class="about">
+            <div class="about-slides">
+              <section class="about-slide">
+                <h3>Who I am</h3>
+                <p>I spent 15 years as a maintenance technician before moving into IT. I don’t consider myself a developer, as I’m still very much learning the process and how things work.</p>
+                <p>I’ve been working with computers and games most of my life. My career in maintenance kept that to a minimum for a long time, but now that I’m in IT professionally, I get to indulge in all the fun tech stuff and make awesome tools for the average user, the kind that are usually behind a paywall or subscription.</p>
+              </section>
+              <section class="about-slide">
+                <h3>Why I do it</h3>
+                <p>I love making things simple for people. I love giving the average person the ability to fix and use their own equipment without needing a professional.</p>
+                <p>The first tool I built for that reason was a very basic version of Ronin Portier, to help people check their firewalls and look after their security without needing a manual to get to it. Making it got me thinking that there are a lot of things the average person could do if they just knew how to get there, or if it was simplified for them. And here we are, with a whole suite of tools.</p>
+              </section>
+              <section class="about-slide">
+                <h3>Where it’s going</h3>
+                <p>I plan on having simple and complex tools for any issue or service you may want, whether it’s taking care of your own system or doing tasks you’d normally have to pay a subscription for.</p>
+                <p>Realistically, I want to be able to point to a free application when someone asks me for recommendations on taking care of their systems. Eventually, Citadel will be full of tools, for every occasion. And we can build them together!</p>
+              </section>
+            </div>
+          </div>
 
-      // Replace navbar action buttons
-      const navEl = document.getElementById('navActions');
-      if (navEl) {
-        navEl.innerHTML = '<a href="/dashboard" class="btn btn-primary">⬡ Dashboard</a>';
-      }
+          <a class="btn btn-ghost" href="https://github.com/PhonicSpider">Build with me on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-      // Replace hero CTAs
-      const heroEl = document.querySelector('.hero-actions');
-      if (heroEl) {
-        heroEl.innerHTML = '<a href="/dashboard" class="btn btn-primary">⬡ Go to Dashboard</a>';
-      }
-    })();
-  </script>
   <footer class="site-footer">
     <div class="site-footer-links">
       Ronin Citadel · Ronin Empire &nbsp;·&nbsp; <a href="/terms">Terms</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/cookies">Cookies</a> &nbsp;·&nbsp; <button type="button" class="footer-link" data-cookie-settings>Cookie settings</button>
@@ -97,6 +162,12 @@
       Game names, logos, images and other marks are the property of their respective owners and are used only to identify the games the service works with. Ronin Citadel is not affiliated with or endorsed by them.
     </div>
   </footer>
+
+  <script src="/js/vendor/gsap.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/apps.js"></script>
+  <script src="/js/landing.js"></script>
+  <script src="/js/about.js"></script>
   <script src="/js/cookie-notice.js" defer></script>
 </body>
 </html>

@@ -80,7 +80,7 @@ if (tool.type === 'feature' && tool.badge) {
 } else {
   ctaHtml = `
     <a href="${tool.download}" class="btn btn-primary btn-lg">
-      ⬇ Download ${tool.name}${tool.size ? `<span class="btn-meta">${tool.size}</span>` : ''}
+      ⬇ Download ${tool.name}${tool.size ? `<span class="btn-meta" data-release="size">${tool.size}</span>` : ''}
     </a>
     ${tool.github ? `<a href="${tool.github}" class="btn btn-ghost btn-lg">View on GitHub</a>` : ''}
   `;
@@ -92,11 +92,32 @@ document.getElementById('toolHeroInner').innerHTML = `
   <div class="tool-eyebrow">${tool.eyebrow}</div>
   <h1 class="tool-name">${tool.name}</h1>
   <p class="tool-tagline">${tool.tagline}</p>
+  ${tool.download ? `<p class="tool-version">Version <span data-release="version">${tool.version}</span></p>` : ''}
   <div class="tool-cta">${ctaHtml}</div>
 `;
 
 // ── Render body ──────────────────────────────────────────────────────────────
 const bodyEl = document.getElementById('toolBody');
+
+// The newest release, so the version and download link are never out of date.
+// The values in tool-page-config.js show until this answers, or if it cannot.
+function showRelease() {
+  if (!tool.download) return;
+  const app = tool.id === 'private' ? 'vitals' : tool.id;
+  RCApps.track(app, 'view');
+  document.querySelectorAll(`a[href="${tool.download}"]`).forEach(a => {
+    a.dataset.app = app;
+    a.dataset.event = 'download';
+  });
+  RCApps.releases().then(all => {
+    const release = all[app];
+    if (!release) return;
+    const size = release.sizeBytes ? `~${Math.round(release.sizeBytes / 1048576)} MB` : tool.size;
+    document.querySelectorAll('[data-event="download"]').forEach(a => { a.href = release.downloadUrl; });
+    document.querySelectorAll('[data-release="version"]').forEach(el => { el.textContent = release.version; });
+    document.querySelectorAll('[data-release="size"]').forEach(el => { el.textContent = size; });
+  });
+}
 
 // Build screenshots HTML
 function buildScreenshots(shots) {
@@ -188,10 +209,10 @@ function buildInfoPanel(t) {
     <div class="tool-info-panel">
       <div class="info-panel-label">Download</div>
       <div class="tool-info-meta">
-        <div class="meta-item"><span class="meta-label">Version</span><span class="meta-value">${t.version}</span></div>
+        <div class="meta-item"><span class="meta-label">Version</span><span class="meta-value" data-release="version">${t.version}</span></div>
         <div class="meta-item"><span class="meta-label">Platform</span><span class="meta-value">${t.platform}</span></div>
         <div class="meta-item"><span class="meta-label">Requires</span><span class="meta-value">${t.requires}</span></div>
-        <div class="meta-item"><span class="meta-label">Size</span><span class="meta-value">${t.size}</span></div>
+        <div class="meta-item"><span class="meta-label">Size</span><span class="meta-value" data-release="size">${t.size}</span></div>
       </div>
       <a href="${t.download}" class="btn btn-primary btn-lg">⬇ Download ${t.name}</a>
       ${t.github ? `<a href="${t.github}" class="btn btn-ghost" style="margin-top:8px">View Source on GitHub</a>` : ''}
@@ -212,3 +233,5 @@ bodyEl.innerHTML = `
     ${buildInfoPanel(tool)}
   </div>
 `;
+
+showRelease();

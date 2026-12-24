@@ -1,131 +1,97 @@
-/* landing.js — Ronin Citadel landing page rendering
-   Depends on: js/landing-config.js (PAGE_CONFIG must be loaded first)
-   Reads PAGE_CONFIG and builds all dynamic DOM on page load.                 */
+/* landing.js — home page behaviour. The content lives in index.html.
+   Depends on js/api.js, js/apps.js and js/vendor/gsap.min.js.                 */
 
-// ── Render navbar ────────────────────────────────────────────────────────────
-const navLogo = document.getElementById('navLogo');
-navLogo.innerHTML = `<img class="logo-icon" src="${PAGE_CONFIG.logoIcon}" alt="Ronin Citadel Logo">`;
-
-document.getElementById('navTitle').textContent = PAGE_CONFIG.navTitle;
-
-const navActionsEl = document.getElementById('navActions');
-PAGE_CONFIG.navLinks.forEach(link => {
-  const a = document.createElement('a');
-  a.href = link.href;
-  a.className = `btn btn-${link.style}`;
-  a.textContent = link.label;
-  navActionsEl.appendChild(a);
-});
-
-// ── Render hero ──────────────────────────────────────────────────────────────
-const { hero } = PAGE_CONFIG;
-document.getElementById('hero').innerHTML = `
-  <div class="hero-eyebrow">${hero.eyebrow}</div>
-  <h1 class="hero-title">
-    ${hero.titleLine1}<br>
-    <span>${hero.titleHighlight}</span>
-  </h1>
-  <p class="hero-sub">${hero.subtitle}</p>
-  <p class="hero-sub-highlight">${hero.subtitleHighlight}</p>
-  <div class="hero-actions">
-    ${hero.cta.map(c => `<a href="${c.href}" class="btn btn-${c.style}">${c.label}</a>`).join('')}
-  </div>
-`;
-
-// ── Render guide banner ──────────────────────────────────────────────────────
-const { guide } = PAGE_CONFIG;
-const guideBannerEl = document.getElementById('guideBanner');
-if (guideBannerEl && guide) {
-  const banner = document.createElement('div');
-  banner.className = 'guide-banner';
-  banner.id = 'card-setup';
-  banner.addEventListener('click', () => { window.location = guide.href; });
-  banner.innerHTML = `
-    <div class="guide-banner-left">
-      <div class="guide-banner-icon">${guide.icon}</div>
-      <div class="guide-banner-text">
-        <div class="guide-banner-eyebrow">${guide.eyebrow}</div>
-        <h2 class="guide-banner-title">${guide.title}</h2>
-        <p class="guide-banner-desc">${guide.desc}</p>
-        <div class="guide-banner-tags">
-          ${guide.tags.map(t => `<span class="guide-tag">${t}</span>`).join('')}
-        </div>
-      </div>
-    </div>
-    <div class="guide-banner-right">
-      <ol class="guide-steps-preview">
-        ${guide.steps.map(s => `<li>${s}</li>`).join('')}
-      </ol>
-      <a href="${guide.href}" class="btn btn-primary guide-banner-cta" onclick="event.stopPropagation()">
-        Begin Setup Guide →
-      </a>
-    </div>
-  `;
-  guideBannerEl.appendChild(banner);
+// ── Signed in or not ─────────────────────────────────────────────────────────
+// Elements marked data-auth="in" / "out" are shown to match. The flag decides
+// what to draw first; the server then confirms it.
+function showButtons(signedIn) {
+  document.querySelectorAll('[data-auth]').forEach(el => {
+    el.hidden = (el.dataset.auth === 'in') !== signedIn;
+  });
 }
+showButtons(RC.hasSignedInHint());
+if (RC.hasSignedInHint()) RC.tryAuth().then(user => showButtons(Boolean(user)));
 
-// ── Render feature sidebar list ──────────────────────────────────────────────
-const listEl = document.getElementById('featureList');
-PAGE_CONFIG.featureList.forEach((item, i) => {
-  const li = document.createElement('li');
-  li.className = 'feature-item' + (i === 0 ? ' active' : '');
-  li.dataset.card = item.card;
-  li.textContent = item.label;
-  li.tabIndex = 0;
-  li.setAttribute('role', 'button');
-  listEl.appendChild(li);
+// ── Latest versions and download links ───────────────────────────────────────
+RCApps.releases().then(all => {
+  document.querySelectorAll('[data-version]').forEach(el => {
+    const release = all[el.dataset.version];
+    if (release) el.textContent = `v${release.version}`;
+  });
+  document.querySelectorAll('[data-download]').forEach(el => {
+    const release = all[el.dataset.download];
+    if (release) el.href = release.downloadUrl;
+  });
 });
 
-// ── Render feature cards ─────────────────────────────────────────────────────
-const cardsEl = document.getElementById('featureCards');
-PAGE_CONFIG.cards.forEach(card => {
-  // A real link, so it can be tabbed to and opened in a new tab.
-  const div = document.createElement(card.href ? 'a' : 'div');
-  div.className = 'feature-card';
-  div.id = 'card-' + card.id;
-  if (card.href) div.href = card.href;
+// ── Motion ───────────────────────────────────────────────────────────────────
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const imgStyle = card.img ? ` style="background-image:url('${card.img}')"` : '';
-  div.innerHTML = `
-    <div class="card-img"${imgStyle}></div>
-    <div class="card-icon-wrap">
-      <span class="card-icon-large">${card.icon}</span>
-    </div>
-    <div class="card-body">
-      ${card.badge   ? `<span class="card-badge">${card.badge}</span>` : ''}
-      ${card.eyebrow ? `<div class="card-eyebrow">${card.eyebrow}</div>` : ''}
-      <h2 class="card-title">${card.title}</h2>
-      <p class="card-desc">${card.desc}</p>
-      <div class="card-tags">${card.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-    </div>
-  `;
-  cardsEl.appendChild(div);
+// The web behind the page: spokes and sagging rings.
+const web = document.getElementById('web');
+const SPOKES = 14;
+const RINGS = [70, 130, 200, 270, 340, 420, 500];
+const point = (i, r) => [Math.cos(i / SPOKES * Math.PI * 2) * r, Math.sin(i / SPOKES * Math.PI * 2) * r];
+const shape = (tag, attrs) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  web.append(el);
+  return el;
+};
+const strands = [];
+for (let i = 0; i < SPOKES; i++) {
+  const [x, y] = point(i, 540);
+  strands.push(shape('line', { x1: 0, y1: 0, x2: x, y2: y }));
+}
+for (const r of RINGS) {
+  let d = `M ${point(0, r)}`;
+  for (let i = 1; i <= SPOKES; i++) d += ` Q ${point(i - 0.5, r * 0.88)} ${point(i, r)}`;
+  strands.push(shape('path', { d }));
+}
+const beads = [2, 5, 9, 12].map((i, n) => {
+  const [cx, cy] = point(i, RINGS[2 + n % 3]);
+  return shape('circle', { r: 4, cx, cy });
 });
 
-// ── Sidebar → scroll-to-card ─────────────────────────────────────────────────
-listEl.addEventListener('click', e => {
-  const item = e.target.closest('.feature-item[data-card]');
-  if (!item) return;
-  document.querySelectorAll('.feature-item').forEach(el => el.classList.remove('active'));
-  item.classList.add('active');
-  const card = document.getElementById('card-' + item.dataset.card);
-  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+// Short example readouts under the two main screenshots, typed out.
+document.querySelectorAll('.readout pre').forEach(el => {
+  const lines = el.textContent.trim().split('\n').map(line => line.trim());
+  if (calm) { el.textContent = lines.join('\n'); return; }
+  let line = 0, ch = 0;
+  el.textContent = '';
+  (function type() {
+    if (line === lines.length) {
+      setTimeout(() => { line = ch = 0; el.textContent = ''; type(); }, 3500);
+      return;
+    }
+    el.textContent += lines[line][ch++];
+    if (ch >= lines[line].length) { el.textContent += '\n'; line++; ch = 0; setTimeout(type, 500); }
+    else setTimeout(type, 28);
+  })();
 });
 
-listEl.addEventListener('keydown', e => {
-  if (e.key !== 'Enter' && e.key !== ' ') return;
-  e.preventDefault();
-  e.target.click();
-});
+if (!calm && window.gsap) {
+  strands.forEach((s, i) => {
+    const length = s.getTotalLength();
+    gsap.fromTo(s, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 1.4, delay: i * 0.06, ease: 'power2.out' });
+  });
+  gsap.to(web, { rotation: 360, duration: 240, repeat: -1, ease: 'none', transformOrigin: '50% 50%' });
+  gsap.to(beads, { opacity: 0.25, duration: 1.3, stagger: 0.4, repeat: -1, yoyo: true });
+  gsap.from('.intro', { y: 34, opacity: 0, duration: 0.9, stagger: 0.16, delay: 0.35, ease: 'power3.out', clearProps: 'transform' });
 
-// ── Search filter ────────────────────────────────────────────────────────────
-const searchInput = document.getElementById('searchInput');
-searchInput.setAttribute('aria-label', 'Search features');
-searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') filterCards(); });
+  const seen = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach((e, i) => {
+    gsap.to(e.target, { y: 0, opacity: 1, duration: 0.8, delay: i * 0.12, ease: 'power3.out' });
+    seen.unobserve(e.target);
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => { gsap.set(el, { y: 40, opacity: 0 }); seen.observe(el); });
 
-function filterCards() {
-  const q = searchInput.value.toLowerCase().trim();
-  document.querySelectorAll('.feature-card').forEach(card => {
-    card.style.display = !q || card.textContent.toLowerCase().includes(q) ? '' : 'none';
+  // The smaller cards lean toward a mouse pointer.
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const box = card.getBoundingClientRect();
+      gsap.to(card, { rotateY: ((e.clientX - box.left) / box.width - 0.5) * 5, rotateX: -((e.clientY - box.top) / box.height - 0.5) * 5, transformPerspective: 900, duration: 0.4 });
+    });
+    card.addEventListener('pointerleave', () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.6 }));
   });
 }

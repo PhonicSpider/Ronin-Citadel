@@ -145,6 +145,17 @@
             <div class="sc-grid-area" id="dashArea" aria-live="polite"></div>
           </section>
 
+          <section id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" hidden>
+            <div class="section-card">
+              <div class="section-title" style="margin-bottom:4px;">Apps, last 30 days</div>
+              <p style="color:var(--text-muted);margin-bottom:var(--space-md);">Anonymous counts from the website. GitHub downloads are all time, from GitHub.</p>
+              <div style="overflow-x:auto;"><table style="width:100%;text-align:left;border-collapse:collapse;">
+                <thead><tr><th>App</th><th>Page views</th><th>Card clicks</th><th>Download clicks</th><th>GitHub downloads</th></tr></thead>
+                <tbody id="appRows"></tbody>
+              </table></div>
+            </div>
+          </section>
+
           <section id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
             <div class="section-card" id="reportForm" hidden style="margin-bottom:var(--space-lg);">
               <div class="section-title" style="margin-bottom:4px;">Request a report</div>
@@ -378,6 +389,7 @@
 
   const TABS = [
     { id: 'overview', label: 'Overview',      perm: 'dashboard.view', load: () => loadOverview() },
+    { id: 'apps',     label: 'App stats',     perm: 'dashboard.view', load: () => loadAppStats() },
     { id: 'reports',  label: 'Reports',       any: ['reports.request', 'reports.view', 'reports.approve'], load: () => loadReports() },
     { id: 'orgs',     label: 'Organizations', perm: 'orgs.read',      load: () => { if (!$('orgRows').children.length) loadOrgs(); } },
     { id: 'users',    label: 'Users',         perm: 'users.read',     load: () => { if (!$('userRows').children.length) loadUsers(); } },
@@ -566,6 +578,16 @@
     $('dashRange').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     loadOverview();
   });
+
+  // ── App stats ────────────────────────────────────────────────────────────────
+  const APP_NAMES = { vitals: 'Ronin Vitals', rsm: 'Server Manager', portier: 'Ronin Portier', disk: 'Disk Manager', forge: 'Ronin Forge' };
+  async function loadAppStats() {
+    try {
+      const { apps } = await get('/api/apps/stats?days=30');
+      $('appRows').innerHTML = apps.map(a => '<tr><td>' + esc(APP_NAMES[a.app] ?? a.app) + '</td>' +
+        [a.views, a.cardClicks, a.downloadClicks, a.githubDownloads].map(n => '<td>' + esc(n ?? '—') + '</td>').join('') + '</tr>').join('');
+    } catch (e) { note('error', e.message); }
+  }
 
   // ── Organizations ───────────────────────────────────────────────────────────
   async function loadOrgs() {

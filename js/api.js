@@ -15,6 +15,9 @@ const _DEV_USER = { id: 'dev-0', username: 'dev', email: 'dev@ronin.local', role
 
 const RC = (() => {
   const USER_KEY = 'rc_user';
+  // Non-secret "a sign-in exists in this browser" flag, so public pages know to
+  // check the session (from any tab, or on a later visit).
+  const HINT_KEY = 'rc_signed_in';
 
   // The access token lives only in JS memory for the lifetime of the page.
   // It is never written to sessionStorage/localStorage where XSS could steal it.
@@ -32,11 +35,13 @@ const RC = (() => {
     // The user object is display data (username, email) — not a secret — so it
     // may live in sessionStorage for cheap reads across same-tab navigations.
     sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+    localStorage.setItem(HINT_KEY, '1');
   }
 
   function clearSession() {
     _accessToken = null;
     sessionStorage.removeItem(USER_KEY);
+    localStorage.removeItem(HINT_KEY);
   }
 
   function tokenIsAlive(token) {
@@ -163,5 +168,7 @@ const RC = (() => {
     return refreshed?.user ?? null;
   }
 
-  return { API_BASE, DEV_MODE, getToken, getUser, setSession, clearSession, refresh, apiFetch, logout, requireAuth, tryAuth };
+  const hasSignedInHint = () => localStorage.getItem(HINT_KEY) === '1';
+
+  return { hasSignedInHint, API_BASE, DEV_MODE, getToken, getUser, setSession, clearSession, refresh, apiFetch, logout, requireAuth, tryAuth };
 })();
