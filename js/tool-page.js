@@ -67,7 +67,10 @@ if (tool.img) heroEl.style.backgroundImage = `url('${tool.img}')`;
 
 // CTA button(s)
 let ctaHtml;
-if (tool.type === 'feature') {
+if (tool.type === 'feature' && tool.badge) {
+  // A planned portal feature: nothing to open or download yet.
+  ctaHtml = `<span class="tool-badge">${tool.badge}</span>`;
+} else if (tool.type === 'feature') {
   ctaHtml = `<a href="/login" class="btn btn-primary btn-lg">Open Ronin Citadel Portal →</a>`;
 } else if (tool.badge) {
   ctaHtml = `
@@ -157,7 +160,7 @@ function buildFeatureTile(f) {
 
 // Build the download / info panel at the bottom
 function buildInfoPanel(t) {
-  if (t.type === 'feature') {
+  if (t.type === 'feature' && !t.badge) {
     return `
       <div class="tool-info-panel tool-info-panel--feature">
         <div class="info-panel-label">Portal Feature</div>
@@ -173,9 +176,9 @@ function buildInfoPanel(t) {
   if (t.badge) {
     return `
       <div class="tool-info-panel tool-info-panel--dev">
-        <div class="info-panel-label">In Development</div>
+        <div class="info-panel-label">${t.type === 'feature' ? 'Planned' : 'In Development'}</div>
         <p class="info-panel-desc">
-          ${t.name} is currently being built. Check back for release announcements.
+          ${t.type === 'feature' ? `${t.name} is not in the portal yet.` : `${t.name} is currently being built. Check back for release announcements.`}
         </p>
         <a href="/" class="btn btn-ghost">← Back to Home</a>
       </div>`;

@@ -461,7 +461,7 @@
       <h1 class="guide-title">Connect RSM to Citadel</h1>
       <p class="guide-sub">
         Install Ronin Server Manager on your dedicated Windows machine and link it to your Citadel portal.
-        Follow these 10 steps and you'll have live, remote server control from any browser.
+        Follow these 10 steps and you'll see your machine and game servers in the portal, with live console output and firewall control.
       </p>
     </div>
   </header>
@@ -512,7 +512,7 @@
             <figcaption>The GitHub releases page lists every RSM version with a direct installer download.</figcaption>
           </figure>
           <div class="step-actions">
-            <a href="https://github.com/PhonicSpider/Ronin-Server-Manager/releases" class="btn btn-primary" target="_blank" rel="noopener">View Releases on GitHub →</a>
+            <a href="https://github.com/PhonicSpider/Ronin-Server-Manager/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">View Releases on GitHub →</a>
           </div>
         </div>
       </section>
@@ -540,7 +540,7 @@
               <span class="img-placeholder-label">RSM main window — server list</span>
               <span class="img-placeholder-path">images/guide/step-2-launch.png</span>
             </div>
-            <figcaption>The RSM window on your dedicated machine. Keep it running — minimizing to the tray keeps the agent alive.</figcaption>
+            <figcaption>The RSM window on your dedicated machine. Keep it running — closing the window leaves it running in the system tray, so the agent stays connected.</figcaption>
           </figure>
           <ul class="step-checklist">
             <li>RSM is installed and the main window is open</li>
@@ -561,8 +561,8 @@
         </div>
         <div class="step-body">
           <p class="step-desc">
-            Open the Ronin Citadel portal in any browser. Click <strong>Sign Up</strong> and choose a username, email address, and password.
-            Once registered you'll land on the dashboard — your control center.
+            Open the Ronin Citadel portal in any browser. Click <strong>Create Account</strong>, choose a username, email address and password (12 characters or more), enter your date of birth and accept the terms.
+            Then sign in to reach the dashboard.
           </p>
           <figure class="step-figure">
             <img src="/images/guide/step-3-register.png" alt="Citadel register page"
@@ -593,7 +593,7 @@
         <div class="step-body">
           <p class="step-desc">
             Organizations are the top-level container for your machines and team members.
-            In the portal sidebar, click <strong>Organizations</strong>, then <strong>+ Create Organization</strong>.
+            In the portal sidebar, click <strong>Organizations</strong>, then <strong>+ New Organization</strong>.
             Give it a name that represents your setup — your community name, hosting brand, or just "My Servers" works fine.
           </p>
           <figure class="step-figure">
@@ -614,7 +614,7 @@
             </span>
           </div>
           <div class="step-actions">
-            <a href="/orgs" class="btn btn-primary">Go to Organizations →</a>
+            <a href="/dashboard/orgs" class="btn btn-primary">Go to Organizations →</a>
           </div>
         </div>
       </section>
@@ -631,21 +631,21 @@
         <div class="step-body">
           <p class="step-desc">
             A <strong>Machine</strong> in Citadel represents one RSM installation — the physical or virtual machine where RSM is running.
-            In the portal sidebar click <strong>Machines</strong>, select your organization from the dropdown, then click <strong>+ Add Machine</strong>.
+            In the portal sidebar click <strong>Machines</strong>, then the <strong>Add Machine</strong> node. Only the organization owner can do this.
             Give it a recognizable name like <em>Home Server</em> or <em>Game Box 1</em>.
           </p>
           <figure class="step-figure">
-            <img src="/images/guide/step-5-machine.png" alt="Machines page with the Add Machine dialog open"
+            <img src="/images/guide/step-5-machine.png" alt="Machines web with the Add Machine dialog open"
                  loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="img-placeholder">
               <span class="img-placeholder-icon">⚙</span>
-              <span class="img-placeholder-label">Machines page — Add Machine dialog</span>
+              <span class="img-placeholder-label">Add Machine dialog</span>
               <span class="img-placeholder-path">images/guide/step-5-machine.png</span>
             </div>
             <figcaption>The machine starts as Offline. It will flip to Online once RSM connects using the agent token you generate in the next step.</figcaption>
           </figure>
           <div class="step-actions">
-            <a href="/servers" class="btn btn-primary">Go to Machines →</a>
+            <a href="/dashboard/machines" class="btn btn-primary">Go to Machines →</a>
           </div>
         </div>
       </section>
@@ -661,9 +661,9 @@
         </div>
         <div class="step-body">
           <p class="step-desc">
-            Click on the machine you just created. In the <strong>Agent Tokens</strong> section click <strong>+ Generate</strong>.
-            Give the token a label so you can identify it later — for example <em>Home RSM</em>.
-            A long, random token will be displayed. <strong>Copy it now.</strong>
+            The machine setup dialog opens as soon as you add a machine. To open it later, choose the machine and click <strong>Setup</strong>.
+            Give the token a label, for example <em>Home RSM</em>, and click <strong>Generate token</strong>.
+            The token is shown with your portal address, org slug and machine slug. <strong>Copy them all now.</strong>
           </p>
           <figure class="step-figure">
             <img src="/images/guide/step-6-token.png" alt="Token reveal dialog showing the generated agent token"
@@ -696,8 +696,8 @@
         </div>
         <div class="step-body">
           <p class="step-desc">
-            Back on your dedicated machine, open RSM and navigate to its Citadel settings panel.
-            You'll need to enter two things:
+            Back on your dedicated machine, open RSM and go to its Citadel Portal settings.
+            Enter the four values from the token dialog:
           </p>
           <div class="step-path">
             <span>Portal URL</span>
@@ -709,8 +709,18 @@
             <span class="step-path-sep">→</span>
             <span>the token you copied from Citadel</span>
           </div>
+          <div class="step-path">
+            <span>Org Slug</span>
+            <span class="step-path-sep">→</span>
+            <span>shown in the token dialog</span>
+          </div>
+          <div class="step-path">
+            <span>Machine Slug</span>
+            <span class="step-path-sep">→</span>
+            <span>shown in the token dialog</span>
+          </div>
           <p class="step-desc">
-            Paste both values, then click <strong>Save</strong>.
+            Paste all four values, then click <strong>Save</strong>.
           </p>
           <figure class="step-figure">
             <img src="/images/guide/step-7-config.png" alt="RSM settings showing the Ronin Citadel Portal configuration panel"
@@ -720,7 +730,7 @@
               <span class="img-placeholder-label">RSM — Citadel portal configuration</span>
               <span class="img-placeholder-path">images/guide/step-7-config.png</span>
             </div>
-            <figcaption>Enter your Citadel portal URL and the agent token, then save. RSM stores these for automatic reconnection on restart.</figcaption>
+            <figcaption>Enter the portal URL, agent token, org slug and machine slug, then save. RSM stores these for automatic reconnection on restart.</figcaption>
           </figure>
         </div>
       </section>
@@ -736,8 +746,8 @@
         </div>
         <div class="step-body">
           <p class="step-desc">
-            Click <strong>Connect</strong> in RSM's Citadel settings. RSM will establish a secure WebSocket connection to the portal backend.
-            Switch back to Citadel in your browser — within a few seconds the machine's status indicator should turn green.
+            Turn on <strong>Enable Citadel Connection</strong>. RSM opens a secure WebSocket connection to the portal and its status changes to <strong>Connected</strong>.
+            In your browser, open <strong>Machines</strong>. Your machine should show as Online, in green.
           </p>
           <figure class="step-figure">
             <img src="/images/guide/step-8-online.png" alt="Machines page showing the machine status as Online"
@@ -752,7 +762,7 @@
           <div class="step-note step-note-success">
             <span>✓</span>
             <span>
-              Green dot in Citadel = RSM is connected. If it stays Offline, double-check the portal URL and token, then try connecting again.
+              Green dot in Citadel = RSM is connected. If it stays Offline, double-check all four values, then turn the connection off and on again.
             </span>
           </div>
         </div>
@@ -770,18 +780,18 @@
         <div class="step-body">
           <p class="step-desc">
             When RSM connects, it sends an <em>announce</em> message listing every game server configured in RSM.
-            Citadel receives this and automatically creates records for each one — no manual entry required.
-            Open your machine in the Machines page to see them.
+            Citadel receives this and creates a record for each one, with no manual entry.
+            They are listed under <strong>Servers</strong> in the portal sidebar (community admin role and above).
           </p>
           <figure class="step-figure">
-            <img src="/images/guide/step-9-servers.png" alt="Machine detail page showing the auto-populated game server list from RSM"
+            <img src="/images/guide/step-9-servers.png" alt="Portal sidebar showing the game server list from RSM"
                  loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="img-placeholder">
               <span class="img-placeholder-icon">⚡</span>
-              <span class="img-placeholder-label">Machine detail — game server list from RSM</span>
+              <span class="img-placeholder-label">Portal sidebar: game server list</span>
               <span class="img-placeholder-path">images/guide/step-9-servers.png</span>
             </div>
-            <figcaption>Game servers are listed under your machine, each with their current status from RSM. No manual configuration in Citadel needed.</figcaption>
+            <figcaption>Each game server is listed with an online or offline dot. No manual configuration in Citadel needed.</figcaption>
           </figure>
           <div class="step-note">
             <span>💡</span>
@@ -806,26 +816,25 @@
             Your setup is complete. From any browser, on any device, you can now:
           </p>
           <ul class="step-checklist">
-            <li>View real-time online/offline status for every machine and game server</li>
-            <li>Start, stop, and restart game server processes remotely</li>
-            <li>Monitor live CPU and RAM usage per server</li>
-            <li>Stream the live console output from any server</li>
+            <li>See which machines and game servers are online</li>
+            <li>Watch live console output from your machine (admins and owners)</li>
+            <li>View, add, enable, disable and remove Ronin Portier firewall rules (admins and owners)</li>
+            <li>Check Ronin Server Manager's status, or restart it</li>
             <li>Invite team members and assign them roles</li>
-            <li>Manage Windows Firewall rules (if Ronin Portier is installed)</li>
           </ul>
           <figure class="step-figure">
-            <img src="/images/guide/step-10-dashboard.png" alt="Citadel dashboard showing live machine and game server status"
+            <img src="/images/guide/step-10-dashboard.png" alt="Citadel dashboard"
                  loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="img-placeholder">
               <span class="img-placeholder-icon">⛩</span>
               <span class="img-placeholder-label">Citadel dashboard — everything live</span>
               <span class="img-placeholder-path">images/guide/step-10-dashboard.png</span>
             </div>
-            <figcaption>The portal dashboard gives you a live view of all machines and servers across every organization you're a member of.</figcaption>
+            <figcaption>The portal dashboard is where you pick a machine and open its console, firewall and system controls.</figcaption>
           </figure>
           <div class="step-actions">
             <a href="/dashboard" class="btn btn-primary btn-lg">Open the Portal →</a>
-            <a href="/orgs"      class="btn btn-ghost">Invite Team Members</a>
+            <a href="/dashboard/orgs" class="btn btn-ghost">Invite Team Members</a>
           </div>
         </div>
       </section>
@@ -839,7 +848,7 @@
     <h2 class="guide-finish-title">Ready to go.</h2>
     <p class="guide-finish-sub">
       RSM is connected, your servers are visible, and your portal is live.
-      Manage everything from anywhere — no RDP, no VPN, no terminal.
+      Check on your servers from any browser.
     </p>
     <div class="guide-finish-actions">
       <a href="/dashboard" class="btn btn-primary btn-lg">Open Ronin Citadel Portal →</a>

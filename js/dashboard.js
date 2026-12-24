@@ -76,10 +76,16 @@
 
       // /dashboard (and /dashboard/orgs, /dashboard/settings) are the generic portal
       // addresses, not an organization. Without a real org slug, use the first org.
-      const wanted = orgSlug && orgSlug !== 'dashboard' ? orgSlug : null;
-      const org = wanted
-        ? data.orgs.find(o => o.slug === wanted)
-        : data.orgs[0];
+      // A dot means a file name (/dashboard.html), never an organization.
+      const wanted = orgSlug && orgSlug !== 'dashboard' && !orgSlug.includes('.') ? orgSlug : null;
+      let org = wanted ? data.orgs.find(o => o.slug === wanted) : data.orgs[0];
+      if (!org) {
+        // Mistyped, renamed, or not theirs: show one they do have, and say so. The
+        // web then rewrites the address to match what is on screen.
+        org = data.orgs[0];
+        ctx.orgSlug = null;
+        if (org) showToast(`You have no organization at /${wanted}. Showing ${org.name}.`, 'error');
+      }
       ctx.orgs = data.orgs;
       if (org) {
         ctx.orgId = org.id;

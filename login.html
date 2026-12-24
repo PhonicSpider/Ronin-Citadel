@@ -479,7 +479,10 @@
     // Only same-site paths are valid post-login targets. "//host" and "/\host"
     // would otherwise send the user to another site.
     function safeRedirect(r) {
-      return typeof r === 'string' && /^\/(?![\/\\])/.test(r);
+      // Resolve it the way the browser will (it drops tabs and newlines, so
+      // "/<tab>/other.site" is another site) and require that it stays on this one.
+      return typeof r === 'string' && r.startsWith('/')
+        && new URL(r, location.origin).origin === location.origin;
     }
 
     // ── Step switching ──────────────────────────────────────────────────────

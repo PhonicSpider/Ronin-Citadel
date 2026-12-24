@@ -480,7 +480,7 @@
   function memberRowHtml(m, canManage, actorIsOwner, orgId) {
     const isOwner    = m.role === 'owner';
     const isSelf     = m.user_id === _currentUser?.id;
-    const showRemove = canManage && !isOwner && !isSelf;
+    const showRemove = canManage && !isOwner && !isSelf && (actorIsOwner || m.role !== 'admin');
     const showRole   = actorIsOwner && !isOwner && !isSelf;
     const nextRole   = m.role === 'admin' ? 'viewer' : 'admin';
     return `
@@ -582,6 +582,10 @@
 
   // ── Invite member ──────────────────────────────────────────────────────────
   function openInviteMemberModal() {
+    // Only the owner can invite an admin.
+    const adminOption = document.querySelector('#inviteRole option[value="admin"]');
+    adminOption.hidden = adminOption.disabled = _selectedOrg?.role !== 'owner';
+    document.getElementById('inviteRole').value = 'viewer';
     document.getElementById('inviteEmail').value = '';
     document.getElementById('inviteEmailError').classList.remove('visible');
     document.getElementById('inviteAlert').style.display = 'none';

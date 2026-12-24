@@ -295,7 +295,7 @@
         <div class="invite-icon" style="text-align:center;">✓</div>
         <div class="invite-title">Welcome aboard!</div>
         <div class="invite-sub" id="successSub"></div>
-        <a href="/orgs" class="btn-accept" style="text-align:center;text-decoration:none;display:block;line-height:1.6;">
+        <a href="/dashboard/orgs" class="btn-accept" style="text-align:center;text-decoration:none;display:block;line-height:1.6;">
           Go to Organizations
         </a>
       </div>
@@ -323,6 +323,10 @@
 
     function detailHtml(inv) {
       return `
+        <div class="invite-detail-row">
+          <span class="invite-detail-label">Sent to</span>
+          <span class="invite-detail-value">${escHtml(inv.email)}</span>
+        </div>
         <div class="invite-detail-row">
           <span class="invite-detail-label">Organization</span>
           <span class="invite-detail-value">${escHtml(inv.orgName)}</span>

@@ -7,34 +7,35 @@ const NS = 'http://www.w3.org/2000/svg';
 // ══════════════════════════════════════════════════════════════════════════════
 const CFG = {
   rings:          8,
+  maxStrandGap:   22.5, // degrees: the web is filled with strands no further apart than this
   nodeRingFactor: 0.72,
   nodeR:          11,
   labelPad:       70,
   sagFactor:      0.92,
   ringJitter: [1, 0.96, 1.03, 0.98, 1.02, 0.97, 1.01, 0.99, 1.0],
 
-  ambientColor:        '#3a0c031a',
+  ambientColor:        '#3a0c032e',
   ambientWidth:        80,
   ambientRadiusFactor: 0.80,
 
   glowBlur:     5,
   glowRingBlur: 3,
 
-  strandMainColor:   '#ff2a003f',
+  strandMainColor:   '#ff2a007a',
   strandMainWidth:   1.75,
   strandMainOpacity: 0.95,
 
-  strandSecColor:     '#d824003a',
+  strandSecColor:     '#d8240072',
   strandSecWidth:     1.1,
-  strandSecOpacity:   0.7,
+  strandSecOpacity:   0.8,
   strandSecStartRing: 2,
 
-  ringColorOuter:  '#ff1e004f',
-  ringColorInner:  '#ff1e0042',
+  ringColorOuter:  '#ff1e0096',
+  ringColorInner:  '#ff1e0080',
   ringWidthOuter:  1.75,
   ringWidthInner:  1.1,
-  ringOpacityBase: 0.3,
-  ringOpacityRange: 0.65,
+  ringOpacityBase: 0.4,
+  ringOpacityRange: 0.6,
 
   secSegOpacityFactor: 0.8,
   secSegWidth:         0.9,
@@ -405,6 +406,17 @@ function el(tag, attrs = {}) {
   return e;
 }
 
+// Every angle the web has a strand at: one per node, plus enough in each gap that
+// the web looks the same whether it carries three buttons or eight.
+function strandAngles(nodeAngles) {
+  return nodeAngles.flatMap((from, i) => {
+    let gap = nodeAngles[(i + 1) % nodeAngles.length] - from;
+    if (gap <= 0) gap += 360;
+    const parts = Math.ceil(gap / CFG.maxStrandGap);
+    return Array.from({ length: parts }, (_, k) => from + (gap * k) / parts);
+  });
+}
+
 // ── Build / render a web level ────────────────────────────────────────────────
 function buildWeb(levelId) {
   const level = getLevel(levelId);
@@ -445,14 +457,7 @@ function buildWeb(levelId) {
 
   // ── Pre-compute angles ───────────────────────────────────────────────────
   const mainAngles = nodes.map(n => n.angle);
-  const allAngles  = [];
-  for (let i = 0; i < mainAngles.length; i++) {
-    allAngles.push(mainAngles[i]);
-    const next = mainAngles[(i + 1) % mainAngles.length];
-    let mid = (mainAngles[i] + next) / 2;
-    if (Math.abs(next - mainAngles[i]) > 180) mid += 180;
-    allAngles.push(mid);
-  }
+  const allAngles  = strandAngles(mainAngles);
 
   // ── Radial strands ───────────────────────────────────────────────────────
   mainAngles.forEach(angle => {
@@ -903,6 +908,26 @@ function updateBreadcrumb() {
 let resizeTimer;
 let _webInitDone = false;
 
+// The address may belong to another organization (Back after Change Org), so that
+// is loaded first: the screen must never show one org under another's address.
+async function _restoreFromUrl() {
+  const path = window.location.pathname;
+  const slug = path.split('/')[1];
+  if (slug !== _orgSlug() && _orgs().some(o => o.slug === slug)) {
+    try {
+      await _dash().switchOrg(slug);
+    } catch (err) {
+      _toast(err.message || 'Could not switch organization.', 'error');
+    }
+    if (window.location.pathname !== path) return; // moved again meanwhile
+  }
+  const state = stateFromUrl();
+  navStack     = state.navStack;
+  currentLevel = state.currentLevel;
+  if (typeof Router !== 'undefined') Router.replace(urlForLevel(_orgSlug(), currentLevel));
+  buildWeb(currentLevel);
+}
+
 // Entry point — call from dashboard.js after initShell() resolves, passing the
 // user's role for the selected org. Restores URL state, renders, and wires
 // popstate + a ResizeObserver. Idempotent: a second call only updates the role.
@@ -920,12 +945,7 @@ function webInit(userRole) {
   buildWeb(currentLevel);
 
   // Browser back/forward: re-derive state from the new URL.
-  window.addEventListener('popstate', () => {
-    const state = stateFromUrl();
-    navStack     = state.navStack;
-    currentLevel = state.currentLevel;
-    buildWeb(currentLevel);
-  });
+  window.addEventListener('popstate', _restoreFromUrl);
 
   // ResizeObserver is more accurate than window.resize and avoids firing on
   // unrelated viewport chrome changes (scrollbars, DevTools docking).
