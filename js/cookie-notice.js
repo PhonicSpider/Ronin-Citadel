@@ -3,16 +3,16 @@
 //
 // Categories
 //   necessary    always on: the sign-in session cookie. No consent needed.
-//   analytics    OFF until the visitor allows it. Nothing uses it yet.
 //   advertising  OFF until the visitor allows it. Nothing uses it yet.
 //
-// Today no analytics or advertising code exists on the site, so choosing here
-// changes nothing yet. The choice is stored so that it applies from the first day
-// such code is added, and the banner says so plainly.
+// Analytics is not a choice here. Cloudflare adds its Web Analytics script to
+// every page (it uses no cookies or browser storage), whatever is picked, so the
+// banner and policies say so instead of offering a switch that does nothing.
 //
-// ADDING ANALYTICS OR ADS LATER (all of these, or it is not compliant):
+// ADDING OPTIONAL ANALYTICS OR ADS LATER (all of these, or it is not compliant):
 //   1. Never put the vendor <script> in the HTML. Load it from a callback:
-//        RCConsent.whenAllowed('analytics', function () { /* inject the script */ });
+//        RCConsent.whenAllowed('advertising', function () { /* inject the script */ });
+//      (a new optional category also needs an entry in CATEGORIES, save() and write()).
 //   2. Self-host the vendor script in js/vendor/ if its licence allows, otherwise
 //      add its exact origin to the CSP in backend/src/app.js (scriptSrc, connectSrc, imgSrc).
 //   3. List the vendor, what it collects and how long in /privacy and /cookies,
@@ -30,11 +30,6 @@
   var KEY = 'rc_consent';
   var MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
   var CATEGORIES = [
-    {
-      id: 'analytics',
-      label: 'Analytics',
-      text: 'Anonymous usage statistics that help us improve the portal. We do not run any yet. If we add analytics it will only run if you allow it.',
-    },
     {
       id: 'advertising',
       label: 'Advertising',
@@ -60,7 +55,6 @@
     try {
       localStorage.setItem(KEY, JSON.stringify({
         v: 2, ts: Date.now(),
-        analytics: !!choices.analytics,
         advertising: !!choices.advertising,
       }));
     } catch (e) { /* storage blocked: choices last for this page only */ }
@@ -77,10 +71,10 @@
   }
 
   function save(choices) {
-    var before = { analytics: has('analytics'), advertising: has('advertising') };
-    memory = { v: 2, ts: Date.now(), analytics: !!choices.analytics, advertising: !!choices.advertising };
+    var before = { advertising: has('advertising') };
+    memory = { v: 2, ts: Date.now(), advertising: !!choices.advertising };
     write(choices);
-    var state = { analytics: has('analytics'), advertising: has('advertising') };
+    var state = { advertising: has('advertising') };
     CATEGORIES.forEach(function (c) {
       if (before[c.id] !== state[c.id]) listeners.forEach(function (fn) { try { fn(c.id, state[c.id]); } catch (e) {} });
     });
@@ -138,14 +132,14 @@
 
     var text = el('p', { class: 'cookie-notice-text' });
     text.append(
-      'We use one essential cookie to keep you signed in. Optional analytics and advertising are not in use yet; ' +
-      'what you choose here will apply if we add them. ',
+      'We use one essential cookie to keep you signed in. We count visits with Cloudflare Web Analytics, which uses no cookies. ' +
+      'Optional advertising is not in use yet; what you choose here will apply if we add it. ',
       el('a', { href: '/cookies', text: 'Cookie policy' })
     );
 
     var actions = el('div', { class: 'cookie-notice-actions' }, [
-      button('Reject non-essential', 'cookie-btn', function () { save({ analytics: false, advertising: false }); removeBanner(); }),
-      button('Accept all', 'cookie-btn', function () { save({ analytics: true, advertising: true }); removeBanner(); }),
+      button('Reject non-essential', 'cookie-btn', function () { save({ advertising: false }); removeBanner(); }),
+      button('Accept all', 'cookie-btn', function () { save({ advertising: true }); removeBanner(); }),
       button('Manage', 'cookie-btn cookie-btn-link', function () { openPreferences(); }),
     ]);
 
@@ -190,6 +184,13 @@
         ]),
         el('p', { text: 'The cookie that keeps you signed in after you log in. The site cannot work without it, so it cannot be switched off.' }),
       ]),
+      el('div', { class: 'cookie-row' }, [
+        el('div', { class: 'cookie-row-head' }, [
+          el('strong', { text: 'Analytics' }),
+          el('span', { class: 'cookie-row-state', text: 'Always on' }),
+        ]),
+        el('p', { text: 'Cloudflare Web Analytics counts page visits and load times without cookies. It is always on.' }),
+      ]),
     ];
 
     CATEGORIES.forEach(function (c) {
@@ -208,8 +209,8 @@
       rows.push(el('div', { class: 'cookie-row' }, kids));
     });
 
-    function choose(analytics, advertising) {
-      save({ analytics: analytics, advertising: advertising });
+    function choose(advertising) {
+      save({ advertising: advertising });
       removeBanner();
       closePreferences();
     }
@@ -221,9 +222,9 @@
       el('p', { class: 'cookie-dialog-intro', text: 'Choose which optional cookies we may use. You can change this at any time from the footer of any page.' }),
       el('div', { class: 'cookie-rows' }, rows),
       el('div', { class: 'cookie-dialog-actions' }, [
-        button('Reject non-essential', 'cookie-btn', function () { choose(false, false); }),
-        button('Accept all', 'cookie-btn', function () { choose(true, !gpc); }),
-        button('Save my choices', 'cookie-btn cookie-btn-primary', function () { choose(boxes.analytics.checked, boxes.advertising.checked); }),
+        button('Reject non-essential', 'cookie-btn', function () { choose(false); }),
+        button('Accept all', 'cookie-btn', function () { choose(!gpc); }),
+        button('Save my choices', 'cookie-btn cookie-btn-primary', function () { choose(boxes.advertising.checked); }),
       ]),
       el('p', { class: 'cookie-dialog-foot' }, [
         'More detail: ', el('a', { href: '/cookies', text: 'Cookie policy' }), ' and ', el('a', { href: '/privacy', text: 'Privacy Policy' }), '.',

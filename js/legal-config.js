@@ -26,6 +26,6 @@ window.RC_LEGAL = {
   emailProvider: 'Resend',
 
   termsVersion: '2026-10-29',
-  effectiveDate: '23 December 2026',
+  effectiveDate: '24 December 2026',
   auditRetentionDays: 730,
 };
