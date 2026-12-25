@@ -4,3 +4,5 @@ Disallow: /dashboard
 Disallow: /orgs
 Disallow: /settings
 Allow: /
+
+Sitemap: https://ronincitadel.com/sitemap.xml
