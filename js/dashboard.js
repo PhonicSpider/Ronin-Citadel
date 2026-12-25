@@ -174,7 +174,9 @@
 
     servers.forEach(srv => {
       const div = document.createElement('div');
-      div.className = 'server-entry ' + (srv.status?.toLowerCase() === 'online' ? 'online' : 'offline');
+      const state = srv.status?.toLowerCase();
+      div.className = 'server-entry ' + (state === 'online' || state === 'starting' ? state : 'offline');
+      if (state === 'starting') div.title = 'Starting';
       const dot  = document.createElement('span');
       dot.className = 'status-dot';
       const name = document.createElement('span');

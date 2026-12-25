@@ -88,6 +88,7 @@
     input.type = 'text';
     input.maxLength = 500;
     input.placeholder = 'Console command';
+    input.maxLength = 2000;
     input.setAttribute('aria-label', `Console command for ${server.name}`);
     const button = el('button', 'btn btn-ghost fw-btn', 'Send');
     button.type = 'submit';
