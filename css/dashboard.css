@@ -30,7 +30,98 @@
 .page-title { font-size: var(--font-md); font-weight: 700; color: var(--text); }
 .page-count { margin-left: auto; margin-right: var(--space-md); font-size: var(--font-sm); color: var(--text-muted); }
 .page-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-md); }
-.page-wrap { max-width: 860px; margin: 0 auto; }
+.page-wrap { max-width: 1600px; margin: 0 auto; }
+
+/* ── Overview layout ──
+   Narrow screens stack everything. A wide one gets the figures across the top,
+   server tiles under them, then backups and recent actions on the left half and
+   the activity log on the right half, down to the bottom of the window. */
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  & .card { margin: 0; min-width: 0; }
+  & > .sb-label { margin: 0; }
+}
+.ov-top, .ov-bottom { display: flex; flex-direction: column; gap: 12px; }
+.ov-top .grid-2 { margin: 0; }
+.warn-bar { display: flex; align-items: center; gap: var(--space-md); }
+.ov-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+button.tile, .tile-add { font: inherit; text-align: left; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  color: var(--text);
+  cursor: pointer;
+
+  &:hover { border-color: var(--red-bright); }
+}
+.tile-name { display: flex; align-items: center; gap: var(--space-sm); font-size: 17px; font-weight: 700; }
+.tile-figures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 20px 0 16px;
+
+  & b { display: block; font-size: var(--font-2xl); }
+  & small { color: var(--text-muted); font-size: var(--font-sm); }
+}
+.tile-foot { display: flex; justify-content: space-between; gap: var(--space-sm); padding-top: 12px; border-top: 1px solid var(--border); font-size: var(--font-base); color: var(--text-muted); }
+.tile-open { color: var(--cyan); }
+.tile-add { display: flex; align-items: center; justify-content: center; min-height: 90px; border-style: dashed; color: var(--text-muted); }
+.is-warn { color: #ffc44d; }
+
+.drive { margin-bottom: 12px; font-size: var(--font-base); }
+.drive-name { display: flex; justify-content: space-between; gap: var(--space-sm); }
+.drive-bar {
+  height: 7px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--border-2);
+
+  & i { display: block; height: 100%; background: var(--cyan-dim); }
+  & i.is-low { background: #ffaa00; }
+}
+
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.fact { display: flex; flex-direction: column; gap: 1px; padding: 7px 0; border-top: 1px solid var(--border); font-size: var(--font-lg); overflow-wrap: anywhere; }
+.fact .dim, .fact .is-warn { font-size: var(--font-md); }
+
+@media (min-width: 1200px) and (min-height: 640px) {
+  .page-wrap:has(.overview) { max-width: none; height: 100%; }
+  #view:has(> .overview) { height: 100%; }
+  .overview { height: 100%; }
+
+  .ov-top {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.5fr);
+    grid-template-rows: minmax(172px, auto);
+
+    &.no-drives { grid-template-columns: minmax(0, 2fr) minmax(0, 3.5fr); }
+  }
+  .ov-top > .card { display: flex; flex-direction: column; }
+  .net-graph { flex: 1; min-height: 60px; }
+  .warn-bar, .ov-tiles { flex-shrink: 0; }
+  .ov-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .ov-bottom {
+    display: grid;
+    flex: 1;
+    min-height: 320px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc(50% - 6px);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  /* The log keeps the right half even when a card beside it is missing. */
+  .ov-log { grid-column: 3; display: flex; flex-direction: column; min-height: 0; }
+  .ov-bottom.no-log { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ov-list { overflow-y: auto; min-height: 0; }
+  .ov-log .log-box { flex: 1; min-height: 0; max-height: none; font-size: var(--font-md); }
+}
 
 /* ── Sidebar tree ── */
 .sb-tree {
@@ -174,7 +265,7 @@
   overflow-wrap: anywhere;
 }
 .log-box { max-height: 220px; color: #7ddf9a; }
-.console-output { height: 46vh; color: var(--text-dim); }
+.console-output { height: max(300px, calc(100vh - 320px)); color: var(--text-dim); }
 .log-error { color: var(--red-text); }
 .log-warn { color: #ffc44d; }
 

@@ -24,14 +24,16 @@
     { id: 'system',      minRole: 'community_admin' },
     { id: 'restart-rsm', minRole: 'admin' },
     { id: 'backup',      minRole: 'admin' },
+    { id: 'history',     minRole: 'admin' },
   ];
   const ROLES = ['viewer', 'community_admin', 'admin', 'owner'];
   const ROLE_NAMES = { viewer: 'viewer', community_admin: 'moderator', admin: 'admin', owner: 'owner' };
 
   // The API allows 300 requests per 15 minutes, so an open page has to be sparing:
-  // these two come to about 150, and nothing is asked while the tab is hidden.
-  const SERVERS_MS = 15_000;
+  // these come to about 200, and nothing is asked while the tab is hidden.
+  const SERVERS_MS = 20_000;      // the machine list and the server list
   const OVERVIEW_MS = 10_000;
+  const HISTORY_MS = 60_000;
   const NET_SAMPLES = 60;
   const CONFIRM_MS = 3000;
   const OLD_AGENT_RETRY_MS = 60_000;   // a Server Manager without the overview yet
@@ -51,11 +53,12 @@
   let overviewError = null;
   let retryAfter = 0;
   let system = null;
+  let history_ = null;         // recent actions; null until the first answer
+  let allWarnings = false;
   const net = [];              // recent { rx, tx } samples for the graph
   let armed = null;            // the button waiting for its second click
   let armedTimer = null;
   let generation = 0;          // replies for an earlier machine are dropped
-  let timers = [];
   const open = { servers: true, system: false };
 
   const can = (id) => ROLES.indexOf(role) >= ROLES.indexOf(GATES.find(g => g.id === id).minRole);
@@ -102,14 +105,28 @@
     return STATUS[state] ? state : 'offline';
   };
 
-  function ago(iso) {
+  function since(iso) {
     const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60_000));
-    if (Number.isNaN(minutes)) return 'backed up';
-    if (minutes < 1) return 'backed up just now';
+    if (Number.isNaN(minutes)) return '';
+    if (minutes < 1) return 'just now';
     const [n, unit] = minutes < 60 ? [minutes, 'minute']
       : minutes < 1440 ? [Math.round(minutes / 60), 'hour']
       : [Math.round(minutes / 1440), 'day'];
-    return `backed up ${n} ${unit}${n === 1 ? '' : 's'} ago`;
+    return `${n} ${unit}${n === 1 ? '' : 's'} ago`;
+  }
+  const ago = (iso) => `backed up ${since(iso)}`.trim();
+
+  function uptime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes} m`;
+    const hours = Math.floor(minutes / 60);
+    return hours < 48 ? `${hours} h ${minutes % 60} m` : `${Math.floor(hours / 24)} days`;
+  }
+
+  function size(bytes) {
+    if (bytes >= 1e12) return `${(bytes / 1e12).toFixed(1)} TB`;
+    if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(bytes >= 1e10 ? 0 : 1)} GB`;
+    return `${Math.round((bytes || 0) / 1e6)} MB`;
   }
 
   function speed(bytes) {
@@ -171,6 +188,20 @@
     draw();
   }
 
+  async function loadHistory() {
+    if (!machine() || !can('history') || route.page !== 'overview') return;
+    const gen = generation;
+    try {
+      const data = await getJson(`/api/machines/${encodeURIComponent(machine().id)}/activity`);
+      if (gen !== generation) return;
+      history_ = data.activity ?? [];
+    } catch {
+      if (gen !== generation) return;
+      history_ = history_ ?? [];
+    }
+    draw();
+  }
+
   async function loadSystem() {
     if (!machine() || !can('system')) return;
     const gen = generation;
@@ -192,6 +223,7 @@
       const gen = generation;
       // The answer is only an acknowledgement; the new state arrives a moment later.
       [1500, 5000].forEach(ms => setTimeout(() => { if (gen === generation) { loadServers(); loadOverview(); } }, ms));
+      setTimeout(() => { if (gen === generation) loadHistory(); }, 1500);
     } catch (err) {
       toast(err.message, 'error');
     }
@@ -243,48 +275,155 @@
       el('span', 'key-rx', '● '), `Download ${speed(last.rx)}   `, el('span', 'key-tx', '● '), `Upload ${speed(last.tx)}`));
   }
 
-  function serverList() {
-    if (serversError) return [note(serversError, true)];
-    if (!servers) return [note('Loading servers…')];
-    if (!servers.length) return [note('No game servers yet. Add one in Ronin Server Manager on this machine.')];
-    const stats = new Map((overview?.servers ?? []).map(s => [s.id, s]));
-    return [card('Game servers', ...servers.map(server => {
-      const found = stats.get(server.rsm_id);
-      const detail = [STATUS[stateOf(server)], found && (found.lastBackup ? ago(found.lastBackup) : 'never backed up')].filter(Boolean).join(' · ');
-      return el('div', 'line',
-        dot(stateOf(server)),
-        button('line-name', server.name, () => go({ page: 'server', serverId: server.id }), `open-${server.id}`),
-        el('span', 'dim line-detail', detail),
-        found ? backupButton(server) : null,
-      );
-    }))];
+  // ── Overview: what each card says ─────────────────────────────────────────
+  // The overview is for looking. Starting, stopping, consoles, firewall and setup
+  // live behind the sidebar; a tile leads to its server's page.
+  const statsById = () => new Map((overview?.servers ?? []).map(s => [s.id, s]));
+
+  function serverTile(server, found) {
+    const state = stateOf(server);
+    const up = state === 'online' && Number.isFinite(found?.upSeconds) ? ` ${uptime(found.upSeconds)}` : '';
+    const running = state === 'online' && found;
+    const figure = (value, label) => el('div', '', el('b', '', value), el('small', '', label));
+    const [backup, tone] = !found ? ['', '']
+      : found.backupFailed ? ['Last backup failed', 'is-warn']
+      : found.lastBackup ? [`Backed up ${since(found.lastBackup)}`, '']
+      : ['Never backed up', 'is-warn'];
+    const tile = button('card tile', '', () => go({ page: 'server', serverId: server.id }), `tile-${server.id}`);
+    tile.append(
+      el('span', 'tile-name', dot(state), server.name),
+      el('span', 'dim', `${server.game || 'unknown game'} · ${STATUS[state]}${up}`),
+      el('span', 'tile-figures',
+        figure(running && found.players !== null && found.players !== undefined ? String(found.players) : '–', 'players'),
+        figure(running ? `${Math.round(found.cpu) || 0}%` : '–', 'CPU'),
+        figure(running ? `${((found.ramMB || 0) / 1024).toFixed(1)} GB` : '–', 'RAM')),
+      el('span', 'tile-foot', el('span', tone, backup), el('span', 'tile-open', 'Open ›')),
+    );
+    return tile;
+  }
+
+  function serverTiles() {
+    if (serversError) return note(serversError, true);
+    if (!servers) return note('Loading servers…');
+    const stats = statsById();
+    return el('div', 'ov-tiles',
+      ...servers.map(server => serverTile(server, stats.get(server.rsm_id))),
+      el('div', 'card tile-add', 'Add servers in Ronin Server Manager'));
+  }
+
+  function warningBar(warnings) {
+    if (!warnings.length) return null;
+    const rest = warnings.length - 1;
+    return el('div', 'card card-warn warn-bar',
+      el('div', 'grow', ...(allWarnings ? warnings : warnings.slice(0, 1)).map(w => el('div', 'warn-line', w))),
+      rest ? button('btn btn-ghost', allWarnings ? 'Show less' : `${rest} more`, () => { allWarnings = !allWarnings; draw(); }, 'warn-more') : null);
+  }
+
+  function drivesCard(drives) {
+    if (!drives?.length) return null;
+    return card('Drives', ...drives.map(drive => {
+      const used = drive.totalBytes ? Math.min(100, Math.max(0, 100 - (drive.freeBytes / drive.totalBytes) * 100)) : 0;
+      const fill = el('i', used >= 90 ? 'is-low' : '');
+      fill.style.width = `${used}%`;
+      return el('div', 'drive',
+        el('div', 'drive-name', el('span', '', [drive.name, drive.label].filter(Boolean).join(' ')), el('span', 'dim', `${size(drive.freeBytes)} free`)),
+        el('div', 'drive-bar', fill));
+    }));
+  }
+
+  const fact = (name, value, tone) => el('div', 'fact', el('span', '', name), el('span', tone || 'dim', value));
+
+  // One request per server, in turn, so a refusal names the server it was about.
+  async function backupAll(list) {
+    if (!can('backup')) return needs('backup');
+    const gen = generation;
+    let started = 0;
+    for (const server of list) {
+      if (gen !== generation) return;
+      try { await relay({ action: 'backup', gameServer: server.rsm_id }); started++; }
+      catch (err) { toast(`${server.name}: ${err.message}`, 'error'); }
+    }
+    if (started) toast(`Backup started for ${started} server${started === 1 ? '' : 's'}.`, 'success');
+    loadHistory();
+  }
+
+  function backupsCard() {
+    const known = (servers ?? []).filter(s => s.rsm_id);
+    if (!known.length) return null;
+    const stats = statsById();
+    const names = (list) => list.map(s => s.name).join(', ');
+    const last = known.map(s => [s, stats.get(s.rsm_id)?.lastBackup]).filter(([, at]) => at)
+      .sort((a, b) => new Date(b[1]) - new Date(a[1]))[0];
+    const never = known.filter(s => stats.has(s.rsm_id) && !stats.get(s.rsm_id).lastBackup);
+    const failed = known.filter(s => stats.get(s.rsm_id)?.backupFailed);
+    const facts = [fact('Last backup', last ? `${last[0].name}, ${since(last[1])}` : 'None yet')];
+    const plan = overview.backups;   // older Server Managers do not send this
+    if (plan) {
+      const next = plan.next && known.find(s => s.rsm_id === plan.next.id);
+      facts.push(fact('Next scheduled', next
+        ? `${next.name}, ${new Date(plan.next.at).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}`
+        : 'Nothing scheduled'));
+    }
+    facts.push(fact('Never backed up', never.length ? names(never) : 'None', never.length ? 'is-warn' : ''));
+    facts.push(fact('Failed recently', failed.length ? names(failed) : 'None', failed.length ? 'is-warn' : ''));
+    if (plan) facts.push(fact('Space used by backups', `${size(plan.totalBytes)}${plan.drive ? ` on ${plan.drive}` : ''}`));
+    const all = button(can('backup') ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Back up all', () => backupAll(known), 'backup-all');
+    return el('div', 'card ov-list ov-backups', el('div', 'card-title title-row', 'Backups', all), ...facts);
+  }
+
+  const DID = {
+    'server.start': 'started', 'server.stop': 'stopped', 'server.restart': 'restarted',
+    'server.command': 'sent a command to', 'server.backup': 'started a backup of',
+    'firewall.add': 'added a firewall rule', 'firewall.remove': 'removed a firewall rule', 'firewall.toggle': 'changed a firewall rule',
+    'system.restart': 'restarted Server Manager', 'machine.registered': 'added this machine',
+    'machine.token_created': 'made a new agent token', 'machine.token_revoked': 'revoked an agent token',
+  };
+
+  function historyCard() {
+    if (!can('history')) return null;
+    const rows = !history_ ? [el('div', 'dim', 'Loading…')]
+      : !history_.length ? [el('div', 'dim', 'Nothing has been changed from the portal yet.')]
+      : history_.map(entry => {
+        const what = DID[entry.action] ?? entry.action.replace(/[._]/g, ' ');
+        const target = entry.action.startsWith('server.') ? ` ${entry.serverName ? `"${entry.serverName}"` : 'a server'}` : '';
+        return el('div', 'fact', el('span', '', el('b', '', entry.username ?? 'Someone'), ` ${what}${target}`), el('span', 'dim', since(entry.created_at)));
+      });
+    return el('div', 'card ov-list ov-history', el('div', 'card-title', 'Recent actions'), ...rows);
   }
 
   function overviewPage() {
     if (!can('overview')) return [note('You are a viewer of this organization. Machine details are for moderators and above.')];
-    if (!isOnline()) return [note('This machine is not connected. Open Ronin Server Manager on it.'), ...serverList()];
+    if (!isOnline()) return [note('This machine is not connected. Open Ronin Server Manager on it.'), serverTiles()];
     if (!overview) {
       const old = /Unknown system op/i.test(overviewError ?? '');
       return [
         note(old ? 'Update Ronin Server Manager on this machine to see hardware, network, backups and activity here.'
           : overviewError ?? 'Reading the machine…', Boolean(overviewError) && !old),
-        ...serverList(),
+        serverTiles(),
       ];
     }
     const ram = overview.ram ?? {};
-    const warnings = overview.warnings ?? [];
     const log = el('pre', 'log-box', (overview.activity ?? []).join('\n') || 'Nothing logged yet.');
     log.dataset.key = 'activity';
-    return [
-      el('div', 'grid-2',
-        gauge('Total CPU', overview.cpu, 'gauge-cpu'),
-        gauge('Total RAM', ram.totalMB ? (ram.usedMB / ram.totalMB) * 100 : 0, 'gauge-ram',
-          ram.totalMB ? `${(ram.usedMB / 1024).toFixed(1)} of ${(ram.totalMB / 1024).toFixed(0)} GB` : '')),
-      warnings.length ? el('div', 'card card-warn', el('div', 'card-title', 'Warnings'), ...warnings.map(w => el('div', 'warn-line', w))) : null,
-      networkCard(),
-      ...serverList(),
-      can('console') ? card('Server Manager activity', log) : null,
-    ];
+    const drives = drivesCard(overview.drives);
+    return [el('div', 'overview', ...[
+      warningBar(overview.warnings ?? []),
+      el('div', drives ? 'ov-top' : 'ov-top no-drives', ...[
+        el('div', 'grid-2',
+          gauge('CPU', overview.cpu, 'gauge-cpu'),
+          gauge('RAM', ram.totalMB ? (ram.usedMB / ram.totalMB) * 100 : 0, 'gauge-ram',
+            ram.totalMB ? `${(ram.usedMB / 1024).toFixed(1)} of ${(ram.totalMB / 1024).toFixed(0)} GB` : '')),
+        networkCard(),
+        drives,
+      ].filter(Boolean)),
+      el('div', 'sb-label', 'Game servers'),
+      serverTiles(),
+      el('div', can('console') ? 'ov-bottom' : 'ov-bottom no-log', ...[
+        backupsCard(),
+        historyCard(),
+        can('console') ? el('div', 'card ov-log', el('div', 'card-title', 'Server Manager activity'), log) : null,
+      ].filter(Boolean)),
+    ].filter(Boolean))];
   }
 
   // ── One game server ───────────────────────────────────────────────────────
@@ -423,6 +562,7 @@
     // A redraw replaces the buttons; put the keyboard back where it was.
     const focused = document.activeElement?.dataset?.key;
     const logBox = byId('view').querySelector('.log-box');
+    const scrolled = ['.ov-backups', '.ov-history'].map(name => [name, byId('view').querySelector(name)?.scrollTop ?? 0]);
     const logAt = logBox && logBox.scrollHeight - logBox.scrollTop > logBox.clientHeight + 24 ? logBox.scrollTop : null;
 
     drawSidebar();
@@ -447,6 +587,7 @@
 
     const log = byId('view').querySelector('.log-box');
     if (log) log.scrollTop = logAt ?? log.scrollHeight;
+    for (const [name, top] of scrolled) { const node = byId('view').querySelector(name); if (node) node.scrollTop = top; }
     if (focused) document.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   }
 
@@ -501,6 +642,8 @@
     overview = null; overviewError = null;
     retryAfter = 0;
     system = null;
+    history_ = null;
+    allWarnings = false;
     net.length = 0;
     armed = null;
     shown = null;
@@ -522,6 +665,7 @@
     if (servers === null) await loadServers();
     showParts();            // a server page needs the list before it can open its console
     loadOverview();
+    loadHistory();
   }
 
   function go(next) {
@@ -598,7 +742,9 @@
     drawWeb();
     restore();
     window.addEventListener('popstate', onPopState);
-    timers = [setInterval(tick, SERVERS_MS), setInterval(() => { if (!document.hidden) loadOverview(); }, OVERVIEW_MS)];
+    setInterval(tick, SERVERS_MS);
+    setInterval(() => { if (!document.hidden) loadOverview(); }, OVERVIEW_MS);
+    setInterval(() => { if (!document.hidden) loadHistory(); }, HISTORY_MS);
   }
 
   window.RC_view = {
