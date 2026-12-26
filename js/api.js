@@ -5,12 +5,11 @@ const API_BASE = '';
 // Dev mode — bypasses auth redirect with a mock user so the portal UI can be
 // browsed without a running backend.
 //
-// Automatically ON when served from localhost or 127.0.0.1 (http-server, etc.).
-// Never active on any other hostname, so production is safe without extra config.
-// Override: localStorage.setItem('rc_dev_mode', 'false') to force-disable locally.
+// On only when served from localhost, 127.0.0.1 or ::1. No other hostname can turn
+// it on, whatever is in localStorage.
+// To switch it off locally: localStorage.setItem('rc_dev_mode', 'false')
 const _isLocal  = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
-const _override = localStorage.getItem('rc_dev_mode');
-const DEV_MODE  = _override !== null ? _override === 'true' : _isLocal;
+const DEV_MODE  = _isLocal && localStorage.getItem('rc_dev_mode') !== 'false';
 const _DEV_USER = { id: 'dev-0', username: 'dev', email: 'dev@ronin.local', role: 'admin' };
 
 const RC = (() => {
