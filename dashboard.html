@@ -237,34 +237,6 @@
       flex-shrink: 0;
     }
 
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .crumb {
-      font-size: 11px;
-      color: var(--crumb-color);
-      cursor: pointer;
-      transition: color var(--t-fast);
-      padding: 2px 4px;
-      border-radius: var(--radius-sm);
-    }
-
-    .crumb:hover { color: var(--crumb-hover); }
-
-    .crumb.active {
-      color: var(--crumb-active);
-      cursor: default;
-    }
-
-    .crumb-sep {
-      font-size: 11px;
-      color: var(--crumb-sep-color);
-    }
-
     .topbar-user {
       display: flex;
       align-items: center;
@@ -286,223 +258,7 @@
       color: var(--avatar-color);
     }
 
-    .web-area {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #webContainer {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      will-change: transform, opacity;
-    }
-
-    #webSvg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .node-tooltip {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(12,12,12,0.95);
-      border: 1px solid #1e1e1e;
-      border-top: 2px solid var(--red);
-      padding: 10px 22px;
-      border-radius: 4px;
-      text-align: center;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.18s;
-      min-width: 180px;
-      max-width: 300px;
-      z-index: 20;
-    }
-
-    .node-tooltip.visible { opacity: 1; }
-
-    .tooltip-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .tooltip-desc {
-      font-size: 11px;
-      color: #555;
-    }
-
-    .action-panel {
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(5,5,5,0.96);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
-
-    .action-panel.visible {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .action-panel-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .action-panel-desc {
-      font-size: 14px;
-      color: var(--text-dim);
-      margin-bottom: 32px;
-      text-align: center;
-      max-width: 400px;
-    }
-
-    .action-buttons {
-      display: flex;
-      gap: 14px;
-    }
-
-    .action-confirm {
-      padding: 10px 32px;
-      background: var(--red);
-      color: var(--text);
-      border: none;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 0.06em;
-      transition: background 0.15s, box-shadow 0.15s;
-    }
-
-    .action-confirm:hover {
-      background: var(--red-bright);
-      box-shadow: 0 0 16px var(--red-glow);
-    }
-
-    .action-deny {
-      padding: 10px 32px;
-      background: transparent;
-      color: var(--text-dim);
-      border: 1px solid var(--border-2);
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      letter-spacing: 0.06em;
-      transition: border-color 0.15s, color 0.15s;
-    }
-
-    .action-deny:hover {
-      border-color: #444;
-      color: var(--text);
-    }
-
-    .dash-home {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 24px;
-      overflow-y: auto;
-    }
-
-    .home-welcome {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .home-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .home-sub {
-      font-size: 14px;
-      color: var(--text-dim);
-    }
-
-    .home-actions {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .action-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
-      background: var(--dash-sidebar-bg);
-      border: 1px solid #111111;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .action-row:hover {
-      background: #111111;
-      border-color: #1e1e1e;
-    }
-
-    .action-icon {
-      font-size: 20px;
-      width: 32px;
-      text-align: center;
-      flex-shrink: 0;
-      color: var(--text-dim);
-    }
-
-    .action-body { flex: 1; }
-
-    .action-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .action-desc {
-      font-size: 12px;
-      color: #444444;
-      line-height: 1.4;
-    }
-
-    .action-arrow {
-      font-size: 20px;
-      color: #333333;
-      flex-shrink: 0;
-      transition: color 0.15s;
-    }
-
-    .action-row:hover .action-arrow { color: var(--red); }
-
-    /* ── Password change modal ── */
+    /* ── Modals ── */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -676,19 +432,7 @@
 
       .side-nav-item { min-height: 44px; padding: 10px; }
 
-      .web-area { min-height: calc(100vh - var(--dash-topbar-height)); }
-
-      .action-panel-title { font-size: 18px; }
-      .action-panel-desc  { font-size: 13px; padding: 0 16px; }
-      .action-buttons { flex-direction: column; align-items: stretch; width: 100%; max-width: 280px; }
-      .action-confirm, .action-deny { width: 100%; text-align: center; }
-
       .user-name { display: none; }
-    }
-
-    @media (max-width: 480px) {
-      .home-actions { padding: 0 8px; }
-      .action-row   { padding: 14px 16px; }
     }
 
     /* ── Toasts ── */
@@ -720,36 +464,6 @@
       from { opacity: 0; transform: translateY(8px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
-    /* ── Slide-in side panels (firewall + console) ── */
-    .side-panel {
-      position: fixed;
-      inset-block: 0;
-      inset-inline-end: 0;
-      width: min(520px, 100vw);
-      background: #060809;
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      z-index: 400;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-    }
-    .side-panel.open { transform: translateX(0); }
-    .side-panel-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .side-panel-header .sp-title { flex: 1; font-size: 14px; font-weight: 700; color: var(--text); }
-    .side-panel-body { flex: 1; overflow-y: auto; padding: 14px 16px; }
-    .sp-iconbtn {
-      background: none; border: none; color: var(--text-dim); cursor: pointer;
-      font-size: 16px; padding: 4px 8px; border-radius: 4px;
-    }
-    .sp-iconbtn:hover { background: var(--bg-3); color: var(--text); }
 
     /* ── Firewall rule rows ── */
     .fw-rule {
@@ -808,8 +522,10 @@
     .log-warn  { color: #ffaa00; }
     .log-info  { color: #aaffaa; }
   </style>
+  <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
+  <svg class="web-bg" id="webSvg" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
   <div class="dash-layout">
     <div class="sidebar-overlay"></div>
 
@@ -819,18 +535,13 @@
         <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
       </a>
 
+      <nav class="sb-tree" id="tree" aria-label="Machines and their pages"></nav>
+
       <div class="sb-section">
-        <div class="sb-label">Portal</div>
         <nav class="side-nav">
-          <a href="" class="side-nav-item" data-nav="orgs"     id="navOrgs">⊞ Organizations</a>
-          <a href="" class="side-nav-item" data-nav="servers"  id="navMachines">⚙ Machines</a>
+          <a href="" class="side-nav-item" data-nav="orgs"     id="navOrgs">⊞ Organization</a>
           <a href="" class="side-nav-item" data-nav="settings" id="navSettings">◎ Account</a>
         </nav>
-      </div>
-
-      <div class="sb-section servers" id="sidebarServers">
-        <div class="sb-label">Servers</div>
-        <div style="font-size:11px; color:var(--text-muted); padding:4px 0;">Loading…</div>
       </div>
 
       <div class="sb-logout">
@@ -843,9 +554,8 @@
 
       <div class="dash-topbar">
         <button class="sb-toggle" aria-label="Toggle menu">☰</button>
-        <div class="breadcrumb" id="breadcrumb">
-          <span class="crumb active">Home</span>
-        </div>
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        <div class="page-count" id="pageCount"></div>
         <div class="dev-badge" id="devBadge">DEV MODE</div>
         <div class="topbar-user">
           <span class="user-name"></span>
@@ -853,53 +563,48 @@
         </div>
       </div>
 
-      <div class="web-area">
-        <div id="webContainer">
-          <svg id="webSvg"></svg>
-        </div>
-        <div class="node-tooltip" id="nodeTooltip">
-          <div class="tooltip-title" id="tooltipTitle"></div>
-          <div class="tooltip-desc"  id="tooltipDesc"></div>
-        </div>
-        <div class="action-panel" id="actionPanel">
-          <div class="action-panel-title" id="actionTitle"></div>
-          <div class="action-panel-desc"  id="actionDesc"></div>
-          <div class="action-buttons">
-            <button class="action-confirm" id="actionConfirm">Confirm</button>
-            <button class="action-deny"    id="actionDeny">Cancel</button>
-          </div>
+      <div class="page-scroll">
+        <div class="page-wrap">
+          <div id="view"></div>
+
+          <section class="card" id="firewallPanel" aria-label="Firewall rules" hidden>
+            <div class="panel-head">
+              <span class="sp-title">Rules on <span id="firewallMachineName"></span></span>
+              <button class="btn btn-ghost" id="firewallAddToggle">+ Add rule</button>
+              <button class="btn btn-ghost" id="firewallRefresh" aria-label="Refresh rules" title="Refresh">⟳</button>
+            </div>
+            <div class="fw-stats" id="firewallStats"></div>
+            <div class="fw-add-form" id="firewallAddForm" style="display:none;">
+              <label for="fwName">Rule name</label>
+              <input type="text" id="fwName" placeholder="e.g. Minecraft 25565">
+              <label for="fwPort">Port</label>
+              <input type="number" id="fwPort" min="1" max="65535" placeholder="25565">
+              <div class="fw-proto">
+                <label><input type="checkbox" id="fwTcp" checked> TCP</label>
+                <label><input type="checkbox" id="fwUdp"> UDP</label>
+              </div>
+              <button class="btn btn-primary" id="fwAddBtn" style="margin-top:12px;">Add Rule</button>
+            </div>
+            <div id="firewallRules"></div>
+          </section>
+
+          <section class="card" id="consolePanel" aria-label="Server console" hidden>
+            <div class="panel-head">
+              <span class="sp-title" id="consolePanelTitle">Console</span>
+              <select id="consoleFilter" aria-label="Filter log level" class="modal-input" style="width:auto;padding:4px 8px;">
+                <option value="all">All</option>
+                <option value="warn">Warnings</option>
+                <option value="error">Errors</option>
+              </select>
+            </div>
+            <pre id="consoleOutput" class="console-output" aria-live="polite" aria-relevant="additions"></pre>
+          </section>
+
+          <div id="viewFoot"></div>
         </div>
       </div>
 
     </main>
-  </div>
-
-  <!-- ── Change Password Modal ── -->
-  <div class="modal-overlay" id="changePasswordModal">
-    <div class="modal-card">
-      <div class="modal-title">Change Password</div>
-      <div class="modal-sub">Enter your current password, then choose a new one (minimum 8 characters).</div>
-
-      <div class="modal-error" id="pwdModalError"></div>
-
-      <div class="modal-field">
-        <label class="modal-label" for="pwdCurrent">Current Password</label>
-        <input class="modal-input" type="password" id="pwdCurrent" autocomplete="current-password">
-      </div>
-      <div class="modal-field">
-        <label class="modal-label" for="pwdNew">New Password</label>
-        <input class="modal-input" type="password" id="pwdNew" autocomplete="new-password">
-      </div>
-      <div class="modal-field">
-        <label class="modal-label" for="pwdConfirm">Confirm New Password</label>
-        <input class="modal-input" type="password" id="pwdConfirm" autocomplete="new-password">
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn btn-primary" id="pwdSaveBtn">Save Password</button>
-        <button class="btn btn-ghost"   id="pwdCancelBtn">Cancel</button>
-      </div>
-    </div>
   </div>
 
   <!-- ── Add Machine Modal (owner) ── -->
@@ -982,68 +687,18 @@
     </div>
   </div>
 
-  <!-- ── Firewall Panel ── -->
-  <aside class="side-panel" id="firewallPanel" aria-label="Firewall rules" hidden>
-    <div class="side-panel-header">
-      <span class="sp-title">Firewall — <span id="firewallMachineName"></span></span>
-      <button class="sp-iconbtn" id="firewallAddToggle"  aria-label="Toggle add form" title="Add rule">＋</button>
-      <button class="sp-iconbtn" id="firewallRefresh"    aria-label="Refresh rules"   title="Refresh">⟳</button>
-      <button class="sp-iconbtn" id="firewallClose"      aria-label="Close">✕</button>
-    </div>
-    <div class="side-panel-body">
-      <div id="firewallRules"></div>
-      <div class="fw-add-form" id="firewallAddForm" style="display:none;">
-        <label for="fwName">Rule name</label>
-        <input type="text" id="fwName" placeholder="e.g. Minecraft 25565">
-        <label for="fwPort">Port</label>
-        <input type="number" id="fwPort" min="1" max="65535" placeholder="25565">
-        <div class="fw-proto">
-          <label><input type="checkbox" id="fwTcp" checked> TCP</label>
-          <label><input type="checkbox" id="fwUdp"> UDP</label>
-        </div>
-        <button class="btn btn-primary" id="fwAddBtn" style="margin-top:12px;">Add Rule</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ── Game Servers Panel ── -->
-  <aside class="side-panel" id="serversPanel" aria-label="Game servers" hidden>
-    <div class="side-panel-header">
-      <span class="sp-title" id="serversPanelTitle">Game servers</span>
-      <button class="sp-iconbtn" id="serversRefresh" aria-label="Refresh servers" title="Refresh">⟳</button>
-      <button class="sp-iconbtn" id="serversClose"   aria-label="Close">✕</button>
-    </div>
-    <div class="side-panel-body" id="serversList"></div>
-  </aside>
-
-  <!-- ── Console Panel ── -->
-  <aside class="side-panel" id="consolePanel" aria-label="Server console" hidden>
-    <div class="side-panel-header">
-      <span class="sp-title" id="consolePanelTitle">Console</span>
-      <select id="consoleFilter" aria-label="Filter log level" class="modal-input" style="width:auto;padding:4px 8px;">
-        <option value="all">All</option>
-        <option value="warn">Warnings</option>
-        <option value="error">Errors</option>
-      </select>
-      <button class="sp-iconbtn" id="consoleClose" aria-label="Close console">✕</button>
-    </div>
-    <pre id="consoleOutput" class="console-output" aria-live="polite" aria-relevant="additions"></pre>
-  </aside>
-
   <!-- ── Toasts ── -->
   <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- GSAP 3.15.0, self-hosted (js/vendor/README.md). No third-party request. -->
-  <script src="/js/vendor/gsap.min.js"></script>
   <script src="/js/router.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/shell.js"></script>
-  <!-- spiderweb.js defines webInit(); console.js defines RC_openConsole();
-       dashboard.js boots the page and calls webInit() after initShell resolves. -->
-  <script src="/js/spiderweb.js"></script>
+  <!-- console.js, game-servers.js and dashboard-view.js define what dashboard.js
+       starts once initShell resolves. -->
   <script src="/js/console.js"></script>
   <script src="/js/game-servers.js"></script>
   <script src="/js/machine-modals.js"></script>
+  <script src="/js/dashboard-view.js"></script>
   <script src="/js/dashboard.js"></script>
   <script src="/js/cookie-notice.js" defer></script>
 </body>

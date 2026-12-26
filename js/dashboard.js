@@ -1,13 +1,11 @@
 // dashboard.js — Ronin Citadel dashboard controller.
 //
-// Extracted from the former inline <script> in dashboard.html. Responsibilities:
 //   • boot the page via initShell()
-//   • resolve the selected org's role and drive the spider web (webInit)
+//   • resolve the selected org's role and its machines, then start the view
+//     (dashboard-view.js)
 //   • toast notifications (window.RC_showToast)
-//   • machine-context resolution for machine-level actions
-//   • firewall panel (view / add / remove with a rule picker) via the portal relay
-//   • RSM status / restart relays
-//   • change-password modal
+//   • the firewall list (view / add / toggle / remove) via the portal relay
+//   • the Server Manager restart relay
 //
 // All machine commands route through POST /api/agent/:machineId/command, which the
 // backend relays to the RSM agent over WSS.
@@ -16,7 +14,7 @@
   'use strict';
 
   // ── Shared context ──────────────────────────────────────────────────────────
-  // orgs and machines feed the spider web's data-driven levels (Change Org, Machines).
+  // orgs and machines feed the sidebar.
   const ctx = { orgSlug: null, orgId: null, role: 'viewer', machine: null, orgs: [], machines: [] };
 
   function escHtml(s) {
@@ -52,18 +50,8 @@
     await loadMachines();
     setNavLinks();
 
-    // Start the spider web with the resolved role (dims the nodes it can't use).
-    if (typeof webInit === 'function') webInit(ctx.role);
-
-    if (RC.DEV_MODE) {
-      document.getElementById('devBadge').style.display = 'flex';
-      const section = document.getElementById('sidebarServers');
-      section.innerHTML = '<div class="sb-label">Servers</div>'
-        + '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">Dev mode — no API calls.</div>';
-      return;
-    }
-
-    await loadSidebarServers();
+    if (RC.DEV_MODE) document.getElementById('devBadge').style.display = 'flex';
+    window.RC_view.init(ctx.role);
   });
 
   // Returns the caller's role string for the selected org (defaults to viewer).
@@ -81,7 +69,7 @@
       let org = wanted ? data.orgs.find(o => o.slug === wanted) : data.orgs[0];
       if (!org) {
         // Mistyped, renamed, or not theirs: show one they do have, and say so. The
-        // web then rewrites the address to match what is on screen.
+        // view then rewrites the address to match what is on screen.
         org = data.orgs[0];
         ctx.orgSlug = null;
         if (org) showToast(`You have no organization at /${wanted}. Showing ${org.name}.`, 'error');
@@ -101,12 +89,11 @@
     const slug = ctx.orgSlug || 'dashboard';
     const set = (id, path) => { const a = document.getElementById(id); if (a) a.href = '/' + slug + path; };
     set('navOrgs', '/orgs');
-    set('navMachines', '/machines');
     set('navSettings', '/settings');
   }
 
-  // Machines of the selected org, for the web's Machines level. The old list stays
-  // in place until the new one arrives (the web may be drawing from it); a failure
+  // Machines of the selected org, for the sidebar. The old list stays
+  // in place until the new one arrives (the view may be drawing from it); a failure
   // keeps what we had. Callers that change org clear it first.
   async function loadMachines() {
     if (RC.DEV_MODE || !ctx.orgId) { ctx.machines = []; return; }
@@ -127,8 +114,8 @@
     ctx.machine = machine ? { id: machine.id, slug: machine.slug, name: machine.name } : null;
   }
 
-  // Switch to another organization: role, machines and links follow it. The web
-  // redraws Home afterwards.
+  // Switch to another organization: role, machines and links follow it. The view
+  // redraws afterwards.
   async function switchOrg(slug) {
     const org = ctx.orgs.find(o => o.slug === slug);
     if (!org) throw new Error('Organization not found.');
@@ -138,64 +125,9 @@
     ctx.machines = [];
     setMachine(null);
     closeFirewall();
-    window.RC_gameServers?.close();
     await loadMachines();
     setNavLinks();
-    if (typeof window.webSetRole === 'function') window.webSetRole(ctx.role);
-  }
-
-  // ── Sidebar servers ───────────────────────────────────────────────────────────
-  async function loadSidebarServers() {
-    const section = document.getElementById('sidebarServers');
-
-    // The org list was already fetched at boot (resolveOrgRole); no second request.
-    if (!ctx.orgs.length) {
-      section.innerHTML = '<div class="sb-label">Servers</div>'
-        + '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">No orgs yet — <a href="/dashboard/orgs" style="color:var(--cyan-dim);">create one</a>.</div>';
-      return;
-    }
-
-    const results = await Promise.all(
-      ctx.orgs.map(org => RC.apiFetch(`/api/servers?orgId=${org.id}`)
-        .then(async r => ({ ok: r.ok, ...(await r.json().catch(() => ({}))) }))
-        .catch(() => ({ ok: false })))
-    );
-
-    const servers = results.flatMap(r => r.servers ?? []);
-    section.innerHTML = `<div class="sb-label">Servers (${servers.length})</div>`;
-
-    if (servers.length === 0) {
-      // A viewer is refused the server list (moderators and above see it); say so rather than "none".
-      const refused = results.length > 0 && results.every(r => !r.ok);
-      section.innerHTML += '<div style="font-size:11px;color:var(--text-muted);padding:4px 0;">'
-        + (refused ? 'Server lists are for moderators and above.' : 'No servers yet.') + '</div>';
-      return;
-    }
-
-    servers.forEach(srv => {
-      const div = document.createElement('div');
-      const state = srv.status?.toLowerCase();
-      div.className = 'server-entry ' + (state === 'online' || state === 'starting' ? state : 'offline');
-      if (state === 'starting') div.title = 'Starting';
-      const dot  = document.createElement('span');
-      dot.className = 'status-dot';
-      const name = document.createElement('span');
-      name.className = 'server-name';
-      name.textContent = srv.name;          // server names come from the database
-      if (srv.status === 'unreachable') div.title = "Can't reach this server";
-      div.append(dot, name);
-      section.appendChild(div);
-    });
-  }
-
-  // ── Machine context ───────────────────────────────────────────────────────────
-  // Machine-level actions act on the machine chosen in the web (Machines level, or
-  // the machine address). There is nothing to guess or prompt for any more.
-  // Returns { id, slug, name }, or null with a message if none is selected.
-  async function ensureMachine() {
-    if (ctx.machine) return ctx.machine;
-    showToast('Open a machine from Machines first.', 'error');
-    return null;
+    window.RC_view.setRole(ctx.role);
   }
 
   // ── Relay helper ──────────────────────────────────────────────────────────────
@@ -213,26 +145,19 @@
   // ── Firewall panel ──────────────────────────────────────────────────────────────
   const fwPanel = () => document.getElementById('firewallPanel');
 
-  async function openFirewall(mode, forceRefresh) {
-    const machine = await ensureMachine();
+  function openFirewall(mode, forceRefresh) {
+    const machine = ctx.machine;
     if (!machine) return;
-
-    const panel = fwPanel();
-    if (!panel) { showToast('Firewall panel unavailable.', 'error'); return; }
-
     document.getElementById('firewallMachineName').textContent = machine.name;
-    panel.hidden = false;
-    panel.classList.add('open');
-
-    // Toggle the add form depending on the requested mode.
+    document.getElementById('firewallStats').textContent = '';
     document.getElementById('firewallAddForm').style.display = (mode === 'add') ? 'block' : 'none';
-
-    await refreshFirewall(forceRefresh !== false);
+    fwPanel().hidden = false;
+    return refreshFirewall(forceRefresh !== false);
   }
 
   function closeFirewall() {
     const panel = fwPanel();
-    if (panel) { panel.classList.remove('open'); setTimeout(() => { panel.hidden = true; }, 250); }
+    if (panel) panel.hidden = true;
   }
 
   async function refreshFirewall(showFlash) {
@@ -244,11 +169,16 @@
     let rules;
     try {
       const data = await relay(machine.id, { action: 'firewall', firewall: { op: 'list' } });
+      if (ctx.machine?.id !== machine.id) return;   // moved on while it loaded
       rules = Array.isArray(data?.rules) ? data.rules : [];
     } catch (err) {
+      if (ctx.machine?.id !== machine.id) return;
       listEl.innerHTML = `<div style="color:var(--red-text);font-size:12px;">${escHtml(err.message)}</div>`;
       return;
     }
+
+    const on = rules.filter(r => String(r.enabled).toLowerCase() === 'true').length;
+    document.getElementById('firewallStats').textContent = `${rules.length} rule${rules.length === 1 ? '' : 's'} · ${on} enabled`;
 
     if (!rules.length) {
       listEl.innerHTML = '<div style="color:var(--text-muted);font-size:12px;padding:6px 0;">No Ronin Portier firewall rules.</div>';
@@ -337,92 +267,23 @@
     }
   }
 
-  // ── RSM status / restart relays ─────────────────────────────────────────────────
-  async function rsmStatus() {
-    const machine = await ensureMachine();
-    if (!machine) return;
-    try {
-      const data = await relay(machine.id, { action: 'system', system: { op: 'status' } });
-      showToast(`RSM ${data.version ?? '?'} · ${data.online ?? 0}/${data.servers ?? 0} servers online (${data.platform ?? '?'}).`, 'info', 6000);
-    } catch (err) {
-      showToast(err.message || 'Failed to get RSM status.', 'error');
-    }
-  }
-
+  // ── Server Manager restart ──────────────────────────────────────────────────────
   async function rsmRestart() {
-    const machine = await ensureMachine();
-    if (!machine) throw new Error('No machine selected.');
-    const data = await relay(machine.id, { action: 'system', system: { op: 'restart' } });
+    if (!ctx.machine) throw new Error('No machine selected.');
+    const data = await relay(ctx.machine.id, { action: 'system', system: { op: 'restart' } });
     showToast(data.message || 'RSM is restarting…', 'success', 5000);
   }
 
-  // ── Live console ─────────────────────────────────────────────────────────────
-  async function openConsole() {
-    const machine = await ensureMachine();
-    if (!machine) return;
-    if (typeof window.RC_openConsole !== 'function') { showToast('Console unavailable.', 'error'); return; }
-    window.RC_openConsole(machine.id, machine.name);
-  }
-
-  async function openServers() {
-    const machine = await ensureMachine();
-    if (machine) window.RC_gameServers?.open(machine);
-  }
-
-  // Expose the controller for spiderweb.js's action dispatcher.
   window.RC_dashboard = {
-    ensureMachine, openFirewall, closeFirewall, refreshFirewall, rsmStatus, rsmRestart, openConsole, openServers,
+    openFirewall, closeFirewall, rsmRestart,
     role: () => ctx.role,
-    // data for the spider web
+    // data for the sidebar and pages
     orgSlug: () => ctx.orgSlug, orgId: () => ctx.orgId, orgs: () => ctx.orgs, machines: () => ctx.machines, machine: () => ctx.machine,
     setMachine, switchOrg, reloadMachines: loadMachines,
     defaultMachineSlug, setDefaultMachineSlug,
   };
 
-  // ── Change-password modal ──────────────────────────────────────────────────────
-  function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
-
-  async function changePassword() {
-    const current = document.getElementById('pwdCurrent').value;
-    const newPwd  = document.getElementById('pwdNew').value;
-    const confirm = document.getElementById('pwdConfirm').value;
-    const errEl   = document.getElementById('pwdModalError');
-    const btn     = document.getElementById('pwdSaveBtn');
-
-    errEl.classList.remove('visible');
-
-    if (!current || !newPwd || !confirm) { errEl.textContent = 'All fields are required.'; errEl.classList.add('visible'); return; }
-    if (newPwd !== confirm)              { errEl.textContent = 'New passwords do not match.'; errEl.classList.add('visible'); return; }
-    if (newPwd.length < 12)              { errEl.textContent = 'New password must be at least 12 characters.'; errEl.classList.add('visible'); return; }
-
-    btn.disabled = true; btn.textContent = 'Saving…';
-
-    const res  = await RC.apiFetch('/api/users/password', {
-      method: 'POST',
-      body: JSON.stringify({ currentPassword: current, newPassword: newPwd }),
-    });
-    const data = await res.json();
-
-    btn.disabled = false; btn.textContent = 'Save Password';
-
-    if (!res.ok) { errEl.textContent = data.error ?? 'Failed to update password.'; errEl.classList.add('visible'); return; }
-
-    closeModal('changePasswordModal');
-    ['pwdCurrent', 'pwdNew', 'pwdConfirm'].forEach(id => { document.getElementById(id).value = ''; });
-    showToast('Password updated. Other sessions have been signed out.', 'success');
-  }
-
   // ── DOM wiring ─────────────────────────────────────────────────────────────────
-  document.getElementById('pwdSaveBtn')?.addEventListener('click', changePassword);
-  document.getElementById('pwdCancelBtn')?.addEventListener('click', () => closeModal('changePasswordModal'));
-  ['pwdCurrent', 'pwdNew', 'pwdConfirm'].forEach(id => {
-    document.getElementById(id)?.addEventListener('keydown', e => { if (e.key === 'Enter') changePassword(); });
-  });
-  document.getElementById('changePasswordModal')?.addEventListener('click', function (e) {
-    if (e.target === this) closeModal('changePasswordModal');
-  });
-
-  document.getElementById('firewallClose')?.addEventListener('click', closeFirewall);
   document.getElementById('firewallRefresh')?.addEventListener('click', () => refreshFirewall(true));
   document.getElementById('firewallAddToggle')?.addEventListener('click', () => {
     const form = document.getElementById('firewallAddForm');

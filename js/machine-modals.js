@@ -1,6 +1,6 @@
-// machine-modals.js — Add Machine and Machine Setup dialogs for the spider web.
+// machine-modals.js — Add Machine and Machine Setup dialogs for the dashboard.
 //
-// Both are owner-only (the backend enforces it; the web dims the nodes below that
+// Both are owner-only (the backend enforces it; the sidebar dims them below that
 // role). Adding a machine leads straight into its token dialog, since a machine
 // without a token cannot connect. Rows are built with textContent: machine and
 // token labels come from the database.
@@ -67,7 +67,7 @@
       closeModal('addMachineModal');
       toast(`${data.machine.name} added.`, 'success');
       await dash().reloadMachines();
-      if (typeof window.webRefresh === 'function') window.webRefresh();
+      window.RC_view?.open(data.machine);
       openTokens(data.machine);   // next step: give the new machine a token
     } catch (err) {
       showError(errEl, err.message || 'Failed to add machine.');
@@ -265,7 +265,7 @@
       if (dash().defaultMachineSlug() === _machine.slug) dash().setDefaultMachineSlug(null);
       await dash().reloadMachines();
       toast(`${name} deleted.`, 'success');
-      if (typeof window.webGoHome === 'function') window.webGoHome();
+      window.RC_view?.refresh();
     } catch (err) {
       showError(errEl, err.message || 'Could not delete the machine.');
       btn.disabled = false;

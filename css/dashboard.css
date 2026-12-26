@@ -1,0 +1,204 @@
+/* The dashboard's page area: the slowly turning web behind, the sidebar tree and
+   the cards. Sidebar shell, modals and toasts are styled in dashboard.html. */
+
+.web-bg {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  pointer-events: none;
+  opacity: 0.28;
+  animation: web-turn 120s linear infinite;
+
+  & line, & path {
+    stroke: var(--red-bright);
+    stroke-width: 1.4;
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+}
+@keyframes web-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .web-bg { animation: none; } }
+
+/* The web shows through the frame and between the cards. */
+.dash-layout { position: relative; z-index: 1; }
+.dash-layout .dash-sidebar { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+.dash-layout .dash-main { background: transparent; }
+
+.page-title { font-size: var(--font-md); font-weight: 700; color: var(--text); }
+.page-count { margin-left: auto; margin-right: var(--space-md); font-size: var(--font-sm); color: var(--text-muted); }
+.page-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-md); }
+.page-wrap { max-width: 860px; margin: 0 auto; }
+
+/* ── Sidebar tree ── */
+.sb-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-sm);
+  flex: 1;
+
+  & .sb-label { margin: var(--space-md) var(--space-sm) var(--space-xs); }
+}
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--font-base);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: var(--bg-3); color: var(--text); }
+  &.tree-sub { padding-left: var(--space-lg); }
+  &.active { background: var(--red-dim); color: var(--text); }
+  & .tree-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  & .tree-caret { color: var(--text-muted); }
+}
+.is-locked { opacity: 0.45; }
+.org-select { margin-bottom: var(--space-xs); }
+.game-badge {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--border-2);
+  font-size: var(--font-xs);
+  font-weight: 700;
+}
+
+.dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--offline); display: inline-block; }
+.dot-online { background: var(--online); box-shadow: 0 0 8px var(--online); }
+.dot-starting { background: #ffaa00; }
+.dot-unreachable { background: var(--red-bright); }
+
+/* ── Cards ── */
+.card {
+  background: color-mix(in srgb, var(--bg-2) 90%, transparent);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-sm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.card-note { color: var(--text-dim); }
+.card-error { color: var(--red-text); }
+.card-warn { border-color: #8a6400; }
+.warn-line { font-size: var(--font-base); color: #ffc44d; overflow-wrap: anywhere; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  & .card { margin: 0; }
+}
+.dim { color: var(--text-muted); font-size: var(--font-sm); }
+.center { text-align: center; }
+.grow { flex: 1; min-width: 0; }
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--border);
+}
+.line-name {
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.line-detail { flex: 1; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.btn-start { background: transparent; color: var(--cyan); border: 1px solid var(--cyan-dim); }
+
+.server-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.server-state { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--font-md); font-weight: 600; color: var(--text); }
+
+.gauge {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+
+  & path { fill: none; stroke-width: 16; stroke-linecap: round; }
+  & .gauge-track { stroke: var(--border-2); }
+  & .gauge-text { font-size: var(--font-2xl); font-weight: 700; fill: currentColor; }
+  & .gauge-fill { stroke: currentColor; }
+}
+.gauge-cpu { color: #ff5a1f; }
+.gauge-ram { color: #1fc28a; }
+
+.net-graph {
+  display: block;
+  width: 100%;
+  height: 70px;
+
+  & polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  & .net-rx { stroke: #ff5a1f; }
+  & .net-tx { stroke: #4aa3ff; }
+}
+.key-rx { color: #ff5a1f; }
+.key-tx { color: #4aa3ff; }
+
+.log-box, .console-output {
+  font: 12px/1.7 'Cascadia Code', Consolas, monospace;
+  background: var(--bg);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.log-box { max-height: 220px; color: #7ddf9a; }
+.console-output { height: 46vh; color: var(--text-dim); }
+.log-error { color: var(--red-text); }
+.log-warn { color: #ffc44d; }
+
+.command-form {
+  display: flex;
+  gap: var(--space-sm);
+
+  & input { flex: 1; min-width: 0; }
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+
+  & .sp-title { flex: 1; font-size: var(--font-base); font-weight: 700; color: var(--text); }
+}
+.fw-stats { font-size: var(--font-sm); color: var(--text-muted); margin-bottom: var(--space-sm); }
+
+@media (max-width: 768px) {
+  .page-scroll { padding: 12px; }
+  .grid-2 { gap: var(--space-sm); }
+  .tree-item { min-height: 44px; }
+  .dash-layout .dash-sidebar { background: var(--bg); }
+  .console-output { height: 55vh; }
+}

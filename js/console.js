@@ -15,7 +15,8 @@
 // RSM keeps per server) and shows it above the live lines. Lines are prefixed with
 // the game server's name because one machine can run several.
 //
-// Public API: window.RC_openConsole(machineId, label), window.RC_closeConsole().
+// Public API: window.RC_openConsole(machineId, label, serverId?), window.RC_closeConsole().
+// With a serverId only that server's lines are shown.
 
 (function () {
   'use strict';
@@ -24,13 +25,13 @@
   const output   = document.getElementById('consoleOutput');
   const title    = document.getElementById('consolePanelTitle');
   const filter   = document.getElementById('consoleFilter');
-  const closeBtn = document.getElementById('consoleClose');
 
   if (!panel) return; // page has no console panel
 
   let _abort      = null;   // AbortController for the active stream
   let _machineId  = null;
   let _closed     = true;
+  let _only       = null;   // one server's id, or null for all of them
   let _filter     = 'all';
   let _autoScroll = true;
   let _retry      = 1000;   // reconnect backoff (ms), capped
@@ -40,7 +41,9 @@
   let _serverNames = {};    // RSM server id -> display name
 
   // ── Open / close ──────────────────────────────────────────────────────────
-  function openConsole(machineId, label) {
+  function openConsole(machineId, label, serverId = null) {
+    closeConsole();
+    _only      = serverId;
     _machineId = machineId;
     _closed    = false;
     _retry     = 1000;
@@ -48,7 +51,6 @@
     _serverNames = {};
     title.textContent = `Console — ${label || machineId}`;
     panel.hidden = false;
-    panel.classList.add('open');
     _buffer.length = 0;
     output.textContent = '';
     _connect();
@@ -58,9 +60,8 @@
   function closeConsole() {
     _closed = true;
     _gen++;
-    panel.classList.remove('open');
     if (_abort) { try { _abort.abort(); } catch {} _abort = null; }
-    setTimeout(() => { if (_closed) panel.hidden = true; }, 300);
+    panel.hidden = true;
   }
 
   // ── Recent history ───────────────────────────────────────────────────────────
@@ -84,10 +85,10 @@
     if (gen !== _gen) return;
 
     servers.forEach(s => { _serverNames[s.id] = s.name; });
-    const perServer = servers.map(s => {
+    const perServer = servers.filter(s => !_only || s.id === _only).map(s => {
       if (s.error) failure = failure || `${s.name}: ${s.error}`;
       return String(s.log || '').split('\n').filter(Boolean)
-        .map(line => ({ text: _prefix(s.id, line), level: _classify(line) }));
+        .map(line => ({ text: _only ? line : _prefix(s.id, line), level: _classify(line) }));
     });
 
     const history = perServer.flat();
@@ -193,9 +194,10 @@
 
   // ── Rendering ────────────────────────────────────────────────────────────────
   function _handleLine(rawText, serverId) {
+    if (_only && serverId !== _only) return;
     String(rawText).split('\n').forEach(line => {
       if (line === '') return;
-      _note(_prefix(serverId, line), _classify(line));
+      _note(_only ? line : _prefix(serverId, line), _classify(line));
     });
   }
 
@@ -231,8 +233,6 @@
   }
 
   // ── Events ────────────────────────────────────────────────────────────────
-  closeBtn?.addEventListener('click', closeConsole);
-
   filter?.addEventListener('change', () => { _filter = filter.value; _redraw(); });
 
   output?.addEventListener('scroll', () => {
