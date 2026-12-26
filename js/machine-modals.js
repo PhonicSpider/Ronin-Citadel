@@ -25,6 +25,19 @@
     return iso ? new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'never';
   }
 
+  // ── Connection code ─────────────────────────────────────────────────────────
+  // Everything Server Manager needs, as one string to paste. It holds the token,
+  // so it is as secret as the token. Format: "rsm1." + unpadded base64url JSON.
+  function connectionCode({ url, org, machine, token, orgName, machineName }) {
+    const details = { url, org, machine, token };
+    if (orgName) details.orgName = orgName;
+    if (machineName) details.machineName = machineName;
+    const bytes = new TextEncoder().encode(JSON.stringify(details));
+    const base64 = btoa(String.fromCharCode(...bytes));
+    return 'rsm1.' + base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  window.RC_connectionCode = connectionCode;
+
   // ── Add Machine ─────────────────────────────────────────────────────────────
   function openAddMachine() {
     $('addMachineName').value = '';
@@ -72,8 +85,7 @@
     _machine = machine;
     $('tokensMachineName').textContent = machine.name;
     $('tokenLabelInput').value = '';
-    $('tokenRevealValue').textContent = '';   // a token from an earlier open must not linger
-    $('tokenReveal').hidden = true;
+    clearReveal();   // a token from an earlier open must not linger
     $('deleteMachineInput').value = '';
     $('deleteMachineBtn').disabled = true;
     clearError($('tokensError'));
@@ -162,10 +174,17 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok) { showError(errEl, data.error || 'Failed to generate token.'); return; }
 
-      $('tokenRevealValue').textContent   = data.token.rawToken;
-      $('tokenRevealPortal').textContent  = window.location.origin;
-      $('tokenRevealOrg').textContent     = dash().orgSlug() || '';
-      $('tokenRevealMachine').textContent = _machine.slug;
+      const details = {
+        url: window.location.origin, org: dash().orgSlug() || '', machine: _machine.slug,
+        token: data.token.rawToken,
+        orgName: (dash().orgs() || []).find(o => o.slug === dash().orgSlug())?.name,
+        machineName: _machine.name,
+      };
+      $('tokenRevealCode').textContent    = connectionCode(details);
+      $('tokenRevealValue').textContent   = details.token;
+      $('tokenRevealPortal').textContent  = details.url;
+      $('tokenRevealOrg').textContent     = details.org;
+      $('tokenRevealMachine').textContent = details.machine;
       $('tokenReveal').hidden = false;
       $('tokenLabelInput').value = '';
       await loadTokens();
@@ -189,14 +208,20 @@
     }
   }
 
-  async function copyToken() {
-    const value = $('tokenRevealValue').textContent;
+  async function copyFrom(id, what) {
     try {
-      await navigator.clipboard.writeText(value);
-      toast('Token copied.', 'success', 2000);
+      await navigator.clipboard.writeText($(id).textContent);
+      toast(`${what} copied.`, 'success', 2000);
     } catch {
-      toast('Could not copy. Select the token and copy it by hand.', 'error');
+      toast(`Could not copy. Select the ${what.toLowerCase()} and copy it by hand.`, 'error');
     }
+  }
+
+  // Takes the one-time secrets off the page.
+  function clearReveal() {
+    $('tokenRevealCode').textContent = '';
+    $('tokenRevealValue').textContent = '';
+    $('tokenReveal').hidden = true;
   }
 
   // ── Sign-in default and delete ─────────────────────────────────────────────
@@ -248,9 +273,7 @@
   }
 
   function closeTokens() {
-    // Drop the one-time token from the page as soon as the dialog closes.
-    $('tokenRevealValue').textContent = '';
-    $('tokenReveal').hidden = true;
+    clearReveal();   // drop the one-time token from the page as soon as the dialog closes
     closeModal('tokensModal');
   }
 
@@ -261,7 +284,8 @@
 
   $('tokenGenerate')?.addEventListener('click', generateToken);
   $('tokenLabelInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') generateToken(); });
-  $('tokenRevealCopy')?.addEventListener('click', copyToken);
+  $('tokenRevealCodeCopy')?.addEventListener('click', () => copyFrom('tokenRevealCode', 'Connection code'));
+  $('tokenRevealCopy')?.addEventListener('click', () => copyFrom('tokenRevealValue', 'Token'));
   $('tokensClose')?.addEventListener('click', closeTokens);
   $('defaultMachineBtn')?.addEventListener('click', makeDefault);
   $('deleteMachineBtn')?.addEventListener('click', deleteMachine);

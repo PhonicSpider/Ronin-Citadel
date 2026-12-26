@@ -586,6 +586,8 @@
     .mm-reveal dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 10px; }
     .mm-reveal dt { color: var(--text-dim); }
     .mm-reveal dd { margin: 0; font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+    .mm-reveal-manual { margin-top: 14px; }
+    .mm-reveal-manual summary { cursor: pointer; color: var(--text-dim); }
     .mm-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid #1e1e1e; }
     .mm-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
     .mm-danger .modal-input { flex: 1; }
@@ -933,15 +935,20 @@
       <div class="modal-error" id="tokensError"></div>
 
       <div class="mm-reveal" id="tokenReveal" hidden>
-        <strong>Copy this token now. It will not be shown again.</strong>
-        <div class="mm-reveal-value" id="tokenRevealValue"></div>
-        <dl>
-          <dt>Portal address</dt><dd id="tokenRevealPortal"></dd>
-          <dt>Organization</dt><dd id="tokenRevealOrg"></dd>
-          <dt>Machine</dt><dd id="tokenRevealMachine"></dd>
-        </dl>
-        <div>Enter these in RSM under Settings, Ronin Citadel Portal.</div>
-        <button class="btn btn-primary" id="tokenRevealCopy" style="margin-top:10px;">Copy token</button>
+        <strong>Copy this now. It will not be shown again.</strong>
+        <div class="mm-reveal-value" id="tokenRevealCode"></div>
+        <div>This is your connection code. Paste it into Server Manager under Settings, Ronin Citadel Portal. Keep it private.</div>
+        <button class="btn btn-primary" id="tokenRevealCodeCopy" style="margin-top:10px;">Copy connection code</button>
+        <details class="mm-reveal-manual" open>
+          <summary>No box for a connection code in Server Manager? Enter these by hand</summary>
+          <dl>
+            <dt>Portal address</dt><dd id="tokenRevealPortal"></dd>
+            <dt>Organization</dt><dd id="tokenRevealOrg"></dd>
+            <dt>Machine</dt><dd id="tokenRevealMachine"></dd>
+            <dt>Token</dt><dd id="tokenRevealValue"></dd>
+          </dl>
+          <button class="btn btn-ghost" id="tokenRevealCopy">Copy token</button>
+        </details>
       </div>
 
       <div class="mm-token-list" id="tokensList" aria-live="polite"></div>
