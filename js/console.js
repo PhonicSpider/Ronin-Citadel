@@ -17,6 +17,8 @@
 //
 // Public API: window.RC_openConsole(machineId, label, serverId?), window.RC_closeConsole().
 // With a serverId only that server's lines are shown.
+// window.RC_consoleIssues() gives the latest error and warning lines of game
+// output; an 'rc:console-issues' event says they changed.
 
 (function () {
   'use strict';
@@ -53,6 +55,7 @@
     panel.hidden = false;
     _buffer.length = 0;
     output.textContent = '';
+    _issuesChanged();
     _connect();
     _loadHistory(machineId, _gen);
   }
@@ -88,7 +91,7 @@
     const perServer = servers.filter(s => !_only || s.id === _only).map(s => {
       if (s.error) failure = failure || `${s.name}: ${s.error}`;
       return String(s.log || '').split('\n').filter(Boolean)
-        .map(line => ({ text: _only ? line : _prefix(s.id, line), level: _classify(line) }));
+        .map(line => ({ text: _only ? line : _prefix(s.id, line), level: _classify(line), game: true }));
     });
 
     const history = perServer.flat();
@@ -100,6 +103,7 @@
     _buffer.unshift(...history);
     if (_buffer.length > MAX_LINES) _buffer.splice(0, _buffer.length - MAX_LINES);
     _redraw();
+    _issuesChanged();
   }
 
   // ── Streaming connection ────────────────────────────────────────────────────
@@ -197,14 +201,16 @@
     if (_only && serverId !== _only) return;
     String(rawText).split('\n').forEach(line => {
       if (line === '') return;
-      _note(_only ? line : _prefix(serverId, line), _classify(line));
+      const level = _classify(line);
+      _note(_only ? line : _prefix(serverId, line), level, true);
+      if (level !== 'info') _issuesChanged();
     });
   }
 
   // Status notes and game output share one buffer so a filter change or the
   // history arriving redraws everything in order.
-  function _note(text, level) {
-    _buffer.push({ text, level });
+  function _note(text, level, game = false) {
+    _buffer.push({ text, level, game });
     if (_buffer.length > MAX_LINES) _buffer.shift();
     if (_filter === 'all' || level === _filter) _appendLine(text, level);
   }
@@ -232,6 +238,13 @@
       .forEach(e => _appendLine(e.text, e.level));
   }
 
+  // The portal's own notes (connected, reconnecting) are not the server's.
+  function _issues() {
+    return _buffer.filter(e => e.game && e.level !== 'info').slice(-50)
+      .map(({ text, level }) => ({ text, level }));
+  }
+  const _issuesChanged = () => window.dispatchEvent(new Event('rc:console-issues'));
+
   // ── Events ────────────────────────────────────────────────────────────────
   filter?.addEventListener('change', () => { _filter = filter.value; _redraw(); });
 
@@ -242,4 +255,5 @@
   // ── Expose ──────────────────────────────────────────────────────────────────
   window.RC_openConsole  = openConsole;
   window.RC_closeConsole = closeConsole;
+  window.RC_consoleIssues = _issues;
 }());

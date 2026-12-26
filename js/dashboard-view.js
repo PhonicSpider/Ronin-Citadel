@@ -25,6 +25,9 @@
     { id: 'restart-rsm', minRole: 'admin' },
     { id: 'backup',      minRole: 'admin' },
     { id: 'history',     minRole: 'admin' },
+    { id: 'quick-actions', minRole: 'admin' },
+    { id: 'force-kill',  minRole: 'admin' },
+    { id: 'auto-restart', minRole: 'admin' },
   ];
   const ROLES = ['viewer', 'community_admin', 'admin', 'owner'];
   const ROLE_NAMES = { viewer: 'viewer', community_admin: 'moderator', admin: 'admin', owner: 'owner' };
@@ -189,7 +192,7 @@
   }
 
   async function loadHistory() {
-    if (!machine() || !can('history') || route.page !== 'overview') return;
+    if (!machine() || !can('history') || !['overview', 'server'].includes(route.page)) return;
     const gen = generation;
     try {
       const data = await getJson(`/api/machines/${encodeURIComponent(machine().id)}/activity`);
@@ -284,7 +287,7 @@
     const state = stateOf(server);
     const up = state === 'online' && Number.isFinite(found?.upSeconds) ? ` ${uptime(found.upSeconds)}` : '';
     const running = state === 'online' && found;
-    const figure = (value, label) => el('div', '', el('b', '', value), el('small', '', label));
+    const figure = (value, label) => el('div', 'figure', el('b', '', value), el('small', '', label));
     const [backup, tone] = !found ? ['', '']
       : found.backupFailed ? ['Last backup failed', 'is-warn']
       : found.lastBackup ? [`Backed up ${since(found.lastBackup)}`, '']
@@ -374,6 +377,7 @@
   const DID = {
     'server.start': 'started', 'server.stop': 'stopped', 'server.restart': 'restarted',
     'server.command': 'sent a command to', 'server.backup': 'started a backup of',
+    'server.kill': 'force killed', 'server.autorestart': 'changed auto-restart for',
     'firewall.add': 'added a firewall rule', 'firewall.remove': 'removed a firewall rule', 'firewall.toggle': 'changed a firewall rule',
     'system.restart': 'restarted Server Manager', 'machine.registered': 'added this machine',
     'machine.token_created': 'made a new agent token', 'machine.token_revoked': 'revoked an agent token',
@@ -429,22 +433,174 @@
   // ── One game server ───────────────────────────────────────────────────────
   const currentServer = () => (servers ?? []).find(s => String(s.id) === String(route.serverId)) ?? null;
 
+  // Server Manager's own page for a game server, in the portal: live figures, its
+  // controls and the game's quick actions. Older Server Managers send neither
+  // autoRestart nor quickActions, and then those are left out.
+  const DESTRUCTIVE = /destroy|wipe|delete|kill/i;
+
   function serverPage() {
     const server = currentServer();
     if (!server) return [note(serversError ?? (servers ? 'That server is not on this machine.' : 'Loading…'), Boolean(serversError))];
     const found = (overview?.servers ?? []).find(s => s.id === server.rsm_id);
-    const detail = [server.game || 'unknown game'];
-    if (found && stateOf(server) === 'online') {
-      if (found.players !== null && found.players !== undefined) detail.push(`${found.players} players`);
-      detail.push(`CPU ${Math.round(found.cpu) || 0}%`, `RAM ${((found.ramMB || 0) / 1024).toFixed(1)} GB`);
-    }
-    if (found) detail.push(found.lastBackup ? ago(found.lastBackup) : 'never backed up');
+    const state = stateOf(server);
+
     const buttons = serverButtons(server);
+    if (typeof found?.autoRestart === 'boolean' && (state === 'online' || state === 'starting')) {
+      buttons.append(confirmButton(can('force-kill') ? 'btn btn-ghost is-warn' : 'btn btn-ghost is-locked', 'Force kill', `kill-${server.id}`,
+        () => can('force-kill') ? act({ action: 'kill', gameServer: server.rsm_id }, `${server.name} was force killed.`) : needs('force-kill')));
+    }
     if (found) buttons.append(...[backupButton(server)].filter(Boolean));
-    return [el('div', 'card server-head',
-      el('div', 'grow', el('div', 'server-state', dot(stateOf(server)), STATUS[stateOf(server)]), el('div', 'dim', detail.join(' · '))),
-      buttons,
-    )];
+
+    return [
+      figuresCard(found, state, server.game || 'unknown game'),
+      controlsCard(server, found, buttons),
+      found && detailsCard(server, found, state),
+      issuesCard(server),
+    ].filter(Boolean);
+  }
+
+  // Status first, then the live figures.
+  function figuresCard(found, state, game) {
+    const running = state === 'online';
+    const figure = (value, label) => el('div', 'figure', el('b', '', value), el('small', '', label));
+    const figures = found && el('div', 'figures',
+      figure(running ? `${Math.round(found.cpu) || 0}%` : '–', 'CPU'),
+      figure(running ? `${((found.ramMB || 0) / 1024).toFixed(1)} GB` : '–', 'RAM'),
+      figure(running && found.players !== null && found.players !== undefined ? String(found.players) : '–', 'players'),
+      figure(running && Number.isFinite(found.upSeconds) ? uptime(found.upSeconds) : '–', 'online for'));
+    return el('div', 'card server-figures', ...[
+      el('div', 'title-row', el('div', 'server-state', dot(state), STATUS[state]), el('div', 'dim', game)),
+      figures,
+    ].filter(Boolean));
+  }
+
+  function controlsCard(server, found, buttons) {
+    const parts = [buttons];
+    if (typeof found?.autoRestart === 'boolean') {
+      const box = el('input');
+      box.type = 'checkbox';
+      box.checked = found.autoRestart;
+      box.disabled = !can('auto-restart');
+      box.dataset.key = `auto-${server.id}`;
+      box.addEventListener('change', () => {
+        found.autoRestart = box.checked;   // keeps the tick through the next redraw
+        act({ action: 'autorestart', gameServer: server.rsm_id, enabled: box.checked },
+          `Auto-restart turned ${box.checked ? 'on' : 'off'} for ${server.name}.`);
+      });
+      parts.push(el('label', 'auto-restart', box, 'Restart if it crashes'));
+    }
+    return el('div', 'card server-controls', ...parts);
+  }
+
+  // What is wrong with this server: the machine's warnings that name it (the
+  // backend sends those to admins only), then error and warning console lines.
+  function issuesCard(server) {
+    const named = (overview?.warnings ?? []).filter(w => w.includes(`"${server.name}"`))
+      .map(text => ({ text, level: 'warn' }));
+    const lines = can('console') ? [...(window.RC_consoleIssues?.() ?? [])].reverse() : [];
+    const all = [...named, ...lines];
+    if (!all.length && !can('console')) return null;
+    const rows = all.length
+      ? all.map(({ text, level }) => el('div', level === 'error' ? 'issue log-error' : 'issue log-warn', text))
+      : [el('div', 'dim', 'None right now.')];
+    return el('div', 'card server-issues',
+      el('div', 'card-title', 'Errors and warnings'),
+      el('div', 'issue-list', ...rows));
+  }
+
+  // Reference facts in four small sections of label and value rows. A missing
+  // value shows as a dash, so the rows stay put from one server to the next.
+  function detailsCard(server, found, state) {
+    const row = (label, value, warn) => el('div', warn ? 'detail-row is-warn' : 'detail-row',
+      el('b', '', label), el('span', '', value ?? '–'));
+    const section = (title, ...rows) => el('section', 'detail-section', el('h3', '', title), ...rows);
+
+    const plan = overview.backups;   // older Server Managers do not send this
+    const next = plan?.next?.id === server.rsm_id
+      ? new Date(plan.next.at).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : null;
+    const ram = overview.ram ?? {};
+    const { schedule, connection } = found;
+    const clock = (time) => time
+      ? new Date(`1970-01-01T${time}`).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Off';
+    const change = can('history') ? (history_ ?? []).find(e => e.serverName === server.name) : null;
+
+    const sections = [
+      section('This server',
+        row('Game', server.game),
+        row('Memory share', state === 'online' && ram.totalMB ? `${Math.round(((found.ramMB || 0) / ram.totalMB) * 100)}%` : null),
+        ...(can('history') ? [row('Last change', change
+          ? `${change.username ?? 'Someone'} ${DID[change.action] ?? change.action.replace(/[._]/g, ' ')} it, ${since(change.created_at)}` : null)] : [])),
+      section('Backups',
+        row('Last backup', found.lastBackup ? since(found.lastBackup) : 'Never', !found.lastBackup),
+        row('Next scheduled', next),
+        row('Last result', found.backupFailed ? 'Failed' : found.lastBackup ? 'OK' : null, Boolean(found.backupFailed))),
+      // Older Server Managers send neither schedule nor connection.
+      section('Schedule',
+        row('Daily restart', schedule ? clock(schedule.restartAt) : null),
+        row('Automatic backups', !schedule ? null
+          : schedule.backupEveryHours ? `Every ${schedule.backupEveryHours === 1 ? 'hour' : `${schedule.backupEveryHours} hours`}` : 'Off'),
+        row('Backups kept', schedule ? `${schedule.backupCount} of ${schedule.keep}${schedule.backupCount ? `, ${size(schedule.backupBytes)}` : ''}` : null),
+        row('Start after reboot', schedule ? (schedule.startAfterBoot ? 'On' : 'Off') : null)),
+      section('Connection',
+        row('Ports', connection?.ports?.length ? connection.ports.map(p => `${p.port} ${p.protocol}`).join(', ') : null),
+        row('World or map', connection?.world),
+        row('Max players', connection?.maxPlayers)),
+    ];
+    return el('div', 'card server-details', el('div', 'card-title', 'Details'), el('div', 'detail-grid', ...sections));
+  }
+
+  // ── Quick actions menu ────────────────────────────────────────────────────
+  // At the top of the console, so the page looks the same however many a game
+  // has. Every game lists them in the same order: save, players, its own, then
+  // the destructive ones.
+  const quickMenu = byId('quickMenu');
+  const rankOf = ({ label, command }) => DESTRUCTIVE.test(`${label} ${command}`) ? 3
+    : /^save/i.test(label) ? 0 : /^list players/i.test(label) ? 1 : 2;
+
+  // Seen before a button's own handler redraws it away, so a first click on a
+  // destructive action does not count as a click outside.
+  document.addEventListener('click', (event) => {
+    if (quickMenu.open && !quickMenu.contains(event.target)) quickMenu.open = false;
+  }, true);
+  quickMenu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !quickMenu.open) return;
+    quickMenu.open = false;
+    quickMenu.querySelector('summary').focus();
+  });
+
+  let menuFor = null;
+  function drawQuickMenu() {
+    const server = route.page === 'server' ? currentServer() : null;
+    const found = server && (overview?.servers ?? []).find(s => s.id === server.rsm_id);
+    const actions = [...(found?.quickActions ?? [])].sort((a, b) => rankOf(a) - rankOf(b));
+    if (menuFor !== (server?.id ?? null)) quickMenu.open = false;
+    menuFor = server?.id ?? null;
+    quickMenu.hidden = !actions.length;
+    if (!actions.length) return byId('quickList').replaceChildren();
+
+    const ready = stateOf(server) === 'online';
+    const run = async ({ label, command }) => {
+      if (!can('quick-actions')) return needs('quick-actions');
+      quickMenu.open = false;
+      try {
+        await relay({ action: 'command', gameServer: server.rsm_id, command });
+        toast(`${label} sent. The answer shows in the console.`, 'success');
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    };
+    const items = actions.map((action, i) => {
+      const danger = rankOf(action) === 3;
+      const label = action.label === 'Save' ? 'Save World' : action.label;
+      const style = ['qa-item', danger && 'qa-danger', !can('quick-actions') && 'is-locked'].filter(Boolean).join(' ');
+      const node = danger
+        ? confirmButton(style, label, `quick-${server.id}-${i}`, () => run({ ...action, label }))
+        : button(style, label, () => run({ ...action, label }), `quick-${server.id}-${i}`);
+      node.disabled = !ready;
+      return node;
+    });
+    if (!ready) items.unshift(el('div', 'dim', 'Start the server to use these.'));
+    byId('quickList').replaceChildren(...items);
   }
 
   // The command box lives outside the part that redraws, so typing is not lost.
@@ -562,7 +718,7 @@
     // A redraw replaces the buttons; put the keyboard back where it was.
     const focused = document.activeElement?.dataset?.key;
     const logBox = byId('view').querySelector('.log-box');
-    const scrolled = ['.ov-backups', '.ov-history'].map(name => [name, byId('view').querySelector(name)?.scrollTop ?? 0]);
+    const scrolled = ['.ov-backups', '.ov-history', '.issue-list'].map(name => [name, byId('view').querySelector(name)?.scrollTop ?? 0]);
     const logAt = logBox && logBox.scrollHeight - logBox.scrollTop > logBox.clientHeight + 24 ? logBox.scrollTop : null;
 
     drawSidebar();
@@ -576,6 +732,7 @@
     else if (route.page === 'system') content = systemPage();
     byId('view').replaceChildren(...content.filter(Boolean));
     drawFoot();
+    drawQuickMenu();
 
     const server = route.page === 'server' ? currentServer() : null;
     byId('pageTitle').textContent = !machine() ? 'Dashboard'
@@ -590,6 +747,14 @@
     for (const [name, top] of scrolled) { const node = byId('view').querySelector(name); if (node) node.scrollTop = top; }
     if (focused) document.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   }
+
+  // New error or warning lines show on the server page without waiting for the
+  // next refresh; a burst of them redraws once.
+  let issuesTimer = null;
+  window.addEventListener('rc:console-issues', () => {
+    if (route.page !== 'server' || issuesTimer) return;
+    issuesTimer = setTimeout(() => { issuesTimer = null; if (route.page === 'server') draw(); }, 500);
+  });
 
   // The firewall list and the consoles are their own parts of the page: they are
   // opened once when the page is, not on every redraw.

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/css/main.css">
   <style>
     :root {
-      --dash-sidebar-width: 210px;
+      --dash-sidebar-width: 240px;
       --dash-topbar-height: 40px;
       --dash-main-bg:       #050505;
       --dash-sidebar-bg:    #090909;
@@ -73,7 +73,7 @@
     }
 
     .sb-label {
-      font-size: 9px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
@@ -92,7 +92,7 @@
       align-items: center;
       gap: 8px;
       padding: 7px 10px;
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text);
       text-decoration: none;
       border-radius: 4px;
@@ -122,7 +122,7 @@
     .stat-row:last-child { margin-bottom: 0; }
 
     .stat-label {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--cyan);
       font-family: 'Cascadia Code', 'Consolas', monospace;
       width: 32px;
@@ -147,7 +147,7 @@
     .stat-fill.ram { background: var(--stat-ram-color); }
 
     .stat-val {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--stat-val-color);
       font-family: 'Cascadia Code', 'Consolas', monospace;
       width: 28px;
@@ -185,7 +185,7 @@
     .server-entry.starting .status-dot { background: #ffaa00; }
 
     .server-name {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--text-dim);
     }
 
@@ -201,7 +201,7 @@
       justify-content: center;
       gap: 6px;
       padding: 12px;
-      font-size: 12px;
+      font-size: 14px;
       color: var(--logout-color);
       cursor: pointer;
       border-top: 1px solid var(--border);
@@ -241,7 +241,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
+      font-size: 13px;
       color: var(--topbar-user-color);
     }
 
@@ -254,7 +254,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 13px;
       color: var(--avatar-color);
     }
 
@@ -285,10 +285,10 @@
       to   { opacity: 1; transform: scale(1)    translateY(0); }
     }
     .modal-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .modal-sub   { font-size: 13px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
+    .modal-sub   { font-size: 15px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
     .modal-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
     .modal-label {
-      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.12em; color: var(--text-dim);
     }
     .modal-input {
@@ -296,7 +296,7 @@
       background: #131313;
       border: 1px solid #222;
       border-radius: 4px;
-      font-size: 13px;
+      font-size: 15px;
       color: var(--text);
       font-family: inherit;
       outline: none;
@@ -305,7 +305,7 @@
     }
     .modal-input:focus { border-color: var(--red); }
     .modal-error {
-      font-size: 12px; color: #ff6655;
+      font-size: 14px; color: #ff6655;
       padding: 8px 12px;
       background: rgba(139,21,0,0.12);
       border: 1px solid var(--red);
@@ -322,21 +322,21 @@
       display: flex; align-items: center; gap: 10px;
       padding: 8px 12px;
       background: #131313; border: 1px solid #222; border-radius: 4px;
-      font-size: 12px;
+      font-size: 14px;
     }
     .mm-token-row .mm-token-main { flex: 1; min-width: 0; }
     .mm-token-row .mm-token-label { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .mm-token-row .mm-token-meta  { color: var(--text-dim); font-size: 11px; }
+    .mm-token-row .mm-token-meta  { color: var(--text-dim); font-size: 13px; }
     .mm-token-row.revoked { opacity: 0.5; }
-    .mm-empty { font-size: 12px; color: var(--text-dim); padding: 6px 0; }
+    .mm-empty { font-size: 14px; color: var(--text-dim); padding: 6px 0; }
     .mm-reveal {
       margin-bottom: 14px; padding: 12px;
       border: 1px solid rgba(200,140,0,0.35); background: rgba(200,140,0,0.08); border-radius: 4px;
-      font-size: 12px; color: var(--text);
+      font-size: 14px; color: var(--text);
     }
     .mm-reveal-value {
       margin: 8px 0; padding: 8px 10px;
-      font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all;
+      font-family: ui-monospace, Consolas, monospace; font-size: 14px; word-break: break-all;
       background: #0a0a0a; border: 1px solid #222; border-radius: 4px; user-select: all;
     }
     .mm-reveal dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 10px; }
@@ -345,7 +345,7 @@
     .mm-reveal-manual { margin-top: 14px; }
     .mm-reveal-manual summary { cursor: pointer; color: var(--text-dim); }
     .mm-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid #1e1e1e; }
-    .mm-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
+    .mm-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 14px; color: var(--text-dim); }
     .mm-danger .modal-input { flex: 1; }
     .mm-danger-btn { background: transparent; color: var(--red-text); border: 1px solid var(--red-bright); }
     .mm-danger-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -360,7 +360,7 @@
       background: rgba(255, 140, 0, 0.12);
       border: 1px solid rgba(255, 140, 0, 0.35);
       border-radius: 3px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -452,7 +452,7 @@
       color: var(--text);
       padding: 10px 14px;
       border-radius: 4px;
-      font-size: 12px;
+      font-size: 14px;
       max-width: 340px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.5);
       animation: toastIn 0.2s ease;
@@ -472,20 +472,20 @@
       border-radius: 5px; margin-bottom: 6px; background: #0a0d0e;
     }
     .fw-rule-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-    .fw-rule-name { font-size: 12px; color: var(--text); }
-    .fw-rule-meta { font-size: 10px; color: var(--text-muted); font-family: 'Cascadia Code','Consolas',monospace; }
+    .fw-rule-name { font-size: 14px; color: var(--text); }
+    .fw-rule-meta { font-size: 12px; color: var(--text-muted); font-family: 'Cascadia Code','Consolas',monospace; }
     .fw-rule-actions { display: flex; gap: 6px; }
-    .fw-btn { font-size: 11px; padding: 4px 10px; }
+    .fw-btn { font-size: 13px; padding: 4px 10px; }
     .fw-btn-danger { background: var(--red); color: var(--text); border: none; border-radius: 4px; cursor: pointer; }
     .fw-btn-danger:hover { background: var(--red-bright); }
     .fw-add-form { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .fw-add-form label { display:block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin: 8px 0 4px; }
+    .fw-add-form label { display:block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin: 8px 0 4px; }
     .fw-add-form input[type=text], .fw-add-form input[type=number] {
       width: 100%; padding: 7px 10px; background: #131313; border: 1px solid #222;
-      border-radius: 4px; color: var(--text); font-size: 13px; outline: none;
+      border-radius: 4px; color: var(--text); font-size: 15px; outline: none;
     }
     .fw-add-form input:focus { border-color: var(--red); }
-    .fw-proto { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
+    .fw-proto { display: flex; gap: 16px; margin-top: 8px; font-size: 14px; color: var(--text-dim); }
 
     /* ── Game server rows ── */
     .gs-server {
@@ -494,16 +494,16 @@
       border-radius: 5px; margin-bottom: 8px; background: var(--bg-2);
     }
     .gs-head { display: flex; align-items: center; gap: 10px; }
-    .gs-status { font-size: 11px; color: var(--text-muted); }
+    .gs-status { font-size: 13px; color: var(--text-muted); }
     .gs-status.gs-online { color: var(--online); }
     .gs-status.gs-starting, .gs-status.gs-unreachable { color: #ffaa00; }
     .gs-command { display: flex; gap: 6px; }
     .gs-input {
       flex: 1; min-width: 0; padding: 6px 10px; background: var(--bg-3); border: 1px solid var(--border);
-      border-radius: 4px; color: var(--text); font: 12px 'Cascadia Code','Consolas',monospace;
+      border-radius: 4px; color: var(--text); font: 14px 'Cascadia Code','Consolas',monospace;
     }
     .gs-input:focus-visible { border-color: var(--cyan); }
-    .gs-note { font-size: 12px; color: var(--text-muted); padding: 6px 0; }
+    .gs-note { font-size: 14px; color: var(--text-muted); padding: 6px 0; }
     .gs-error { color: var(--red-text); }
 
     /* ── Console panel ── */
@@ -512,7 +512,7 @@
       overflow-y: auto;
       padding: 10px 12px;
       margin: 0;
-      font: 11px/1.5 'Cascadia Code','Consolas',monospace;
+      font: 13px/1.5 'Cascadia Code','Consolas',monospace;
       color: #aaffaa;
       white-space: pre-wrap;
       word-break: break-word;
@@ -522,7 +522,7 @@
     .log-warn  { color: #ffaa00; }
     .log-info  { color: #aaffaa; }
   </style>
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261226c">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261226d">
 </head>
 <body>
   <svg class="web-bg" id="webSvg" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
@@ -596,6 +596,10 @@
                 <option value="warn">Warnings</option>
                 <option value="error">Errors</option>
               </select>
+              <details class="qa-menu" id="quickMenu" hidden>
+                <summary class="btn btn-ghost">Quick actions ▾</summary>
+                <div class="qa-list" id="quickList"></div>
+              </details>
             </div>
             <pre id="consoleOutput" class="console-output" aria-live="polite" aria-relevant="additions"></pre>
           </section>
@@ -690,16 +694,16 @@
   <!-- ── Toasts ── -->
   <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="/js/router.js?v=20261226c"></script>
-  <script src="/js/api.js?v=20261226c"></script>
-  <script src="/js/shell.js?v=20261226c"></script>
+  <script src="/js/router.js?v=20261226d"></script>
+  <script src="/js/api.js?v=20261226d"></script>
+  <script src="/js/shell.js?v=20261226d"></script>
   <!-- console.js, game-servers.js and dashboard-view.js define what dashboard.js
        starts once initShell resolves. -->
-  <script src="/js/console.js?v=20261226c"></script>
-  <script src="/js/game-servers.js?v=20261226c"></script>
-  <script src="/js/machine-modals.js?v=20261226c"></script>
-  <script src="/js/dashboard-view.js?v=20261226c"></script>
-  <script src="/js/dashboard.js?v=20261226c"></script>
+  <script src="/js/console.js?v=20261226d"></script>
+  <script src="/js/game-servers.js?v=20261226d"></script>
+  <script src="/js/machine-modals.js?v=20261226d"></script>
+  <script src="/js/dashboard-view.js?v=20261226d"></script>
+  <script src="/js/dashboard.js?v=20261226d"></script>
   <script src="/js/cookie-notice.js" defer></script>
 </body>
 </html>
