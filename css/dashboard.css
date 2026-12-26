@@ -257,6 +257,57 @@ button.tile, .tile-add { font: inherit; text-align: left; }
   .page-wrap > #view > .server-issues { flex-basis: 70px; }
 }
 
+/* One column: the console comes before the reference details. */
+@media (max-width: 1199px), (max-height: 639px) {
+  .page-wrap:has(> #view > .server-figures) {
+    display: flex;
+    flex-direction: column;
+
+    & > #view { display: contents; }
+    & > #view > .server-figures { order: 1; }
+    & > #view > .server-controls { order: 2; }
+    & > #view > .server-issues { order: 3; }
+    & > #consolePanel { order: 4; }
+    & > #viewFoot { order: 5; margin-bottom: 12px; }
+    & > #view > .server-details { order: 6; }
+  }
+}
+
+.phone-tabs { display: none; }
+
+@media (max-width: 600px) {
+  .phone-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    margin-bottom: 12px;
+
+    & .btn { min-height: 44px; }
+    & .btn.active { background: var(--red-dim); border-color: var(--red); color: var(--text); }
+  }
+  /* The details sit right under the tabs, joined to the card that holds them. */
+  .page-wrap #view[data-tab='stats'] > .server-details { display: none; }
+  .page-wrap #view[data-tab='details'] > .server-figures {
+    margin-bottom: 0;
+    border-bottom: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+
+    & .figures { display: none; }
+    & .phone-tabs { margin-bottom: 0; }
+  }
+  .page-wrap:has(> #view > .server-figures) > #view[data-tab='details'] > .server-details {
+    order: 1;
+    border-top: 0;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+
+    & .card-title { display: none; }
+  }
+  .detail-grid { grid-template-columns: minmax(0, 1fr); }
+  #consolePanel .panel-head { flex-wrap: wrap; justify-content: flex-end; }
+  #consolePanel .panel-head .sp-title { flex-basis: 100%; }
+  .server-controls .btn-row { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
 /* ── Sidebar tree ── */
 .sb-tree {
   display: flex;
@@ -420,9 +471,6 @@ button.tile, .tile-add { font: inherit; text-align: left; }
 .fw-stats { font-size: var(--font-sm); color: var(--text-muted); margin-bottom: var(--space-sm); }
 
 @media (max-width: 768px) {
-  .detail-grid { grid-template-columns: minmax(0, 1fr); }
-  #consolePanel .panel-head { flex-wrap: wrap; justify-content: flex-end; }
-  #consolePanel .panel-head .sp-title { flex-basis: 100%; }
   .page-scroll { padding: 12px; }
   .grid-2 { gap: var(--space-sm); }
   .tree-item { min-height: 44px; }

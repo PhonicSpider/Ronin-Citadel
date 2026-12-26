@@ -470,8 +470,20 @@
       figure(running && Number.isFinite(found.upSeconds) ? uptime(found.upSeconds) : '–', 'online for'));
     return el('div', 'card server-figures', ...[
       el('div', 'title-row', el('div', 'server-state', dot(state), STATUS[state]), el('div', 'dim', game)),
+      found && phoneTabs(),
       figures,
     ].filter(Boolean));
+  }
+
+  // Phones only (css): the stats and the details share one space.
+  let phoneTab = 'stats';
+  function phoneTabs() {
+    return el('div', 'phone-tabs', ...[['stats', 'Stats'], ['details', 'Details']].map(([tab, label]) => {
+      const choice = button(`btn btn-ghost${phoneTab === tab ? ' active' : ''}`, label,
+        () => { phoneTab = tab; draw(); }, `tab-${tab}`);
+      choice.setAttribute('aria-pressed', String(phoneTab === tab));
+      return choice;
+    }));
   }
 
   function controlsCard(server, found, buttons) {
@@ -731,6 +743,7 @@
     else if (route.page === 'server') content = serverPage();
     else if (route.page === 'system') content = systemPage();
     byId('view').replaceChildren(...content.filter(Boolean));
+    byId('view').dataset.tab = phoneTab;
     drawFoot();
     drawQuickMenu();
 
