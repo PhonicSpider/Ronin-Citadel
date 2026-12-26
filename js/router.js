@@ -7,7 +7,7 @@ const Router = (() => {
 
   // Reserved top-level slugs that cannot be org slugs.
   const RESERVED = new Set([
-    'login', 'register', 'accept-invite', 'get-started', 'tools', 'api',
+    'login', 'register', 'accept-invite', 'get-started', 'help', 'tools', 'api',
   ]);
 
   // Parse the current URL pathname into named segments.

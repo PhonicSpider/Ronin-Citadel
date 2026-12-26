@@ -1,0 +1,92 @@
+/* The help pages: topics down the side, one guide beside them.
+ Not in a layer: main.css resets margins outside its layers, which would win. */
+.help-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) 64px;
+  align-items: start;
+}
+.help-side {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+
+  & details > summary { cursor: pointer; padding: 8px 0; font-weight: 700; color: var(--text); }
+  & .help-menu > summary { display: none; }
+  & ul { list-style: none; margin: 0 0 var(--space-sm); padding: 0; }
+  & a { display: block; padding: 8px 10px; border-radius: var(--radius-md); color: var(--text-dim); text-decoration: none; }
+  & a:hover { background: var(--bg-3); color: var(--text); }
+  & a[aria-current] { background: var(--red-dim); color: var(--text); }
+}
+.help-search {
+  width: 100%;
+  margin-bottom: var(--space-sm);
+  padding: 10px 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font: inherit;
+}
+.help-none { color: var(--text-muted); }
+
+.help-topic {
+  scroll-margin-top: 90px;
+  max-width: 780px;
+  color: var(--text-dim);
+  font-size: var(--font-base);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+
+  & h1, & h2, & h3, & h4 { margin: 1.4em 0 0.5em; color: var(--text); line-height: 1.3; scroll-margin-top: 80px; }
+  & h1 { margin-top: 0; font-size: var(--font-2xl); }
+  & h2 { font-size: var(--font-xl); }
+  & h3 { font-size: var(--font-lg); }
+  & p, & ul, & ol { margin: 0 0 0.9em; }
+  & ul, & ol { padding-left: 1.4em; }
+  & ul { list-style: disc; }
+  & ol { list-style: decimal; }
+  & strong { color: var(--text); }
+  & a { color: var(--cyan); }
+  & img { max-width: 100%; height: auto; border: 1px solid var(--border-2); border-radius: var(--radius-md); }
+  & code { padding: 1px 5px; background: var(--bg-3); border-radius: 4px; font-size: 0.92em; }
+  & .table-wrap { margin-bottom: 1em; overflow-x: auto; }
+  & table { width: 100%; border-collapse: collapse; overflow-wrap: normal; }
+  & th, & td { padding: 8px 10px; border: 1px solid var(--border-2); text-align: left; vertical-align: top; }
+  & th { color: var(--text); background: var(--bg-2); }
+
+  & .admonition, & > details {
+    margin: 0 0 1em;
+    padding: 10px 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-2);
+    border-left: 3px solid var(--cyan);
+    border-radius: var(--radius-md);
+
+    & > :last-child { margin-bottom: 0; }
+  }
+  & .admonition.warning, & .admonition.danger { border-left-color: #ffc44d; }
+  & .admonition-title, & summary { font-weight: 700; color: var(--text); }
+  & summary { cursor: pointer; }
+
+  /* "Install new" or "add existing": both shown, one under the other. */
+  & .tabbed-set > input { display: none; }
+  & .tabbed-set > label { display: block; margin-top: var(--space-md); font-weight: 700; color: var(--text); }
+  & .tabbed-content { padding-left: var(--space-md); border-left: 2px solid var(--border-2); }
+}
+
+@media (max-width: 800px) {
+  .help-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .help-side {
+    position: static;
+    max-height: none;
+
+    & .help-menu { padding: 0 var(--space-sm); background: var(--bg-2); border: 1px solid var(--border-2); border-radius: var(--radius-md); }
+    & .help-menu > summary { display: list-item; min-height: 44px; line-height: 28px; }
+    & a { min-height: 44px; }
+  }
+}

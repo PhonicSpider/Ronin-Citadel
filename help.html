@@ -1,0 +1,3203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help and guides | Ronin Citadel</title>
+  <meta name="description" content="Step by step guides for Ronin Citadel and Ronin Server Manager: setup, web control, backups, troubleshooting and a page for every game.">
+  <link rel="canonical" href="https://ronincitadel.com/help">
+  <meta property="og:url" content="https://ronincitadel.com/help">
+  <meta property="og:title" content="Help and guides | Ronin Citadel">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/help.css">
+</head>
+<body>
+  <!-- Written by scripts/build-help.py from Server Manager's guides. Edit those, or the template. -->
+  <div class="top-accent-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
+    </a>
+    <div class="nav-center"><span class="nav-title">Help</span></div>
+    <div class="nav-actions">
+      <a href="/" class="btn btn-ghost">Home</a>
+      <a href="/login" class="btn btn-primary">Open Portal</a>
+    </div>
+  </nav>
+
+  <div class="help-layout">
+    <aside class="help-side">
+      <input type="search" id="helpSearch" class="help-search" placeholder="Search help" aria-label="Search help">
+      <p id="helpNone" class="help-none" hidden>Nothing found.</p>
+      <details class="help-menu" id="helpMenu" open>
+        <summary>All topics</summary>
+        <nav aria-label="Help topics">
+<details open><summary>Getting started</summary><ul><li><a href="/get-started">Set up Ronin Citadel</a></li><li><a href="#getting-started" data-topic="getting-started">Install Server Manager</a></li></ul></details>
+<details open><summary>Citadel on the web</summary><ul><li><a href="#portal" data-topic="portal">Connect and control from anywhere</a></li></ul></details>
+<details open><summary>Looking after servers</summary><ul><li><a href="#upkeep" data-topic="upkeep">Backups, updates and schedules</a></li><li><a href="#troubleshooting" data-topic="troubleshooting">Troubleshooting</a></li></ul></details>
+<details><summary>Game guides</summary><ul><li><a href="#games" data-topic="games">All games</a></li><li><a href="#7-days-to-die" data-topic="7-days-to-die">7 Days to Die</a></li><li><a href="#abiotic-factor" data-topic="abiotic-factor">Abiotic Factor</a></li><li><a href="#ark-survival" data-topic="ark-survival">ARK: Survival Evolved</a></li><li><a href="#ark-survival-ascended" data-topic="ark-survival-ascended">ARK: Survival Ascended</a></li><li><a href="#conan-exiles" data-topic="conan-exiles">Conan Exiles</a></li><li><a href="#core-keeper" data-topic="core-keeper">Core Keeper</a></li><li><a href="#counter-strike-2" data-topic="counter-strike-2">Counter-Strike 2</a></li><li><a href="#dont-starve-together" data-topic="dont-starve-together">Don&#x27;t Starve Together</a></li><li><a href="#enshrouded" data-topic="enshrouded">Enshrouded</a></li><li><a href="#garrys-mod" data-topic="garrys-mod">Garry&#x27;s Mod</a></li><li><a href="#left-4-dead-2" data-topic="left-4-dead-2">Left 4 Dead 2</a></li><li><a href="#minecraft" data-topic="minecraft">Minecraft (Java Edition)</a></li><li><a href="#palworld" data-topic="palworld">Palworld</a></li><li><a href="#project-zomboid" data-topic="project-zomboid">Project Zomboid</a></li><li><a href="#rust" data-topic="rust">Rust</a></li><li><a href="#satisfactory" data-topic="satisfactory">Satisfactory</a></li><li><a href="#sons-of-the-forest" data-topic="sons-of-the-forest">Sons of the Forest</a></li><li><a href="#soulmask" data-topic="soulmask">Soulmask</a></li><li><a href="#space-engineers" data-topic="space-engineers">Space Engineers</a></li><li><a href="#team-fortress-2" data-topic="team-fortress-2">Team Fortress 2</a></li><li><a href="#terraria" data-topic="terraria">Terraria</a></li><li><a href="#unturned" data-topic="unturned">Unturned</a></li><li><a href="#v-rising" data-topic="v-rising">V Rising</a></li><li><a href="#valheim" data-topic="valheim">Valheim</a></li></ul></details>
+        </nav>
+      </details>
+    </aside>
+    <main class="help-main" id="helpMain">
+<article class="help-topic" id="getting-started">
+<h1 id="getting-started--getting-started">Getting Started</h1>
+<p>Ronin Server Manager (RSM) is a Windows program that runs game servers for you. It downloads the server, starts and stops it, shows what it is doing, and lets you change its settings. You do not need to know how to use a command prompt.</p>
+<p>You will need a Windows 10 or 11 computer that can stay on while people play, a few to many gigabytes of free disk space (it depends on the game), and an internet connection.</p>
+<h2 id="getting-started--1-install-rsm">1. Install RSM</h2>
+<ol>
+<li>Go to the <a href="https://github.com/PhonicSpider/Ronin-Server-Manager/releases" rel="noopener" target="_blank">Releases page</a> and download the newest <code>.exe</code> installer.</li>
+<li>Run it. If Windows says it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the installer is not code-signed.</li>
+<li>RSM opens when the install finishes.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Run as Administrator</p>
+<p>Right-click the RSM shortcut and choose <strong>Run as administrator</strong>. It is needed to open firewall ports, and for some games such as Space Engineers. A green <strong>ADMIN</strong> badge at the top left shows it worked.</p>
+</div>
+<h2 id="getting-started--2-look-around">2. Look around</h2>
+<p><img src="/images/help/app-home.webp" alt="The RSM home screen" width="1280" height="860" loading="lazy"></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Where</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Network Home</strong></td>
+<td style="text-align: left;">How busy your computer is, and a log of what RSM has done</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Firewall Manager</strong></td>
+<td style="text-align: left;">The network ports RSM has opened</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Servers</strong> (left list)</td>
+<td style="text-align: left;">Every server you have added. It is empty at first</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>+ Add New Server</strong></td>
+<td style="text-align: left;">Where you begin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Start All / Stop All</strong></td>
+<td style="text-align: left;">Start or stop every server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>App Settings</strong></td>
+<td style="text-align: left;">Look of the app, backing up everything, <a href="#portal">connecting to the web portal</a>, and whether RSM starts with Windows</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Help &amp; Docs</strong></td>
+<td style="text-align: left;">Opens this website</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Minimize to Tray</strong></td>
+<td style="text-align: left;">Hides the window and leaves your servers running</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="getting-started--3-add-your-first-server">3. Add your first server</h2>
+<p>Click <strong>+ Add New Server</strong>. You have two choices.</p>
+<p><img src="/images/help/app-add-choice.webp" alt="Install a new server or add files you already have" width="420" height="266" loading="lazy"></p>
+<ul>
+<li><strong>Install New Server</strong>: you do not have the server yet. RSM downloads it.</li>
+<li><strong>Add Existing Files</strong>: you already have a server folder.</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Servers set themselves up</p>
+<p>There are no start-up commands or settings files to edit. Answer a few questions, click <strong>Create server</strong>, and wait for <strong>Ready to play</strong>. <strong>Your game's page shows each step</strong>: see <a href="#games">Server guides</a>.</p>
+</div>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="getting-started--__tabbed_1_1" name="getting-started--__tabbed_1" type="radio" /><label for="getting-started--__tabbed_1_1">Install New Server</label><div class="tabbed-content">
+<p>Pick the game, fill in the short form (the server's name, a password if you want one, and a few others) and click <strong>Create server</strong>. Big games can take a long time to download.</p>
+</div>
+<input id="getting-started--__tabbed_1_2" name="getting-started--__tabbed_1" type="radio" /><label for="getting-started--__tabbed_1_2">Add Existing Files</label><div class="tabbed-content">
+<p>Pick the game, type a name, <strong>Browse</strong> to the server folder and click <strong>Next</strong>.</p>
+<p><img src="/images/help/app-existing-folder.webp" alt="Pointing RSM at an existing server" width="420" height="234" loading="lazy"></p>
+<p>Most games then show the same short form, filled in from your files. Space Engineers, Project Zomboid, Sons of the Forest and Satisfactory keep an existing server's saves somewhere else, so for those a review screen with every setting follows. Their pages explain it.</p>
+</div>
+</div>
+<h2 id="getting-started--4-run-it">4. Run it</h2>
+<p>Click the server in the left list.</p>
+<p><img src="/images/help/app-manager.webp" alt="The screen for one server" width="1280" height="860" loading="lazy"></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Button or panel</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Launch Server</strong></td>
+<td style="text-align: left;">Starts the server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Shutdown</strong></td>
+<td style="text-align: left;">Stops it properly, saving first where the game allows</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Force Kill</strong></td>
+<td style="text-align: left;">Ends a frozen server at once. Unsaved progress is lost</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Open Folder</strong></td>
+<td style="text-align: left;">Opens the server's folder</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Edit Config</strong></td>
+<td style="text-align: left;">Edits the game's settings files. Shown only for games that have them</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Auto-Restart</strong></td>
+<td style="text-align: left;">Starts this server again if it crashes. Each server has its own tick</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Upkeep</strong> tab</td>
+<td style="text-align: left;"><a href="#upkeep">Backups, game updates, daily restarts</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Firewall Ports</strong></td>
+<td style="text-align: left;"><strong>Apply Rules</strong> opens the ports in Windows Firewall</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Live Console</strong></td>
+<td style="text-align: left;">What the server is saying. Type commands in the box underneath</td>
+</tr>
+</tbody>
+</table></div>
+<p>The gear next to a server in the list lets you <strong>Edit Launch Settings</strong>, <strong>Open Server Folder</strong> or <strong>Delete Server</strong>. Deleting removes it from RSM's list; the files stay on your disk.</p>
+<h2 id="getting-started--letting-friends-connect">Letting friends connect</h2>
+<p>Two doors are usually in the way.</p>
+<ol>
+<li><strong>Windows Firewall</strong> on your computer. On the server's screen, click <strong>Apply Rules</strong> (RSM must be running as Administrator).</li>
+<li><strong>Your router</strong>, only for friends outside your home. Sign in to the router (the address and password are often on a sticker on it), find <strong>Port forwarding</strong>, and forward the ports listed on your game's page to your computer's local address. Router menus differ, so your router's manual is the best guide.</li>
+</ol>
+<p>Friends on your home network connect to your computer's local address. Friends elsewhere use your public address, which you can find by searching "what is my IP". Share it only with people you trust.</p>
+<div class="admonition danger">
+<p class="admonition-title">Never forward the command ports</p>
+<p>Ports marked RCON, Telnet or API let someone control your server. RSM uses them on your own computer only.</p>
+</div>
+<h2 id="getting-started--running-several-servers">Running several servers</h2>
+<p>You can run as many servers as your computer can handle, of the same game or different games. Each one needs <strong>its own folder</strong> and <strong>its own ports</strong>. Servers set up with the short form get both automatically. If you add one with the full settings screen, check that no two servers share a port number, including the RCON or API port.</p>
+<p>If you close or restart RSM while servers are running, it finds them again and matches each one to its own entry. If it cannot be sure which program is which, it says so in the log on <strong>Network Home</strong> and leaves them unlinked instead of guessing.</p>
+<h2 id="getting-started--changing-settings">Changing settings</h2>
+<p>Click <strong>Edit Config</strong>, change what you need, and press <strong>Save Changes</strong> (or Ctrl+S). RSM saves a backup copy of the old file first. Restart the server for changes to take effect.</p>
+<p><img src="/images/help/server-dets-configEdit.webp" alt="The settings editor" width="824" height="717" loading="lazy"></p>
+<p>Those settings-file copies go to <code>Desktop\RSM-Files\Backups</code>. You can change that in <strong>App Settings</strong>. To back up your <strong>world</strong>, see <a href="#upkeep">Backups, updates and schedules</a>.</p>
+<h2 id="getting-started--next">Next</h2>
+<p>Open the page for your game in <a href="#games">Server guides</a>. If something is not working, see <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="portal">
+<h1 id="portal--control-from-the-web-ronin-citadel">Control from the web (Ronin Citadel)</h1>
+<div class="admonition info">
+<p class="admonition-title">Needs Server Manager 1.11.0 or newer</p>
+<p>Older versions have no box for a connection code and do not hide passwords in console text. Update first: <strong>App Settings</strong>, then <strong>Check for Updates</strong>.</p>
+</div>
+<p>Ronin Citadel is a website that shows your servers and lets you start, stop and watch them from a phone or another computer. It is still being tested. RSM works fully without it.</p>
+<p><img src="/images/help/app-portal.webp" alt="The portal settings in Server Manager" width="620" height="187" loading="lazy"></p>
+<h2 id="portal--connect-in-three-steps">Connect in three steps</h2>
+<ol>
+<li><strong>In the portal</strong>, open your machine, click <strong>Setup</strong>, give the token a name (for example <em>Home PC</em>) and click <strong>Generate token</strong>. Click <strong>Copy connection code</strong>. You need to be the owner of the organisation to do this.</li>
+<li><strong>In Server Manager</strong>, open <strong>App Settings</strong> and find <strong>Ronin Citadel Portal</strong>. Paste into <strong>Connection code</strong> and click <strong>Connect</strong>.</li>
+<li>RSM asks <strong>Connect to ronincitadel.com?</strong> Click <strong>Connect</strong>.</li>
+</ol>
+<p>The line above the box then says <strong>Connected to</strong> your organisation and machine. You do not need to open any ports on your router: RSM connects outward to the portal.</p>
+<div class="admonition danger">
+<p class="admonition-title">Treat the connection code like a password</p>
+<p>Anyone who has it can pretend to be your PC. It is shown only once. Never paste a code that someone else sends you: their website would be able to control your servers.</p>
+</div>
+<h2 id="portal--what-the-status-line-means">What the status line means</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">It says</th>
+<th style="text-align: left;">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Connected to ...</strong></td>
+<td style="text-align: left;">Nothing. It works</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Connecting…</strong></td>
+<td style="text-align: left;">Wait a few seconds</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cannot reach the portal. Trying again.</strong></td>
+<td style="text-align: left;">Check your internet connection. RSM keeps trying</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>The portal refused this code.</strong></td>
+<td style="text-align: left;">The token was removed or replaced. Make a new code</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>The portal does not know this organisation or machine.</strong></td>
+<td style="text-align: left;">The machine was renamed or removed in the portal. Make a new code</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Another Server Manager is using this machine.</strong></td>
+<td style="text-align: left;">Two PCs have the same code. Give each PC its own machine in the portal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>That is not a complete connection code.</strong></td>
+<td style="text-align: left;">Some of it was missed when copying. Copy it again</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="portal--disconnect">Disconnect</h2>
+<p>Click <strong>Disconnect</strong> to stop the link. Your settings are kept, so <strong>Connect</strong> brings it back without a new code.</p>
+<h2 id="portal--advanced">Advanced</h2>
+<p><strong>Advanced</strong> holds the same details one by one, for older setups or a portal that does not offer a code yet. A saved token is never shown again. If you change an address there, type the token again.</p>
+<h2 id="portal--what-the-portal-can-do">What the portal can do</h2>
+<ul>
+<li><strong>Overview:</strong> the whole PC's CPU, memory, network and drives, a tile for each server, backups, and recent errors and warnings.</li>
+<li><strong>A page for each server:</strong> CPU, RAM, players and how long it has been online.</li>
+<li><strong>Controls:</strong> Start, Restart, Stop, Force kill, Back up, and <strong>Restart if it crashes</strong>.</li>
+<li><strong>Console:</strong> watch it live, send commands, or pick one from <strong>Quick actions</strong>.</li>
+<li><strong>Details:</strong> backup and daily restart settings, the ports players use, the world name and the player limit. The portal can only read these. A dash means RSM could not find it for that game.</li>
+<li><strong>Firewall:</strong> view and change the Windows Firewall rules RSM looks after.</li>
+</ul>
+<p>On a phone, a server page splits into <strong>Stats</strong> and <strong>Details</strong> tabs.</p>
+<p>Passwords that RSM knows are hidden from console text before it leaves your PC.</p>
+<p>An older Server Manager does not send everything, so some figures show a dash and some controls are hidden.</p>
+<h2 id="portal--who-can-do-what">Who can do what</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Role in your organisation</th>
+<th style="text-align: left;">Can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Moderator</strong></td>
+<td style="text-align: left;">Look only: servers, players and machine figures</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Admin</strong></td>
+<td style="text-align: left;">Also start, stop, restart, force kill, back up, auto-restart, console and commands, and firewall</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Owner</strong></td>
+<td style="text-align: left;">Everything, including adding machines and <strong>Setup</strong></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<article class="help-topic" id="upkeep">
+<h1 id="upkeep--backups-updates-and-schedules">Backups, updates and schedules</h1>
+<p>Open a server and click the <strong>Upkeep</strong> tab. Everything on it is per server.</p>
+<h2 id="upkeep--backups">Backups</h2>
+<p>A backup is a copy of your world and the server's settings, so a mistake, a griefer or a bad update can be undone.</p>
+<p><img src="/images/help/app-upkeep.webp" alt="The Upkeep tab" width="989" height="635" loading="lazy"></p>
+<ul>
+<li><strong>Back up now</strong> makes one straight away. The <strong>Network Home</strong> screen has the same button for every server, and <strong>Back up all</strong>.</li>
+<li><strong>Every __ hours</strong> makes them on their own while the server is running. Leave it empty to turn that off.</li>
+<li><strong>Keep</strong> is how many are kept. When there are more, the oldest is removed.</li>
+</ul>
+<p>Backups are saved in <code>Desktop\RSM-Files\Servers\Backups</code>, one folder per server. Open <strong>What is copied, and where to</strong> to see the exact folders, or to send backups somewhere else, such as another drive. A backup on the same drive as the server does not protect you if that drive dies.</p>
+<p>Many games also make their own backups. RSM says so on the Upkeep tab, and its timer is then an extra that you can leave off.</p>
+<div class="admonition tip">
+<p class="admonition-title">If the folders listed are wrong</p>
+<p>Click <strong>Choose the world folder myself</strong> and pick the folder your world is in.</p>
+</div>
+<h3 id="upkeep--putting-a-world-back">Putting a world back</h3>
+<ol>
+<li>Shut the server down.</li>
+<li>On the <strong>Upkeep</strong> tab, click <strong>Restore</strong> next to the backup you want.</li>
+</ol>
+<p>RSM first copies the world you have now, marked <strong>before a restore</strong>, so you can change your mind.</p>
+<h2 id="upkeep--game-updates">Game updates</h2>
+<p><strong>Update game</strong> warns the players, stops the server, backs it up, downloads the new version and starts it again. Servers that share one game folder are all stopped for it. If the backup cannot be made, nothing is changed and the servers start again. If the download fails, they stay stopped.</p>
+<p>RSM cannot do this for Minecraft or Terraria (download the new server from their websites), or for a copy installed through your own Steam library (Steam updates that one).</p>
+<h2 id="upkeep--restart-every-day">Restart every day</h2>
+<p>Long-running servers often slow down. Turn on <strong>Restart every day at</strong> and pick a quiet hour. Players get a warning 10 minutes and 1 minute before, where the game allows messages. The world is backed up while the server is stopped. A server you stopped yourself is never started by this.</p>
+<h2 id="upkeep--start-after-the-pc-restarts">Start after the PC restarts</h2>
+<p>Turn on <strong>Start this server after the PC restarts</strong> for the servers you want back after a Windows update or a power cut. You also need <strong>Launch Manager on Windows Startup</strong> (in <strong>App Settings</strong>), and Windows must be signed in.</p>
+<p>Servers start one at a time. RSM skips one if there does not seem to be enough free memory, and says so in its console.</p>
+<h2 id="upkeep--back-up-everything">Back up everything</h2>
+<p>In <strong>App Settings</strong>, <strong>Back up everything</strong> makes one zip file with your server list, their settings and ports, RSM's own settings and, if the box is ticked, the worlds. Games are not included because they can be downloaded again.</p>
+<p>On a new computer, install RSM and click <strong>Bring in a backup</strong>. It adds the servers you do not already have and never writes over files that exist. Before any world is unpacked, RSM lists the folders it will go into and asks you. Then:</p>
+<ol>
+<li>Enter your API key again, and <a href="#portal">connect to the portal</a> again, if you use them. They are locked to the old computer and are not in the file.</li>
+<li>Open each server's <strong>Upkeep</strong> tab and click <strong>Update game</strong> to download it.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Keep this file private</p>
+<p>It holds your server passwords. Only bring in a file you made yourself, because it says which programs RSM should run.</p>
+</div>
+</article>
+<article class="help-topic" id="troubleshooting">
+<h1 id="troubleshooting--troubleshooting">Troubleshooting</h1>
+<p>Find the line that matches what you see. Problems that belong to one game are at the bottom of that game's page in <a href="#games">Server guides</a>.</p>
+<details class="question">
+<summary>I click Launch Server and it goes offline again at once</summary>
+<ol>
+<li>Read the <strong>Live Console</strong> and the log on <strong>Network Home</strong>. The last lines usually say why.</li>
+<li>Check the settings your game's page lists. If you added the server yourself with the full settings screen, make sure passwords and settings files are in place.</li>
+<li>Click the gear next to the server, <strong>Edit Launch Settings</strong>, and check that the program and folder still exist.</li>
+<li>Undo recent changes to the arguments. A missing quote mark is enough to stop a server.</li>
+<li>Run RSM as Administrator.</li>
+</ol>
+</details>
+<details class="question">
+<summary>The console stays empty</summary>
+<p>Give the server a few minutes: large games write nothing while loading. If it stays empty, the log box in <strong>Edit Launch Settings</strong> must point to the file the game writes, as described on your game's page. Palworld never shows console text.</p>
+</details>
+<details class="question">
+<summary>Buttons and commands do nothing, or there is no player count</summary>
+<p>Wait until the server has finished loading. Then check that the port and password in <strong>Edit Launch Settings</strong> are exactly the ones the server uses, and that you restarted the server after changing them. Some games have no commands at all: their page says so.</p>
+</details>
+<details class="question">
+<summary>Edit Config shows an empty file or \"Could not read file\"</summary>
+<p>Many games create their settings files the first time they run. Start the server, let it load fully, click <strong>Shutdown</strong>, then look again.</p>
+</details>
+<details class="question">
+<summary>Friends cannot connect</summary>
+<ol>
+<li>Can you join from the same computer? If not, fix the server first.</li>
+<li>On the server's screen, click <strong>Apply Rules</strong> with RSM running as Administrator.</li>
+<li>Outside your home, forward the ports on your router. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</li>
+<li>Some internet providers share one public address between many homes, which blocks incoming connections. Ask your provider if forwarding never works.</li>
+</ol>
+</details>
+<details class="question">
+<summary>Two servers get in each other's way</summary>
+<p>Every server needs its own folder and its own ports. Some games share default ports, for example Space Engineers and Sons of the Forest both use <code>27016</code>.</p>
+<p><strong>Commands go to the wrong server, or one server has no player count:</strong> two servers have the same RCON or API port. Only one of them can answer on it. Change one in the game's settings and in <strong>Edit Launch Settings</strong>, then restart that server.</p>
+</details>
+<details class="question">
+<summary>A server is running but RSM shows it as Offline</summary>
+<p>Look at the log on <strong>Network Home</strong>. If RSM could not tell two identical programs apart, close those server programs and start the servers from RSM.</p>
+</details>
+<details class="question">
+<summary>Shutdown seems stuck</summary>
+<p>A server may take a minute or two to save. If it never finishes, click <strong>Force Kill</strong>. Anything not yet saved is lost.</p>
+</details>
+<details class="question">
+<summary>There is no ADMIN badge, or a firewall button fails</summary>
+<p>Close RSM completely (including the icon near the clock), right-click its shortcut and choose <strong>Run as administrator</strong>.</p>
+</details>
+<details class="question">
+<summary>A download fails</summary>
+<p>Check your free disk space and internet connection, and use a new empty folder or server name. Some games cannot be downloaded without signing in to Steam: get the files yourself and use <strong>Add Existing Files</strong>.</p>
+</details>
+<h2 id="troubleshooting--reporting-a-problem">Reporting a problem</h2>
+<p>Open an issue on <a href="https://github.com/PhonicSpider/Ronin-Server-Manager/issues" rel="noopener" target="_blank">GitHub</a> with the game, your RSM version, what you clicked, and the last lines of the log on <strong>Network Home</strong>. <strong>Remove passwords, tokens and your public address before you paste anything.</strong></p>
+</article>
+<article class="help-topic" id="games">
+<h1 id="games--server-guides">Server guides</h1>
+<p>Each game has its own page that starts from nothing and ends with friends joining. Pick your game.</p>
+<p>If you have never used Ronin Server Manager (RSM), read <a href="#getting-started">Getting Started</a> first.</p>
+<h2 id="games--all-supported-games">All supported games</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Game</th>
+<th style="text-align: left;">RSM can download it</th>
+<th style="text-align: left;">Tested on a real server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#7-days-to-die">7 Days to Die</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#ark-survival-ascended">ARK: Survival Ascended</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#ark-survival">ARK: Survival Evolved</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#abiotic-factor">Abiotic Factor</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#conan-exiles">Conan Exiles</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#core-keeper">Core Keeper</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#counter-strike-2">Counter-Strike 2</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#dont-starve-together">Don't Starve Together</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#enshrouded">Enshrouded</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#garrys-mod">Garry's Mod</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#left-4-dead-2">Left 4 Dead 2</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#minecraft">Minecraft (Java Edition)</a></td>
+<td style="text-align: left;">No, you download it</td>
+<td style="text-align: left;">Partly tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#palworld">Palworld</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#project-zomboid">Project Zomboid</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#rust">Rust</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#satisfactory">Satisfactory</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#sons-of-the-forest">Sons of the Forest</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#soulmask">Soulmask</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#space-engineers">Space Engineers</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#team-fortress-2">Team Fortress 2</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Known problem</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#terraria">Terraria</a></td>
+<td style="text-align: left;">No, you download it</td>
+<td style="text-align: left;">Not tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#unturned">Unturned</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#v-rising">V Rising</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#valheim">Valheim</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Tested" means the server was started through RSM and the things its page describes were tried. Joining with a player, kicking and banning have not been tested for any game.</p>
+<p><img src="/images/help/app-game-grid.webp" alt="The list of games in RSM" width="420" height="661" loading="lazy"></p>
+<h2 id="games--words-you-will-see">Words you will see</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Word</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Server files</strong></td>
+<td style="text-align: left;">The program that hosts the game, separate from the game you play</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Executable</strong></td>
+<td style="text-align: left;">The file that is run to start the server, usually ending in <code>.exe</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Launch arguments</strong></td>
+<td style="text-align: left;">Extra options added when the server starts, such as its name or map</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Config file</strong></td>
+<td style="text-align: left;">A text file of game settings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Log</strong></td>
+<td style="text-align: left;">A file where the server writes what it is doing. RSM shows it in the console</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Port</strong></td>
+<td style="text-align: left;">A numbered door on your computer that network traffic comes through</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RCON / Telnet / API</strong></td>
+<td style="text-align: left;">Ways of sending commands to a running server. Keep these closed to the internet</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="games--a-game-that-is-not-listed">A game that is not listed</h2>
+<p>Choose <strong>Add Existing Files</strong>, then <strong>Custom / Other</strong>, and fill in the program, its folder and any arguments. RSM can start, stop and watch it, but game-specific buttons and player counts are not available. You can also ask for it in <a href="https://github.com/PhonicSpider/Ronin-Server-Manager/issues" rel="noopener" target="_blank">GitHub Issues</a> or add it yourself, see <a href="https://phonicspider.github.io/Ronin-Server-Manager/contributing/new-game/" rel="noopener" target="_blank">Adding a Game</a>.</p>
+</article>
+<article class="help-topic" id="7-days-to-die">
+<h1 id="7-days-to-die--7-days-to-die">7 Days to Die</h1>
+<p><img src="/images/help/banners-7-days-to-die.webp" alt="7 Days to Die" width="1200" height="675" loading="lazy"></p>
+<p><small>Image from The Fun Pimps's press kit.</small></p>
+<p>This page takes you from nothing to a running 7 Days to Die server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server, with crossplay turned off (see "If something goes wrong").</p>
+</div>
+<h2 id="7-days-to-die--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>7 Days to Die</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">World</td>
+<td style="text-align: left;">A made-by-hand map or one of the ready-made ones</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-7-days-to-die.webp" alt="The setup form for 7 Days to Die" width="420" height="407" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>A new server keeps its saves in a <code>UserData</code> folder inside the server folder, with crossplay turned off. An existing server keeps both as they were.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>7DaysToDieServer.exe</code>.</p>
+</details>
+<h2 id="7-days-to-die--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="7-days-to-die--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">26900</td>
+<td style="text-align: left;">TCP and UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Extra game ports</td>
+<td style="text-align: left;">26901 to 26903</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Telnet</td>
+<td style="text-align: left;">8081</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">Control panel</td>
+<td style="text-align: left;">8080</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-days-to-die--using-your-server">Using your server</h2>
+<h3 id="7-days-to-die--commands">Commands</h3>
+<p><strong>List Players</strong> and <strong>Save</strong> buttons. In the command box you can also type <code>say "hello"</code>, <code>gettime</code> or <code>help</code>.</p>
+<h3 id="7-days-to-die--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM saves the world and shuts the server down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="7-days-to-die--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The console stays empty</summary>
+<p>The Arguments box must contain <code>-logfile</code> followed by the same file as the <strong>Log File / Folder Path</strong> box.</p>
+</details>
+<details class="question">
+<summary>The server closes soon after starting with <code>NoLoginTicket</code></summary>
+<p>Epic's online service refused this computer. Open <code>platform.cfg</code> next to the server program and change <code>crossplatform=EOS</code> to <code>crossplatform=</code>. Epic and console players cannot join while it is off, and a game update may undo the change.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="abiotic-factor">
+<h1 id="abiotic-factor--abiotic-factor">Abiotic Factor</h1>
+<p>This page takes you from nothing to a running Abiotic Factor server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console and safe shutdown.</p>
+</div>
+<h2 id="abiotic-factor--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Abiotic Factor</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 6)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-abiotic-factor.webp" alt="The setup form for Abiotic Factor" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>A folder you already had keeps its world.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>AbioticFactor\Binaries\Win64\AbioticFactorServer-Win64-Shipping.exe</code>.</p>
+</details>
+<h2 id="abiotic-factor--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="abiotic-factor--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="abiotic-factor--using-your-server">Using your server</h2>
+<h3 id="abiotic-factor--commands">Commands</h3>
+<p>The game has no server commands. Manage players inside the game: press <strong>Esc</strong>, open <strong>Player Management</strong>, then the <strong>Admin</strong> tab. RSM cannot show a player count.</p>
+<h3 id="abiotic-factor--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM asks the server to close the same way pressing Ctrl+C would, so it can save. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="abiotic-factor--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>You cannot use admin tools</summary>
+<p>Check the password in the game matches the one after <code>-AdminPassword=</code>.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="ark-survival">
+<h1 id="ark-survival--ark-survival-evolved">ARK: Survival Evolved</h1>
+<p>This page takes you from nothing to a running ARK server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console, commands, player count, save and shutdown.</p>
+</div>
+<h2 id="ark-survival--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>ARK: Survival Evolved</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. No spaces. Leave it empty for none</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 20)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The world to play</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-ark-survival.webp" alt="The setup form for ARK: Survival Evolved" width="420" height="407" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>A folder you already had starts on the map it has a save for.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>ShooterGame\Binaries\Win64\ShooterGameServer.exe</code>.</p>
+</details>
+<h2 id="ark-survival--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="ark-survival--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Peer port</td>
+<td style="text-align: left;">7778</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">27020</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ark-survival--using-your-server">Using your server</h2>
+<h3 id="ark-survival--commands">Commands</h3>
+<p><strong>List Players</strong>, <strong>Save World</strong> and <strong>Destroy Wild Dinos</strong> buttons.</p>
+<h3 id="ark-survival--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM saves the world, then shuts the server down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="ark-survival--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Buttons do nothing</summary>
+<p>Check that the password box is not empty. A password with spaces or <code>?</code> in it is refused, and commands only work once the server has finished loading.</p>
+</details>
+<details class="question">
+<summary>The console stays empty</summary>
+<p>Keep <code>-forcelogflush</code> in the arguments, and point the log box at the file <code>ShooterGame.log</code>, not at the folder.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="ark-survival-ascended">
+<h1 id="ark-survival-ascended--ark-survival-ascended">ARK: Survival Ascended</h1>
+<p>This page takes you from nothing to a running ARK: Survival Ascended server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console, commands, player count, save and shutdown.</p>
+</div>
+<h2 id="ark-survival-ascended--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>ARK: Survival Ascended</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. No spaces. Leave it empty for none</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 20)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The world to play</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-ark-survival-ascended.webp" alt="The setup form for ARK: Survival Ascended" width="420" height="407" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>A folder you already had starts on the map it has a save for.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>ShooterGame\Binaries\Win64\ArkAscendedServer.exe</code>.</p>
+</details>
+<h2 id="ark-survival-ascended--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="ark-survival-ascended--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Peer port</td>
+<td style="text-align: left;">7778</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">27020</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ark-survival-ascended--using-your-server">Using your server</h2>
+<h3 id="ark-survival-ascended--commands">Commands</h3>
+<p><strong>List Players</strong> and <strong>Save World</strong> buttons. In the command box you can type <code>ServerChat hello</code> or <code>DestroyWildDinos</code>.</p>
+<h3 id="ark-survival-ascended--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM saves the world, then shuts the server down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="ark-survival-ascended--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Buttons do nothing</summary>
+<p>Check that the password box is not empty. A password with spaces or <code>?</code> in it is refused, and commands only work once the server has finished loading.</p>
+</details>
+<details class="question">
+<summary>The console stays empty</summary>
+<p>Keep <code>-forcelogflush</code> in the arguments, and point the log box at the file <code>ShooterGame.log</code>, not at the folder.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="conan-exiles">
+<h1 id="conan-exiles--conan-exiles">Conan Exiles</h1>
+<p>This page takes you from nothing to a running Conan Exiles server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, commands, player count and shutdown.</p>
+</div>
+<h2 id="conan-exiles--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Conan Exiles</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 40)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The Exiled Lands, or Isle of Siptah for players who own it</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-conan-exiles.webp" alt="The setup form for Conan Exiles" width="420" height="407" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>ConanSandbox\Binaries\Win64\ConanSandboxServer-Win64-Shipping.exe</code>.</p>
+</details>
+<h2 id="conan-exiles--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="conan-exiles--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Peer port</td>
+<td style="text-align: left;">7778</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">25575</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conan-exiles--using-your-server">Using your server</h2>
+<h3 id="conan-exiles--commands">Commands</h3>
+<p><strong>List Players</strong> button. In the command box, type commands in lower case, for example <code>broadcast hello</code> or <code>help</code>.</p>
+<h3 id="conan-exiles--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends <code>shutdown</code>, which saves first. The program can stay open afterwards, so RSM closes it after 45 seconds. There is no separate save command: the game saves by itself. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="conan-exiles--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Buttons do nothing or there is no player count</summary>
+<p>Check <code>RconEnabled=1</code> is in <code>Game.ini</code>, the password matches, and you restarted the server after adding it.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="core-keeper">
+<h1 id="core-keeper--core-keeper">Core Keeper</h1>
+<p><img src="/images/help/banners-core-keeper.webp" alt="Core Keeper" width="1200" height="550" loading="lazy"></p>
+<p><small>Image from Fireshine Games's press kit.</small></p>
+<p>This page takes you from nothing to a running Core Keeper server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: setup, start, console and shutdown.</p>
+</div>
+<h2 id="core-keeper--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Core Keeper</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">World name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">For joining by address. RSM makes one up for you</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">1 to 100. The game is tuned for 8</td>
+</tr>
+<tr>
+<td style="text-align: left;">World type</td>
+<td style="text-align: left;">Only used when the world is first made</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p>RSM downloads the server (free, no sign-in needed, about 500 MB), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up, usually in under a minute.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have a server?</p>
+<p><strong>Add Existing Files</strong> shows the full settings screen, because an older server keeps its world elsewhere in Windows.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>CoreKeeperServer.exe</code>.</p>
+</details>
+<h2 id="core-keeper--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="core-keeper--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">27100</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes, only for joining by address</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="core-keeper--using-your-server">Using your server</h2>
+<h3 id="core-keeper--commands">Commands</h3>
+<p>The game has no server commands, so RSM cannot show a player count.</p>
+<h3 id="core-keeper--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM asks the server to close, the same way its own start script does. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="core-keeper--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Joining by address does not work</summary>
+<p>Friends can use the Game ID shown in the console instead. It needs no router changes.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="counter-strike-2">
+<h1 id="counter-strike-2--counter-strike-2">Counter-Strike 2</h1>
+<p>This page takes you from nothing to a running Counter-Strike 2 server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, commands, map change, player count and shutdown.</p>
+</div>
+<h2 id="counter-strike-2--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Counter-Strike 2</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 10)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The first map</td>
+</tr>
+<tr>
+<td style="text-align: left;">Steam server token</td>
+<td style="text-align: left;">Only needed for friends outside your home. The <strong>Get a token</strong> button opens the free Steam page where you make one</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-counter-strike-2.webp" alt="The setup form for Counter-Strike 2" width="420" height="505" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. It is a very big download (about 72 GB), so check your free disk space. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>game\bin\win64\cs2.exe</code>.</p>
+</details>
+<h2 id="counter-strike-2--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="counter-strike-2--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">27015 (TCP)</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="counter-strike-2--using-your-server">Using your server</h2>
+<h3 id="counter-strike-2--commands">Commands</h3>
+<p><strong>List Players</strong> button. In the command box: <code>say hello</code>, <code>changelevel de_inferno</code>, <code>status</code>.</p>
+<h3 id="counter-strike-2--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends <code>quit</code>. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="counter-strike-2--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Commands fail or the player count is blank</summary>
+<p>The password in <code>server.cfg</code> and the <strong>RCON Password</strong> box must match. Keep <code>-usercon</code> and <code>0.0.0.0</code> in the arguments.</p>
+</details>
+<details class="question">
+<summary>Friends cannot find the server</summary>
+<p>A public server needs a Steam token (the box on the setup form) and the router port opened.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="dont-starve-together">
+<h1 id="dont-starve-together--dont-starve-together">Don't Starve Together</h1>
+<p><img src="/images/help/banners-dont-starve-together.webp" alt="Don't Starve Together" width="1200" height="675" loading="lazy"></p>
+<p><small>Image from Klei's press kit.</small></p>
+<p>This page takes you from nothing to a running Don't Starve Together server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: setup, start, saving from RSM and safe shutdown. Running it online with a Klei token was not tested.</p>
+</div>
+<h2 id="dont-starve-together--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Don't Starve Together</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for none</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">1 to 64</td>
+</tr>
+<tr>
+<td style="text-align: left;">Game mode</td>
+<td style="text-align: left;">Survival, Endless or Wilderness</td>
+</tr>
+<tr>
+<td style="text-align: left;">Klei server token</td>
+<td style="text-align: left;">Only for friends outside your home. <strong>Get a token</strong> opens your Klei account page</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p>RSM downloads the server (free, no sign-in needed, about 4.5 GB), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up, usually in about a minute.</p>
+<p>Without a token the server is for your home network only. RSM makes one world, without caves.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>dontstarve_dedicated_server_nullrenderer_x64.exe</code>.</p>
+</details>
+<h2 id="dont-starve-together--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="dont-starve-together--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">10999</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes, with a token</td>
+</tr>
+<tr>
+<td style="text-align: left;">Steam ports</td>
+<td style="text-align: left;">27018 and 8768</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes, with a token</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dont-starve-together--using-your-server">Using your server</h2>
+<h3 id="dont-starve-together--commands">Commands</h3>
+<p><strong>Save World</strong> saves now. You can also type commands, for example <code>c_announce("Dinner")</code>. RSM does not show a player count for this game.</p>
+<h3 id="dont-starve-together--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM tells the server <code>c_shutdown(true)</code>, which saves first. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="dont-starve-together--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Friends outside your home cannot see it</summary>
+<p>Get a Klei token and put it in <code>saves\\Cluster_1\\cluster_token.txt</code>, then set <code>offline_cluster</code> and <code>lan_only_cluster</code> to <code>false</code> in <code>cluster.ini</code>.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="enshrouded">
+<h1 id="enshrouded--enshrouded">Enshrouded</h1>
+<p><img src="/images/help/banners-enshrouded.webp" alt="Enshrouded" width="1200" height="675" loading="lazy"></p>
+<p><small>Image from Keen Games's press kit.</small></p>
+<p>This page takes you from nothing to a running Enshrouded server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console and safe shutdown.</p>
+</div>
+<h2 id="enshrouded--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Enshrouded</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password for friends</td>
+<td style="text-align: left;">RSM makes one up. Change it if you like</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 16)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-enshrouded.webp" alt="The setup form for Enshrouded" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>There is also an <strong>Admin</strong> password, shown on your server's card. Join with it to manage the server.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>enshrouded_server.exe</code>.</p>
+</details>
+<h2 id="enshrouded--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="enshrouded--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Query port (players connect here)</td>
+<td style="text-align: left;">15637</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="enshrouded--using-your-server">Using your server</h2>
+<h3 id="enshrouded--commands">Commands</h3>
+<p>The game has no server commands, so there is no player count. Kick and ban from the player list inside the game.</p>
+<h3 id="enshrouded--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM asks the server to close the same way pressing Ctrl+C would, so the world is saved. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="enshrouded--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Friends cannot connect</summary>
+<p>Only port <code>15637</code> is needed. Older guides that mention <code>15636</code> are out of date.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="garrys-mod">
+<h1 id="garrys-mod--garrys-mod">Garry's Mod</h1>
+<p>This page takes you from nothing to a running Garry's Mod server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, commands, map change, player count and shutdown.</p>
+</div>
+<h2 id="garrys-mod--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Garry's Mod</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 16)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The first map</td>
+</tr>
+<tr>
+<td style="text-align: left;">Steam server token</td>
+<td style="text-align: left;">Only needed for friends outside your home. The <strong>Get a token</strong> button opens the free Steam page where you make one</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-garrys-mod.webp" alt="The setup form for Garry's Mod" width="420" height="505" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>srcds.exe</code>.</p>
+</details>
+<h2 id="garrys-mod--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="garrys-mod--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">27015 (TCP)</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="garrys-mod--using-your-server">Using your server</h2>
+<h3 id="garrys-mod--commands">Commands</h3>
+<p><strong>List Players</strong> button. In the command box: <code>say hello</code>, <code>changelevel gm_flatgrass</code>, <code>status</code>.</p>
+<h3 id="garrys-mod--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends <code>quit</code>. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="garrys-mod--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Commands fail or the player count is blank</summary>
+<p>The password in <code>server.cfg</code> and the <strong>RCON Password</strong> box must match. Keep <code>-usercon</code> and <code>0.0.0.0</code> in the arguments.</p>
+</details>
+<details class="question">
+<summary>Friends cannot find the server</summary>
+<p>A public server needs a Steam token (the box on the setup form) and the router port opened.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="left-4-dead-2">
+<h1 id="left-4-dead-2--left-4-dead-2">Left 4 Dead 2</h1>
+<p>This page takes you from nothing to a running Left 4 Dead 2 server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: setup, start, status, changing map and shutdown.</p>
+</div>
+<h2 id="left-4-dead-2--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Left 4 Dead 2</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for none</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The campaign to start on</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p>RSM downloads the server (free, no sign-in needed, about 10 GB), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up, usually in under a minute.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>srcds.exe</code>.</p>
+</details>
+<h2 id="left-4-dead-2--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="left-4-dead-2--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="left-4-dead-2--using-your-server">Using your server</h2>
+<h3 id="left-4-dead-2--commands">Commands</h3>
+<p>Type any server command in the box, for example <code>status</code> or <code>changelevel c2m1_highway</code>. <strong>List Players</strong> runs <code>status</code>. The admin password RSM made is shown on the server card.</p>
+<h3 id="left-4-dead-2--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends <code>quit</code>. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="left-4-dead-2--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Commands are not answered</summary>
+<p>Keep <code>-usercon</code> and <code>-ip 0.0.0.0</code> in the arguments, and the RCON password in <code>left4dead2\\cfg\\server.cfg</code>.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="minecraft">
+<h1 id="minecraft--minecraft-java-edition">Minecraft (Java Edition)</h1>
+<p>This page takes you from nothing to a running Minecraft server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition warning">
+<p class="admonition-title">Partly tested</p>
+<p>Partly tested: the first start was checked. Commands, player count and shutdown have not been tested on a real server yet.</p>
+</div>
+<h2 id="minecraft--set-it-up">Set it up</h2>
+<ol>
+<li>Install Java (version 21 or newer suits current Minecraft), free from <a href="https://adoptium.net/" rel="noopener" target="_blank">adoptium.net</a>.</li>
+<li>Make a new folder, for example <code>C:\Servers\Minecraft</code>.</li>
+<li>Download <code>server.jar</code> from the <a href="https://www.minecraft.net/en-us/download/server" rel="noopener" target="_blank">official Minecraft page</a> into that folder.</li>
+<li>In RSM, click <strong>+ Add New Server</strong>, <strong>Add Existing Files</strong>, then <strong>Minecraft</strong>.</li>
+<li>Type a name, click <strong>Browse</strong> to choose the folder, then <strong>Next</strong>.</li>
+<li>
+<p>Fill in the short form.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server message</td>
+<td style="text-align: left;">The line shown under your server in the game's list</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 20)</td>
+</tr>
+<tr>
+<td style="text-align: left;">I accept the Minecraft licence</td>
+<td style="text-align: left;">Minecraft will not run a server until you agree to its <a href="https://aka.ms/MinecraftEULA" rel="noopener" target="_blank">licence (EULA)</a>. Read it, then tick the box yourself</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+</ol>
+<p>Then click <strong>Create server</strong>.</p>
+<p><img src="/images/help/app-quick-minecraft.webp" alt="The setup form for Minecraft" width="420" height="361" loading="lazy"></p>
+<p>RSM finds Java, writes the settings and your licence answer, picks free ports, opens Windows Firewall (when RSM runs as Administrator) and starts the server. A folder with mods (Fabric, Quilt or an older Forge) is started through its own loader file. If RSM cannot tell which file that is, it says so: use <strong>More settings</strong> and choose it. Minecraft has no join password: to limit who can join, type <code>whitelist on</code> and <code>whitelist add PlayerName</code> in the console.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. The program RSM runs for this game is <code>java.exe (from Java) and server.jar</code>.</p>
+</details>
+<h2 id="minecraft--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="minecraft--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">25565</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">25575</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="minecraft--using-your-server">Using your server</h2>
+<h3 id="minecraft--commands">Commands</h3>
+<p><strong>List Players</strong>, <strong>Save World</strong>, <strong>Set Day</strong> and <strong>Clear Weather</strong> buttons. You can type any server command in the command box, for example <code>say hello</code> or <code>op YourName</code>.</p>
+<h3 id="minecraft--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM types <code>stop</code> into the server, so the world is saved. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="minecraft--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The server starts and stops at once</summary>
+<p>Your Java is too old for this Minecraft version, or the licence box was not ticked.</p>
+</details>
+<details class="question">
+<summary>It says it cannot access the jar file</summary>
+<p>The name after <code>-jar</code> must match the file in the folder exactly.</p>
+</details>
+<details class="question">
+<summary>The server is very slow or runs out of memory</summary>
+<p>Raise the number in <code>-Xmx</code> and <code>-Xms</code>, but leave at least 2 GB for Windows.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="palworld">
+<h1 id="palworld--palworld">Palworld</h1>
+<p>This page takes you from nothing to a running Palworld server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, player count and shutdown.</p>
+</div>
+<h2 id="palworld--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Palworld</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for none</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">Up to 32</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-palworld.webp" alt="The setup form for Palworld" width="420" height="333" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up, usually in under a minute. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>PalServer.exe</code>.</p>
+</details>
+<h2 id="palworld--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="palworld--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">8211</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">REST API</td>
+<td style="text-align: left;">8212</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="palworld--using-your-server">Using your server</h2>
+<h3 id="palworld--admin-password">Admin password</h3>
+<p>RSM makes the admin password for you and uses it for its own buttons. It is shown on your server's screen with a <strong>Copy</strong> button. Do not share it.</p>
+<h3 id="palworld--commands">Commands</h3>
+<p>No typed commands. RSM shows the player count only.</p>
+<h3 id="palworld--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM asks the server to save and shut down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="palworld--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The console is empty</summary>
+<p>Expected. Palworld does not write a log that RSM can show.</p>
+</details>
+<details class="question">
+<summary>No player count</summary>
+<p><code>RESTAPIEnabled</code> must be <code>True</code>, the password must match, and the server must have been restarted.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="project-zomboid">
+<h1 id="project-zomboid--project-zomboid">Project Zomboid</h1>
+<p>This page takes you from nothing to a running Project Zomboid server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, commands, player count, save and shutdown.</p>
+</div>
+<h2 id="project-zomboid--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Project Zomboid</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 16)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-project-zomboid.webp" alt="The setup form for Project Zomboid" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>Everything, saves included, is kept inside the server folder.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>jre64\bin\java.exe (a copy of Java that comes with the server)</code>.</p>
+</details>
+<h2 id="project-zomboid--adding-a-server-you-already-have">Adding a server you already have</h2>
+<p>A server you set up before keeps its saves somewhere of its own, so <strong>Add Existing Files</strong> shows the full settings screen instead of the short form. Click <strong>+ Add New Server</strong>, <strong>Add Existing Files</strong>, pick the game, then browse to the server folder and click <strong>Next</strong>.</p>
+<p><img src="/images/help/app-add-project-zomboid.webp" alt="The Add screen for Project Zomboid" width="420" height="459" loading="lazy"></p>
+<p><em>The pictured paths are examples. Yours will show your own folders.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What to put in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Configuration Files</td>
+<td style="text-align: left;">The game's own settings. Empty tabs mean the game has not created the file yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch Arguments</td>
+<td style="text-align: left;">Start-up options. Change only what this page tells you to</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON Port</td>
+<td style="text-align: left;"><code>27015</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON Password</td>
+<td style="text-align: left;">The <code>RCONPassword</code> from <code>pzserver.ini</code> (can be filled in later)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Firewall Ports</td>
+<td style="text-align: left;">Leave as they are</td>
+</tr>
+</tbody>
+</table></div>
+<p>The arguments worth knowing:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Argument</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-Xms4g -Xmx8g</code></td>
+<td style="text-align: left;">Memory at start and at most. Use smaller numbers if your computer has less than 16 GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-servername "pzserver"</code></td>
+<td style="text-align: left;">Name of the save and settings files</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-port 16261</code></td>
+<td style="text-align: left;">Game port</td>
+</tr>
+</tbody>
+</table></div>
+<p>Click <strong>Add to RSM</strong>. Your server now appears in the list on the left.</p>
+<h2 id="project-zomboid--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="project-zomboid--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game ports</td>
+<td style="text-align: left;">16261 and 16262</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="project-zomboid--using-your-server">Using your server</h2>
+<h3 id="project-zomboid--commands">Commands</h3>
+<p><strong>List Players</strong> and <strong>Save</strong> buttons. In the command box: <code>servermsg "hello"</code> or <code>help</code>.</p>
+<h3 id="project-zomboid--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM types <code>quit</code>, which saves. Java can stay open afterwards, so RSM closes it after 30 seconds. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="project-zomboid--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>No player count</summary>
+<p>The port and password in RSM must match <code>pzserver.ini</code>, and the server must have been restarted since you set them.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="rust">
+<h1 id="rust--rust">Rust</h1>
+<p>This page takes you from nothing to a running Rust server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, commands, player count, save and shutdown.</p>
+</div>
+<h2 id="rust--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Rust</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can join at once</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-rust.webp" alt="The setup form for Rust" width="420" height="276" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start builds the map and takes several minutes. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>RustDedicated.exe</code>.</p>
+</details>
+<h2 id="rust--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="rust--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">28015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">28017</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">WebRCON</td>
+<td style="text-align: left;">28016</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rust--using-your-server">Using your server</h2>
+<h3 id="rust--admin-password">Admin password</h3>
+<p>RSM makes the admin password for you and uses it for its own buttons. It is shown on your server's screen with a <strong>Copy</strong> button. Do not share it.</p>
+<h3 id="rust--commands">Commands</h3>
+<p><strong>List Players</strong> and <strong>Save</strong> buttons. In the command box: <code>say hello</code>, <code>status</code>.</p>
+<h3 id="rust--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM saves the world, then shuts the server down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="rust--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Buttons do nothing</summary>
+<p>Wait until the server has finished loading. If you changed the settings by hand, <code>+rcon.web 1</code> must stay in the arguments and the RCON password must match.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="satisfactory">
+<h1 id="satisfactory--satisfactory">Satisfactory</h1>
+<p>This page takes you from nothing to a running Satisfactory server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console, player count and shutdown.</p>
+</div>
+<h2 id="satisfactory--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Satisfactory</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Name shown in Server Manager</td>
+<td style="text-align: left;">Only used in RSM. The in-game name is set when you claim the server</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-satisfactory.webp" alt="The setup form for Satisfactory" width="420" height="233" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>Satisfactory is set up from inside the game: the <strong>Ready to play</strong> screen lists the steps to claim the server. Claim it soon, because the first person to do so owns it. Saves are kept in a <code>userdata</code> folder inside the server folder.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>Engine\Binaries\Win64\FactoryServer-Win64-Shipping-Cmd.exe</code>.</p>
+</details>
+<h2 id="satisfactory--adding-a-server-you-already-have">Adding a server you already have</h2>
+<p>A server you set up before keeps its saves somewhere of its own, so <strong>Add Existing Files</strong> shows the full settings screen instead of the short form. Click <strong>+ Add New Server</strong>, <strong>Add Existing Files</strong>, pick the game, then browse to the server folder and click <strong>Next</strong>.</p>
+<p><img src="/images/help/app-add-satisfactory.webp" alt="The Add screen for Satisfactory" width="420" height="530" loading="lazy"></p>
+<p><em>The pictured paths are examples. Yours will show your own folders.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What to put in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Configuration Files</td>
+<td style="text-align: left;">The game's own settings. Empty tabs mean the game has not created the file yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch Arguments</td>
+<td style="text-align: left;">Start-up options. Change only what this page tells you to</td>
+</tr>
+<tr>
+<td style="text-align: left;">API Port</td>
+<td style="text-align: left;"><code>7777</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Admin/Client Password</td>
+<td style="text-align: left;">Leave empty the first time</td>
+</tr>
+<tr>
+<td style="text-align: left;">Firewall Ports</td>
+<td style="text-align: left;">Leave as they are</td>
+</tr>
+</tbody>
+</table></div>
+<p>Click <strong>Add to RSM</strong>. Your server now appears in the list on the left.</p>
+<h2 id="satisfactory--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="satisfactory--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">API</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reliable messaging</td>
+<td style="text-align: left;">8888</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="satisfactory--using-your-server">Using your server</h2>
+<h3 id="satisfactory--commands">Commands</h3>
+<p>No typed commands. Manage the server from the game's Server Manager.</p>
+<h3 id="satisfactory--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM asks the server to close the same way pressing Ctrl+C would. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="satisfactory--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Friends see the server but time out</summary>
+<p>Port <code>8888</code> (TCP) is missing from your router or firewall.</p>
+</details>
+<details class="question">
+<summary>Do not choose <code>FactoryServer.exe</code></summary>
+<p>It is only a launcher and cannot be shut down safely.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="sons-of-the-forest">
+<h1 id="sons-of-the-forest--sons-of-the-forest">Sons of the Forest</h1>
+<p>This page takes you from nothing to a running Sons of the Forest server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console and safe shutdown.</p>
+</div>
+<h2 id="sons-of-the-forest--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Sons of the Forest</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 8)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-sons-of-the-forest.webp" alt="The setup form for Sons of the Forest" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>Saves are kept in a <code>userdata</code> folder inside the server folder.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>SonsOfTheForestDS.exe</code>.</p>
+</details>
+<h2 id="sons-of-the-forest--adding-a-server-you-already-have">Adding a server you already have</h2>
+<p>A server you set up before keeps its saves somewhere of its own, so <strong>Add Existing Files</strong> shows the full settings screen instead of the short form. Click <strong>+ Add New Server</strong>, <strong>Add Existing Files</strong>, pick the game, then browse to the server folder and click <strong>Next</strong>.</p>
+<p><img src="/images/help/app-add-sons-of-the-forest.webp" alt="The Add screen for Sons of the Forest" width="420" height="403" loading="lazy"></p>
+<p><em>The pictured paths are examples. Yours will show your own folders.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What to put in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Configuration Files</td>
+<td style="text-align: left;">The game's own settings. Empty tabs mean the game has not created the file yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch Arguments</td>
+<td style="text-align: left;">Start-up options. Change only what this page tells you to</td>
+</tr>
+<tr>
+<td style="text-align: left;">Firewall Ports</td>
+<td style="text-align: left;">Leave as they are</td>
+</tr>
+</tbody>
+</table></div>
+<p>The arguments worth knowing:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Argument</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-name "My Server"</code></td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-maxplayers 8</code></td>
+<td style="text-align: left;">Player limit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-saveslot 1</code></td>
+<td style="text-align: left;">Which save to use</td>
+</tr>
+</tbody>
+</table></div>
+<p>Click <strong>Add to RSM</strong>. Your server now appears in the list on the left.</p>
+<h2 id="sons-of-the-forest--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="sons-of-the-forest--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">8766</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27016</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Save sync</td>
+<td style="text-align: left;">9700</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sons-of-the-forest--using-your-server">Using your server</h2>
+<h3 id="sons-of-the-forest--commands">Commands</h3>
+<p>The game has no remote commands and RSM cannot show a player count.</p>
+<h3 id="sons-of-the-forest--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM asks the server to close the same way pressing Ctrl+C would, so it saves. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="sons-of-the-forest--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>It says it could not find an open port</summary>
+<p>Another server is using one of the ports. Space Engineers uses <code>27016</code> too: change <code>-queryport</code>.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="soulmask">
+<h1 id="soulmask--soulmask">Soulmask</h1>
+<p>This page takes you from nothing to a running Soulmask server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, commands, player count, save and shutdown.</p>
+</div>
+<h2 id="soulmask--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Soulmask</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 20)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-soulmask.webp" alt="The setup form for Soulmask" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>WS\Binaries\Win64\WSServer-Win64-Shipping.exe</code>.</p>
+</details>
+<h2 id="soulmask--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="soulmask--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">8777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">19000</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="soulmask--using-your-server">Using your server</h2>
+<h3 id="soulmask--commands">Commands</h3>
+<p><strong>List Players</strong> and <strong>Save World</strong> buttons. Saving takes about 10 seconds.</p>
+<h3 id="soulmask--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends <code>SaveAndExit 5</code>. The server saves and closes in about a minute. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="soulmask--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>No player count</summary>
+<p>Check that the <strong>RCON Password</strong> box is not empty, and all three <code>-rcon</code> settings must still be in the arguments.</p>
+</details>
+<details class="question">
+<summary>The first start seems stuck</summary>
+<p>On the test computer one first start stopped partway and never became ready. Click <strong>Shutdown</strong>, then <strong>Launch Server</strong> again. The second start worked.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="space-engineers">
+<h1 id="space-engineers--space-engineers">Space Engineers</h1>
+<p>This page takes you from nothing to a running Space Engineers server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server. <strong>RSM must be run as Administrator for this game.</strong></p>
+</div>
+<h2 id="space-engineers--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Space Engineers</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Starting world</td>
+<td style="text-align: left;">The scenario a new world is made from</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-space-engineers.webp" alt="The setup form for Space Engineers" width="420" height="407" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join. Space Engineers also needs RSM to be running as Administrator for commands and shutdown.</p>
+<p>RSM writes the settings file in an <code>Instance</code> folder inside the server folder, turns the Remote API on and gives it a key of its own. You do not need the game's settings tool.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>DedicatedServer64\SpaceEngineersDedicated.exe</code>.</p>
+</details>
+<h2 id="space-engineers--adding-a-server-you-already-have">Adding a server you already have</h2>
+<p>A server you set up before keeps its saves somewhere of its own, so <strong>Add Existing Files</strong> shows the full settings screen instead of the short form. Click <strong>+ Add New Server</strong>, <strong>Add Existing Files</strong>, pick the game, then browse to the server folder and click <strong>Next</strong>.</p>
+<ol>
+<li>Set up the world with the game's own tool first: run <code>SpaceEngineersDedicated.exe</code> once by hand, create your world, start it, add any mods and wait until the window says <code>Game is Ready</code>. Then close it.</li>
+<li>In that tool, make sure the <strong>Remote API</strong> is turned on, and copy its port and security key.</li>
+<li>Note the folder the tool used to keep the world (the instance folder). It is usually under <code>C:\ProgramData\SpaceEngineersDedicated</code>. Put it after <code>-path</code> in the arguments, and in the log box.</li>
+</ol>
+<p><img src="/images/help/app-add-space-engineers.webp" alt="The Add screen for Space Engineers" width="420" height="702" loading="lazy"></p>
+<p><em>The pictured paths are examples. Yours will show your own folders.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What to put in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Configuration Files</td>
+<td style="text-align: left;">The game's own settings. Empty tabs mean the game has not created the file yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">Launch Arguments</td>
+<td style="text-align: left;">Start-up options. Change only what this page tells you to</td>
+</tr>
+<tr>
+<td style="text-align: left;">API Port</td>
+<td style="text-align: left;">The Remote API port, normally <code>8080</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Remote Security Key</td>
+<td style="text-align: left;">Copied from the Remote API setting</td>
+</tr>
+<tr>
+<td style="text-align: left;">Firewall Ports</td>
+<td style="text-align: left;">Leave as they are</td>
+</tr>
+</tbody>
+</table></div>
+<p>The arguments worth knowing:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Argument</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-path "..."</code></td>
+<td style="text-align: left;">Your instance folder</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-console</code></td>
+<td style="text-align: left;">Keep this</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-ignorelastsession</code></td>
+<td style="text-align: left;">Skips the pop-up after a crash</td>
+</tr>
+</tbody>
+</table></div>
+<p>Click <strong>Add to RSM</strong>. Your server now appears in the list on the left.</p>
+<h2 id="space-engineers--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="space-engineers--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">27016</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Steam port</td>
+<td style="text-align: left;">8766</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Remote API</td>
+<td style="text-align: left;">8080</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="space-engineers--using-your-server">Using your server</h2>
+<h3 id="space-engineers--commands">Commands</h3>
+<p>Buttons for <strong>Save World</strong>, <strong>Server Status</strong>, <strong>List Players</strong>, <strong>List Grids</strong>, <strong>Floating Objects</strong> and <strong>Commands</strong>. You can also type:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Type this</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>save</code>, <code>status</code>, <code>players</code></td>
+<td style="text-align: left;">Save, show server health, list players</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>grids</code>, <code>floating</code>, <code>characters</code>, <code>asteroids</code></td>
+<td style="text-align: left;">List what is in the world, with id numbers</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>delete grid &lt;id&gt;</code> (also <code>floating</code>, <code>asteroid</code>)</td>
+<td style="text-align: left;">Remove one item</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>clear floating</code></td>
+<td style="text-align: left;">Remove every floating object</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stop grid &lt;id&gt;</code> (also <code>floating</code>, <code>character</code>)</td>
+<td style="text-align: left;">Stop it moving</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>power on &lt;gridId&gt;</code> or <code>power off &lt;gridId&gt;</code></td>
+<td style="text-align: left;">Switch a grid's power</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>say &lt;message&gt;</code>, <code>chat</code></td>
+<td style="text-align: left;">Send or read chat</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kick</code>, <code>ban</code>, <code>unban</code>, <code>promote</code>, <code>demote</code> then a Steam ID</td>
+<td style="text-align: left;">Manage players</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="space-engineers--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM saves the world and stops it. The program can stay open afterwards, so RSM closes it after 60 seconds. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="space-engineers--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>No player count, or Shutdown does not work</summary>
+<p>The Remote API must be on, the port and key must match, and RSM must be running as Administrator.</p>
+</details>
+<details class="question">
+<summary>A second server will not start</summary>
+<p>Each one needs its own instance folder, game port, Steam port and Remote API port. Change them in the game's settings tool.</p>
+</details>
+<details class="question">
+<summary>Buttons for one server act on the other</summary>
+<p>Both use the same Remote API port (the tool suggests <code>8080</code> every time). Give the second one <code>8081</code> in the game's settings tool and in <strong>Edit Launch Settings</strong> in RSM, then restart it.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="team-fortress-2">
+<h1 id="team-fortress-2--team-fortress-2">Team Fortress 2</h1>
+<p>This page takes you from nothing to a running Team Fortress 2 server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition warning">
+<p class="admonition-title">Works, with one known problem</p>
+<p>Tested on a real server. One known problem: changing map while running crashed the server on the test computer.</p>
+</div>
+<h2 id="team-fortress-2--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Team Fortress 2</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 24)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The first map</td>
+</tr>
+<tr>
+<td style="text-align: left;">Steam server token</td>
+<td style="text-align: left;">Only needed for friends outside your home. The <strong>Get a token</strong> button opens the free Steam page where you make one</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-team-fortress-2.webp" alt="The setup form for Team Fortress 2" width="420" height="505" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>srcds.exe</code>.</p>
+</details>
+<h2 id="team-fortress-2--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="team-fortress-2--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">27015 (TCP)</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="team-fortress-2--using-your-server">Using your server</h2>
+<h3 id="team-fortress-2--commands">Commands</h3>
+<p><strong>List Players</strong> button. In the command box: <code>say hello</code>, <code>status</code>.</p>
+<h3 id="team-fortress-2--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends <code>quit</code>. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="team-fortress-2--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The server closes when the map changes</summary>
+<p>This happened on the test computer with both <code>changelevel</code> and <code>map</code>, inside a file belonging to its Steam install. The fault is in the <code>steamclient.dll</code> of the Steam program installed on the computer.</p>
+<ul>
+<li>Home network only: add <code>+sv_lan 1</code> to the end of the arguments. In testing, the map then changed without crashing. Players outside your home cannot join in this mode.</li>
+<li>Internet server: pick the map with <code>+map</code> in the arguments and restart the server instead of changing map.</li>
+</ul>
+</details>
+<details class="question">
+<summary>Commands fail or the player count is blank</summary>
+<p>The password in <code>server.cfg</code> and the <strong>RCON Password</strong> box must match. Keep <code>-usercon</code> and <code>0.0.0.0</code> in the arguments.</p>
+</details>
+<details class="question">
+<summary>Friends cannot find the server</summary>
+<p>A public server needs a Steam token (the box on the setup form) and the router port opened.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="terraria">
+<h1 id="terraria--terraria">Terraria</h1>
+<p>This page takes you from nothing to a running Terraria server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not tested yet</p>
+<p>Not tested on a real server yet. The server needs Microsoft XNA 4.0, which the test computer does not have.</p>
+</div>
+<h2 id="terraria--set-it-up">Set it up</h2>
+<ol>
+<li>Download the <strong>PC Dedicated Server</strong> from the bottom of <a href="https://terraria.org/" rel="noopener" target="_blank">terraria.org</a> and unzip it into a new folder. If you own Terraria on Steam, the game folder already contains <code>TerrariaServer.exe</code>.</li>
+<li>If the server will not start, install <a href="https://www.microsoft.com/en-us/download/details.aspx?id=27598" rel="noopener" target="_blank">Microsoft XNA Framework 4.0</a>.</li>
+<li>In RSM, click <strong>+ Add New Server</strong>, <strong>Add Existing Files</strong>, then <strong>Terraria</strong>. It is not listed under <strong>Install New Server</strong>, because Steam will not send it to a download that is not signed in.</li>
+<li>Type a name, click <strong>Browse</strong> to choose the folder that holds <code>TerrariaServer.exe</code>, then <strong>Next</strong>.</li>
+<li>
+<p>Fill in the short form.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">World</td>
+<td style="text-align: left;">A new world, or one of the worlds you already have in <code>Documents\My Games\Terraria\Worlds</code>. If you have any, you must choose</td>
+</tr>
+<tr>
+<td style="text-align: left;">World name</td>
+<td style="text-align: left;">The name of a new world</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">World size</td>
+<td style="text-align: left;">Small, medium or large, for a new world</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+</ol>
+<p>Then click <strong>Create server</strong>.</p>
+<p><img src="/images/help/app-quick-terraria.webp" alt="The setup form for Terraria" width="420" height="466" loading="lazy"></p>
+<p>RSM writes <code>serverconfig.txt</code>. A new world is made in a <code>Worlds</code> folder inside the server folder. If the file already names a world, that world stays. A world you pick from Documents is played where it is, not copied.</p>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. The program RSM runs for this game is <code>TerrariaServer.exe</code>.</p>
+</details>
+<h2 id="terraria--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="terraria--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="terraria--using-your-server">Using your server</h2>
+<h3 id="terraria--commands">Commands</h3>
+<p><strong>List Players</strong> and <strong>Save World</strong> buttons.</p>
+<h3 id="terraria--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM types <code>exit</code> into the server, which saves. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="terraria--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>It closes immediately with <code>FileNotFoundException</code></summary>
+<p>XNA 4.0 is missing. Install it from the link under <strong>Set it up</strong>.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="unturned">
+<h1 id="unturned--unturned">Unturned</h1>
+<p><img src="/images/help/banners-unturned.webp" alt="Unturned" width="1200" height="675" loading="lazy"></p>
+<p><small>Image from Smartly Dressed Games' press kit.</small></p>
+<p>This page takes you from nothing to a running Unturned server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: setup, start, console and safe shutdown.</p>
+</div>
+<h2 id="unturned--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Unturned</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for none</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">2 to 48</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map</td>
+<td style="text-align: left;">The map to play</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p>RSM downloads the server (free, no sign-in needed, about 2 GB), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up, usually in under a minute.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have a server?</p>
+<p><strong>Add Existing Files</strong> shows the full settings screen, so your current server is left as it is.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>Unturned.exe</code>.</p>
+</details>
+<h2 id="unturned--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="unturned--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game ports</td>
+<td style="text-align: left;">27015 and 27016</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unturned--using-your-server">Using your server</h2>
+<h3 id="unturned--commands">Commands</h3>
+<p>Unturned does not accept commands from another program, so RSM cannot send any or show a player count. Make yourself an admin inside the game.</p>
+<h3 id="unturned--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends the same signal as Ctrl+C, and the server saves before it closes. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="unturned--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>Friends cannot find it in the server list</summary>
+<p>Listing needs a free Steam login token, which RSM does not set up yet. Friends can join by address, or with the server code shown in the console.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="v-rising">
+<h1 id="v-rising--v-rising">V Rising</h1>
+<p>This page takes you from nothing to a running V Rising server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console, commands and shutdown.</p>
+</div>
+<h2 id="v-rising--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>V Rising</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 40)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-v-rising.webp" alt="The setup form for V Rising" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start can take several minutes. That screen tells you exactly what your friends type to join.</p>
+<p>A new server keeps its saves in a <code>save-data</code> folder inside the server folder.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>VRisingServer.exe</code>.</p>
+</details>
+<h2 id="v-rising--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="v-rising--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">9876</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">9877</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">RCON</td>
+<td style="text-align: left;">25575</td>
+<td style="text-align: left;">Only used on this computer</td>
+<td style="text-align: left;"><strong>No</strong>, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="v-rising--using-your-server">Using your server</h2>
+<h3 id="v-rising--commands">Commands</h3>
+<p>In the command box: <code>announce hello</code>, <code>help</code>, <code>version</code>, <code>time</code>. The game has no command that lists players, so there is no player count.</p>
+<h3 id="v-rising--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM sends <code>shutdown 1</code>. The server saves and closes about a minute later. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="v-rising--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The console is empty</summary>
+<p>Keep <code>-logFile</code> in the arguments and point the log box at the same file.</p>
+</details>
+<details class="question">
+<summary>Commands do nothing</summary>
+<p>Keep <code>-rconEnabled true</code> in the arguments, and check the password matches.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+<article class="help-topic" id="valheim">
+<h1 id="valheim--valheim">Valheim</h1>
+<p><img src="/images/help/banners-valheim.webp" alt="Valheim" width="1200" height="674" loading="lazy"></p>
+<p><small>Image from Iron Gate's press kit.</small></p>
+<p>This page takes you from nothing to a running Valheim server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: start, console and safe shutdown.</p>
+</div>
+<h2 id="valheim--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Valheim</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players see</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. RSM makes one up for you. Change it, or clear the box for no password. If you set one it needs at least 5 characters and must not be part of the server or world name</td>
+</tr>
+<tr>
+<td style="text-align: left;">World name</td>
+<td style="text-align: left;">The world to play. A new name makes a new world</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-valheim.webp" alt="The setup form for Valheim" width="420" height="333" loading="lazy"></p>
+<p>RSM downloads the server (free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up, usually in under a minute. That screen tells you exactly what your friends type to join.</p>
+<div class="admonition tip">
+<p class="admonition-title">Already have the server files?</p>
+<p>Choose <strong>Add Existing Files</strong> instead, pick the server folder and click <strong>Next</strong>. The same short form appears, filled in from your files where possible.</p>
+</div>
+<details class="note">
+<summary>More settings</summary>
+<p>The <strong>More settings</strong> button on that form shows every start-up argument and port before the server is added. You do not need it to get playing. The program RSM runs for this game is <code>valheim_server.exe</code>.</p>
+</details>
+<h2 id="valheim--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="valheim--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. If the Ready to play screen says it was not, close RSM, right-click it, choose <strong>Run as administrator</strong>, open your server and click <strong>Apply Rules</strong> under <strong>Firewall Ports</strong>.</p>
+<p>Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game ports</td>
+<td style="text-align: left;">2456 to 2458</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="valheim--using-your-server">Using your server</h2>
+<h3 id="valheim--commands">Commands</h3>
+<p>The game has no server commands, so RSM cannot show a player count. Admin commands are used from inside the game.</p>
+<h3 id="valheim--shutting-down">Shutting down</h3>
+<p>Click <strong>Shutdown</strong>. RSM asks the server to close the same way pressing Ctrl+C would, which saves the world. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="valheim--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The console is empty</summary>
+<p>If you changed the arguments by hand, keep <code>-logFile</code> (capital F) in them.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+</article>
+    </main>
+  </div>
+
+  <script src="/js/help.js"></script>
+  <script src="/js/cookie-notice.js" defer></script>
+</body>
+</html>

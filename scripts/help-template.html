@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help and guides | Ronin Citadel</title>
+  <meta name="description" content="Step by step guides for Ronin Citadel and Ronin Server Manager: setup, web control, backups, troubleshooting and a page for every game.">
+  <link rel="canonical" href="https://ronincitadel.com/help">
+  <meta property="og:url" content="https://ronincitadel.com/help">
+  <meta property="og:title" content="Help and guides | Ronin Citadel">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/help.css">
+</head>
+<body>
+  <!-- Written by scripts/build-help.py from Server Manager's guides. Edit those, or the template. -->
+  <div class="top-accent-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
+    </a>
+    <div class="nav-center"><span class="nav-title">Help</span></div>
+    <div class="nav-actions">
+      <a href="/" class="btn btn-ghost">Home</a>
+      <a href="/login" class="btn btn-primary">Open Portal</a>
+    </div>
+  </nav>
+
+  <div class="help-layout">
+    <aside class="help-side">
+      <input type="search" id="helpSearch" class="help-search" placeholder="Search help" aria-label="Search help">
+      <p id="helpNone" class="help-none" hidden>Nothing found.</p>
+      <details class="help-menu" id="helpMenu" open>
+        <summary>All topics</summary>
+        <nav aria-label="Help topics">
+<!--MENU-->
+        </nav>
+      </details>
+    </aside>
+    <main class="help-main" id="helpMain">
+<!--TOPICS-->
+    </main>
+  </div>
+
+  <script src="/js/help.js"></script>
+  <script src="/js/cookie-notice.js" defer></script>
+</body>
+</html>

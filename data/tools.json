@@ -12,8 +12,8 @@
     "desc": "Ronin Server Manager is a desktop application for managing game server processes on a Windows dedicated server. Start, stop, and restart servers, stream live console output, and monitor CPU and RAM in real time. It works standalone, and can connect to the Ronin Citadel portal for console viewing and firewall control from a browser.",
     "platform": "Windows 10 / 11",
     "requires": "Nothing extra (installer)",
-    "version": "1.10.0",
-    "size": "~74 MB",
+    "version": "1.11.0",
+    "size": "~118 MB",
     "download": "https://github.com/PhonicSpider/Ronin-Server-Manager/releases/latest",
     "github": "https://github.com/PhonicSpider/Ronin-Server-Manager",
     "screenshots": [
