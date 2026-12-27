@@ -6,15 +6,21 @@
    TOOL PAGE CONFIG VARS
    ════════════════════════════════════════════════════════════════════════════ */
 :root {
+  /* ── Text ── larger than the portal's tokens: these pages are read, not operated. */
+  --tool-text-label: 13px;
+  --tool-text-sm:    15px;
+  --tool-text-md:    17px;
+  --tool-text-lg:    19px;
+
   /* ── Hero ── */
   --tool-hero-min-height: 480px;
   --tool-hero-icon-size:  72px;
   --tool-hero-icon-opacity: 0.55;
   --tool-hero-name-size:  42px;
-  --tool-hero-tagline-size: 18px;
+  --tool-hero-tagline-size: 20px;
 
   /* ── Body ── */
-  --tool-body-max-width: 1100px;
+  --tool-body-max-width: 1250px;  /* app screenshots show at about full size */
   --tool-body-pad:       48px 32px;
 
   /* ── Feature grid ── */
@@ -71,7 +77,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--font-sm);
+  font-size: var(--tool-text-sm);
   color: var(--text-muted);
   text-decoration: none;
   margin-bottom: 36px;
@@ -95,7 +101,7 @@
 }
 
 .tool-eyebrow {
-  font-size: var(--font-xs);
+  font-size: var(--tool-text-label);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -119,7 +125,7 @@
   color: #bbbb44;
   border: 1px solid rgba(70, 70, 0, 0.6);
   border-radius: 20px;
-  font-size: var(--font-xs);
+  font-size: var(--tool-text-label);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -144,11 +150,11 @@
 
 .btn-lg {
   padding: 12px 28px;
-  font-size: var(--font-base);
+  font-size: var(--tool-text-md);
 }
 
 .btn-meta {
-  font-size: var(--font-xs);
+  font-size: var(--tool-text-label);
   opacity: 0.65;
   margin-left: 6px;
 }
@@ -268,7 +274,7 @@
 }
 
 .tool-desc {
-  font-size: 15px;
+  font-size: var(--tool-text-lg);
   line-height: 1.75;
   color: var(--text-dim);
   max-width: 780px;
@@ -277,9 +283,12 @@
   padding-left: 18px;
 }
 
+/* The bar at the top of the page. */
+.navbar .btn { font-size: var(--tool-text-sm); }
+
 /* ── Feature tiles ───────────────────────────────────────────────────────── */
 .tool-section-label {
-  font-size: var(--font-xs);
+  font-size: var(--tool-text-label);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -316,7 +325,7 @@
 }
 
 .feature-tile-title {
-  font-size: var(--font-base);
+  font-size: var(--tool-text-lg);
   font-weight: 700;
   color: var(--text);
   margin-bottom: 8px;
@@ -324,7 +333,7 @@
 }
 
 .feature-tile-desc {
-  font-size: var(--font-sm);
+  font-size: var(--tool-text-md);
   line-height: 1.6;
   color: var(--text-dim);
 }
@@ -352,7 +361,7 @@
 }
 
 .info-panel-label {
-  font-size: var(--font-xs);
+  font-size: var(--tool-text-label);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -363,7 +372,7 @@
 .tool-info-panel--feature .info-panel-label { color: var(--cyan-dim); }
 
 .info-panel-desc {
-  font-size: var(--font-sm);
+  font-size: var(--tool-text-md);
   color: var(--text-dim);
   max-width: 460px;
   line-height: 1.6;
@@ -389,7 +398,7 @@
 }
 
 .meta-label {
-  font-size: var(--font-xs);
+  font-size: var(--tool-text-label);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -397,7 +406,7 @@
 }
 
 .meta-value {
-  font-size: var(--font-sm);
+  font-size: var(--tool-text-md);
   color: var(--text-dim);
   font-family: 'Cascadia Code', 'Consolas', monospace;
 }
@@ -417,6 +426,12 @@
   margin-bottom: 16px;
 }
 
+.screenshot-block a,
+.feature-tile--has-img a {
+  display: block;
+  cursor: zoom-in;
+}
+
 .screenshot-block img {
   width: 100%;
   height: auto;
@@ -426,16 +441,9 @@
 
 .screenshot-caption {
   padding: 12px 18px;
-  font-size: var(--font-sm);
+  font-size: var(--tool-text-md);
   color: var(--text-muted);
   line-height: 1.5;
-}
-
-.screenshots-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--tile-gap);
-  margin-bottom: 16px;
 }
 
 .feature-tile--has-img {
@@ -445,14 +453,18 @@
 
 .feature-tile--has-img .tile-screenshot {
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: auto;
   display: block;
   border-bottom: 1px solid var(--border);
 }
 
 .feature-tile--has-img .tile-text {
   padding: var(--tile-pad);
+}
+
+/* Tiles that carry a picture get two to a row, so the picture can be read. */
+@media (min-width: 769px) {
+  .tool-features-grid:has(.feature-tile--has-img) { --tile-cols: 2; }
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -479,8 +491,6 @@
   .tool-cta { flex-direction: column; align-items: stretch; }
   .tool-cta .btn { text-align: center; justify-content: center; }
 
-  .screenshots-grid { grid-template-columns: 1fr; }
-
   .tool-info-meta {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
@@ -495,4 +505,4 @@
   }
 }
 
-.tool-version { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+.tool-version { font-size: var(--tool-text-sm); color: var(--text-muted); margin-bottom: 14px; }

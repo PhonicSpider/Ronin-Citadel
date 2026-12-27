@@ -4,8 +4,8 @@
    each page with its title and text already in it (backend lib/toolPages.js),
    so edit the words there and nowhere else.
    Each entry: type 'app' (downloadable) or 'feature' (part of the portal);
-   img is an optional hero photo; iconImg is a logo shown in place of the emoji; screenshots are { src, caption, layout }
-   with layout 'full' or 'grid'; a feature may also have an img.               */
+   img is an optional hero photo; iconImg is a logo shown in place of the emoji; screenshots are { src, caption };
+   a feature may also have an img.               */
 
 // ── Resolve tool from URL ─────────────────────────────────────────────────────
 // Reads the last URL segment: /{slug} (production, e.g. /disk-manager) or
@@ -127,41 +127,20 @@ function render() {
     });
   }
 
+  function zoomable(src, img) {
+    return `<a href="${src}" target="_blank" rel="noopener" title="Open full size">${img}</a>`;
+  }
+
   // Build screenshots HTML
   function buildScreenshots(shots) {
     if (!shots || shots.length === 0) return '';
 
-    let html = '<div class="tool-screenshots"><div class="tool-section-label">Screenshots</div>';
-    let i = 0;
-    while (i < shots.length) {
-      const s = shots[i];
-      if (s.layout === 'grid' && shots[i + 1]?.layout === 'grid') {
-        // Pair two grid items side by side
-        const s2 = shots[i + 1];
-        html += `
-          <div class="screenshots-grid">
-            <div class="screenshot-block">
-              <img src="${s.src}" alt="${s.caption || ''}" loading="lazy">
-              ${s.caption ? `<div class="screenshot-caption">${s.caption}</div>` : ''}
-            </div>
-            <div class="screenshot-block">
-              <img src="${s2.src}" alt="${s2.caption || ''}" loading="lazy">
-              ${s2.caption ? `<div class="screenshot-caption">${s2.caption}</div>` : ''}
-            </div>
-          </div>`;
-        i += 2;
-      } else {
-        // Full-width single screenshot
-        html += `
-          <div class="screenshot-block">
-            <img src="${s.src}" alt="${s.caption || ''}" loading="lazy">
-            ${s.caption ? `<div class="screenshot-caption">${s.caption}</div>` : ''}
-          </div>`;
-        i++;
-      }
-    }
-    html += '</div>';
-    return html;
+    // One to a row, and each opens at full size: the app's own text is small.
+    return `<div class="tool-screenshots"><div class="tool-section-label">Screenshots</div>${shots.map(s => `
+      <div class="screenshot-block">
+        ${zoomable(s.src, `<img src="${s.src}" alt="${s.caption || ''}" loading="lazy">`)}
+        ${s.caption ? `<div class="screenshot-caption">${s.caption}</div>` : ''}
+      </div>`).join('')}</div>`;
   }
 
   // Build feature tiles HTML
@@ -171,7 +150,7 @@ function render() {
       // clean text tile instead of showing a broken-image icon.
       return `
         <div class="feature-tile feature-tile--has-img">
-          <img class="tile-screenshot" src="${f.img}" alt="${f.title}" loading="lazy" onerror="this.remove()">
+          ${zoomable(f.img, `<img class="tile-screenshot" src="${f.img}" alt="${f.title}" loading="lazy" onerror="this.parentElement.remove()">`)}
           <div class="tile-text">
             <div class="feature-tile-icon">${f.icon}</div>
             <h3 class="feature-tile-title">${f.title}</h3>

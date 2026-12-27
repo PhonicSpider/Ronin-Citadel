@@ -19,13 +19,11 @@
     "screenshots": [
       {
         "src": "images/apps/rsm-overview.webp",
-        "caption": "Ronin Server Manager: CPU, RAM and the boot log across all your servers.",
-        "layout": "full"
+        "caption": "Ronin Server Manager: CPU, RAM and the boot log across all your servers."
       },
       {
         "src": "images/apps/portal-servers.webp",
-        "caption": "The same servers in the Citadel Portal, from any browser. Sample data.",
-        "layout": "full"
+        "caption": "The same servers in the Citadel Portal, from any browser. Sample data."
       }
     ],
     "features": [
@@ -82,43 +80,35 @@
     "screenshots": [
       {
         "src": "images/apps/vitals-home.webp",
-        "caption": "Home: pick the area you want to check, or run a tool.",
-        "layout": "full"
+        "caption": "Home: pick the area you want to check, or run a tool."
       },
       {
         "src": "images/apps/vitals-network-symptoms.webp",
-        "caption": "Pick the symptom that matches what you see.",
-        "layout": "grid"
+        "caption": "Pick the symptom that matches what you see."
       },
       {
         "src": "images/apps/vitals-wifi-card-guidance.webp",
-        "caption": "Each check explains what it found and what to do.",
-        "layout": "grid"
+        "caption": "Each check explains what it found and what to do."
       },
       {
         "src": "images/apps/vitals-report.webp",
-        "caption": "A report with one line per check, which you can save.",
-        "layout": "full"
+        "caption": "A report with one line per check, which you can save."
       },
       {
         "src": "images/apps/vitals-scan-options.webp",
-        "caption": "Choose how to scan your PC.",
-        "layout": "grid"
+        "caption": "Choose how to scan your PC."
       },
       {
         "src": "images/apps/vitals-security-checks-run-every-check.webp",
-        "caption": "Run every security check in one go.",
-        "layout": "grid"
+        "caption": "Run every security check in one go."
       },
       {
         "src": "images/apps/vitals-debloat.webp",
-        "caption": "Debloat: nothing is ticked until you choose it.",
-        "layout": "grid"
+        "caption": "Debloat: nothing is ticked until you choose it."
       },
       {
         "src": "images/apps/vitals-tech-mode-console.webp",
-        "caption": "Tech Mode shows the commands behind each check.",
-        "layout": "grid"
+        "caption": "Tech Mode shows the commands behind each check."
       }
     ],
     "features": [
@@ -175,18 +165,15 @@
     "screenshots": [
       {
         "src": "images/screenshots/portier-overview.png",
-        "caption": "The Firewall Rules tab: every rule on the system, with the live process using each port shown alongside it.",
-        "layout": "full"
+        "caption": "The Firewall Rules tab: every rule on the system, with the live process using each port shown alongside it."
       },
       {
         "src": "images/screenshots/portier-ports.png",
-        "caption": "Portier Ports — just the profiles this app manages, separate from the noise of system rules.",
-        "layout": "grid"
+        "caption": "Portier Ports — just the profiles this app manages, separate from the noise of system rules."
       },
       {
         "src": "images/screenshots/portier-search.png",
-        "caption": "Search by rule name, port number, or the process currently using a port.",
-        "layout": "grid"
+        "caption": "Search by rule name, port number, or the process currently using a port."
       }
     ],
     "features": [
@@ -249,8 +236,7 @@
     "screenshots": [
       {
         "src": "images/cards/tree-view.webp",
-        "caption": "Full disk tree view: every folder with its size, instantly.",
-        "layout": "full"
+        "caption": "Full disk tree view: every folder with its size, instantly."
       }
     ],
     "features": [
