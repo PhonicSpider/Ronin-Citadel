@@ -70,6 +70,7 @@
     "eyebrow": "System Health",
     "tagline": "Automatically diagnose system health and performance issues.",
     "icon": "🩺",
+    "iconImg": "images/apps/vitals-logo.png",
     "type": "app",
     "desc": "Automatically diagnose system health and performance issues. Provides actionable insights and recommendations to keep your system running optimally.",
     "platform": "Windows 10 / 11",

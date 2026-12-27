@@ -4,7 +4,7 @@
    each page with its title and text already in it (backend lib/toolPages.js),
    so edit the words there and nowhere else.
    Each entry: type 'app' (downloadable) or 'feature' (part of the portal);
-   img is an optional hero photo; screenshots are { src, caption, layout }
+   img is an optional hero photo; iconImg is a logo shown in place of the emoji; screenshots are { src, caption, layout }
    with layout 'full' or 'grid'; a feature may also have an img.               */
 
 // ── Resolve tool from URL ─────────────────────────────────────────────────────
@@ -94,7 +94,9 @@ function render() {
 
   document.getElementById('toolHeroInner').innerHTML = `
     <a href="/" class="tool-back">← Back to Ronin Citadel</a>
-    <div class="tool-hero-icon">${tool.icon}</div>
+    ${tool.iconImg
+      ? `<img class="tool-hero-logo" src="/${tool.iconImg}" alt="${tool.name} logo" width="72" height="72">`
+      : `<div class="tool-hero-icon">${tool.icon}</div>`}
     <div class="tool-eyebrow">${tool.eyebrow}</div>
     <h1 class="tool-name">${tool.name}</h1>
     <p class="tool-tagline">${tool.tagline}</p>

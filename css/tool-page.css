@@ -88,6 +88,12 @@
   margin-bottom: 20px;
 }
 
+.tool-hero-logo {
+  width: var(--tool-hero-icon-size);
+  height: var(--tool-hero-icon-size);
+  margin-bottom: 20px;
+}
+
 .tool-eyebrow {
   font-size: var(--font-xs);
   font-weight: 700;
