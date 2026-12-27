@@ -477,3 +477,64 @@ button.tile, .tile-add { font: inherit; text-align: left; }
   .dash-layout .dash-sidebar { background: var(--bg); }
   .console-output { height: 55vh; }
 }
+
+/* Settings file editor */
+.sf-dialog {
+  width: min(1000px, calc(100vw - 24px)); height: min(820px, calc(100dvh - 24px));
+  margin: auto; padding: var(--space-lg);
+  background: var(--bg-2); color: var(--text); border: 1px solid var(--border-2); border-radius: var(--radius-lg);
+  &[open] { display: flex; flex-direction: column; gap: var(--space-sm); }
+  &::backdrop { background: rgb(0 0 0 / 0.75); }
+  & h2 { margin: 0; font-size: var(--font-lg); }
+  & .modal-input { flex: none; }
+  & .btn:disabled { opacity: 0.4; cursor: default; }
+}
+.sf-notice:empty { display: none; }
+.sf-notice.is-error { color: var(--red-text); }
+.sf-text {
+  flex: 1; min-height: 120px; resize: none; padding: var(--space-sm);
+  background: var(--bg); color: var(--text); border: 1px solid var(--border-2); border-radius: var(--radius-lg);
+  font: var(--font-sm)/1.5 ui-monospace, Consolas, monospace; white-space: pre; overflow: auto;
+}
+
+/* Machines page */
+.machine-list { display: flex; flex-direction: column; gap: var(--space-md); }
+.machine-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);
+  & .machine-about { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+  & .machine-name { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--font-md); font-weight: 600; }
+}
+
+/* Add a server */
+.as-dialog { width: min(560px, calc(100vw - 24px)); height: fit-content; max-height: calc(100dvh - 24px); }
+.as-body, .as-fields, .as-question { display: flex; flex-direction: column; gap: var(--space-sm); }
+.as-body { min-height: 0; overflow-y: auto; }
+.as-field { display: flex; flex-direction: column; gap: var(--space-xs); }
+.as-check { display: flex; align-items: center; gap: var(--space-sm); cursor: pointer; }
+.as-progress { width: 100%; height: 12px; accent-color: var(--red-bright); }
+.as-dialog .btn:disabled { opacity: 0.4; }
+
+/* Console / Activity tabs on a server's page */
+.al-tabs { display: flex; gap: var(--space-xs); margin-right: auto; }
+.al-tabs[hidden], .al-view[hidden] { display: none; }
+.al-tab {
+  font: inherit; cursor: pointer; padding: 4px 12px; color: var(--text-muted);
+  background: none; border: 1px solid var(--border-2); border-radius: var(--radius);
+}
+.al-tab[aria-pressed="true"] { color: var(--text); background: var(--red); }
+.al-tabs:not([hidden]) ~ .sp-title { display: none; }
+#consolePanel.is-activity .console-output,
+#consolePanel.is-activity #consoleFilter,
+#consolePanel.is-activity #quickMenu,
+.page-wrap:has(#consolePanel.is-activity) #viewFoot { display: none; }
+.al-view { flex: 1; min-height: 0; max-height: 60dvh; overflow-y: auto; }
+.al-list { list-style: none; margin: 0; padding: 0; }
+.al-list li { display: grid; grid-template-columns: 11em 1fr; gap: 2px var(--space-sm); padding: 8px 0; border-bottom: 1px solid var(--border); }
+.al-list code { grid-column: 2; overflow-wrap: anywhere; color: var(--text-muted); }
+@media (min-width: 1100px) { .al-view { max-height: none; } }
+@media (max-width: 600px) { .al-list li { grid-template-columns: 1fr; } .al-list code { grid-column: 1; } }
+
+/* Backups and schedule */
+.as-body[hidden], .as-fields[hidden] { display: none; }
+.up-list { list-style: none; margin: 0; padding: 0; }
+.up-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 6px 0; border-bottom: 1px solid var(--border); }

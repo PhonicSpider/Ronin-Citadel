@@ -281,6 +281,7 @@
     orgSlug: () => ctx.orgSlug, orgId: () => ctx.orgId, orgs: () => ctx.orgs, machines: () => ctx.machines, machine: () => ctx.machine,
     setMachine, switchOrg, reloadMachines: loadMachines,
     defaultMachineSlug, setDefaultMachineSlug,
+    adminsCanEditConfig: () => Boolean(currentOrg()?.admins_can_edit_config),
   };
 
   // ── DOM wiring ─────────────────────────────────────────────────────────────────

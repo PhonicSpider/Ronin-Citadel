@@ -1,6 +1,7 @@
 // The dashboard: a sidebar (machines, then what the chosen machine has) and one page
 // beside it. Addresses:
 //   /{org}                                   the sign-in default machine
+//   /{org}/machines                          every machine: open, set up, remove
 //   /{org}/machines/{mach}                   Overview
 //   /{org}/machines/{mach}/servers           every server's console
 //   /{org}/machines/{mach}/servers/{id}      one game server
@@ -17,6 +18,11 @@
   const GATES = [
     { id: 'add-machine', minRole: 'owner' },
     { id: 'setup',       minRole: 'owner' },
+    { id: 'remove-machine', minRole: 'owner' },
+    { id: 'add-server', minRole: 'owner' },
+    { id: 'remove-server', minRole: 'owner' },
+    { id: 'upkeep', minRole: 'admin' },
+    { id: 'restore', minRole: 'owner' },
     { id: 'console',     minRole: 'admin' },
     { id: 'firewall',    minRole: 'admin' },
     { id: 'servers',     minRole: 'community_admin' },
@@ -311,7 +317,12 @@
     const stats = statsById();
     return el('div', 'ov-tiles',
       ...servers.map(server => serverTile(server, stats.get(server.rsm_id))),
-      el('div', 'card tile-add', 'Add servers in Ronin Server Manager'));
+      button(can('add-server') ? 'card tile-add' : 'card tile-add is-locked', '+ Add a server', addServer, 'add-server-tile'));
+  }
+
+  function addServer() {
+    if (!can('add-server')) return needs('add-server');
+    window.RC_addServer.open(machine());
   }
 
   function warningBar(warnings) {
@@ -379,7 +390,10 @@
     'server.command': 'sent a command to', 'server.backup': 'started a backup of',
     'server.kill': 'force killed', 'server.autorestart': 'changed auto-restart for',
     'firewall.add': 'added a firewall rule', 'firewall.remove': 'removed a firewall rule', 'firewall.toggle': 'changed a firewall rule',
-    'system.restart': 'restarted Server Manager', 'machine.registered': 'added this machine',
+    'system.restart': 'restarted Server Manager', 'config.saved': 'saved a settings file',
+    'server.install_started': 'started installing', 'server.uninstalled': 'removed', 'server.uninstall_failed': 'could not remove',
+    'schedule.saved': 'changed the schedule', 'server.update': 'started an update of',
+    'server.restore': 'restored a backup of', 'server.restore_failed': 'could not restore a backup of', 'machine.registered': 'added this machine',
     'machine.token_created': 'made a new agent token', 'machine.token_revoked': 'revoked an agent token',
   };
 
@@ -500,6 +514,22 @@
           `Auto-restart turned ${box.checked ? 'on' : 'off'} for ${server.name}.`);
       });
       parts.push(el('label', 'auto-restart', box, 'Restart if it crashes'));
+    }
+    if (server.rsm_id) {
+      // Owners, and admins when the owner allows it. The backend holds the same rule.
+      const allowed = role === 'owner' || (role === 'admin' && dash().adminsCanEditConfig());
+      parts.push(button(allowed ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Settings files', () => {
+        if (!allowed) return toast('Only the owner can edit settings files. The owner can allow admins on the Organization page.', 'error');
+        window.RC_settingsFiles.open(machine(), server);
+      }, `settings-${server.id}`));
+      parts.push(button(can('upkeep') ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Backups and schedule', () => {
+        if (!can('upkeep')) return needs('upkeep');
+        window.RC_upkeep.open(machine(), server, stateOf(server) === 'offline', can('restore'));
+      }, `upkeep-${server.id}`));
+      parts.push(button(can('remove-server') ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Remove server', () => {
+        if (!can('remove-server')) return needs('remove-server');
+        window.RC_removeServer.open(machine(), server, stateOf(server) === 'offline', () => go({ page: 'overview' }));
+      }, `remove-${server.id}`));
     }
     return el('div', 'card server-controls', ...parts);
   }
@@ -645,6 +675,10 @@
   let footFor = null;
   function drawFoot() {
     const server = route.page === 'server' ? currentServer() : null;
+    window.RC_activityLog.sync(server && {
+      machineId: machine().id, serverId: server.rsm_id, words: DID,
+      allowed: can('history'), deny: () => needs('history'),
+    });
     const wanted = server && window.RC_serverControls(server, role).includes('command') ? server.rsm_id : null;
     if (wanted === footFor) return;
     footFor = wanted;
@@ -666,6 +700,29 @@
     return [card('Status', ...facts), card('Restart', el('p', 'dim', 'Restarts Ronin Server Manager on this machine. The portal reconnects on its own.'), restart)];
   }
 
+  // ── Machines ──────────────────────────────────────────────────────────────
+  function machinesPage() {
+    const list = dash().machines();
+    const rows = list.map(m => {
+      const online = String(m.status || '').toLowerCase() === 'online';
+      const added = m.created_at
+        ? `added ${new Date(m.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}` : null;
+      const about = el('div', 'machine-about',
+        el('div', 'machine-name', dot(online ? 'online' : 'offline'), m.name),
+        el('div', 'dim', [online ? 'Online' : 'Offline', added, m.description].filter(Boolean).join(' · ')));
+      const owner = (id, className, label, run) => button(can(id) ? className : `${className} is-locked`, label,
+        () => (can(id) ? run() : needs(id)), `${id}-${m.id}`);
+      return el('div', 'card machine-row', about, el('div', 'btn-row',
+        button('btn btn-ghost', 'Open', () => selectMachine(m), `open-${m.id}`),
+        owner('setup', 'btn btn-ghost', 'Setup', () => window.RC_machineModals?.openTokens(m)),
+        owner('remove-machine', 'btn mm-danger-btn', 'Remove', () => window.RC_machineModals?.openRemove(m))));
+    });
+    return [el('div', 'machine-list', ...rows,
+      !list.length && note('This organization has no machines yet.'),
+      el('div', 'btn-row', button(can('add-machine') ? 'btn btn-primary' : 'btn btn-ghost is-locked', '+ Add machine',
+        () => (can('add-machine') ? window.RC_machineModals?.openAddMachine() : needs('add-machine')), 'machines-add')))];
+  }
+
   // ── Sidebar ───────────────────────────────────────────────────────────────
   function navButton(label, { active, gate, run, caret, lead, sub, key }) {
     const locked = gate && !can(gate);
@@ -685,12 +742,13 @@
   function drawSidebar() {
     const machines = dash().machines();
     const items = [el('div', 'sb-label', 'Machines'), ...machines.map(m => navButton(m.name, {
-      active: m.id === machine()?.id,
+      active: route.page !== 'machines' && m.id === machine()?.id,
       lead: [dot(String(m.status || '').toLowerCase() === 'online' ? 'online' : 'offline')],
       run: () => selectMachine(m),
       key: `machine-${m.id}`,
     }))];
     items.push(navButton('+ Add machine', { gate: 'add-machine', run: () => window.RC_machineModals?.openAddMachine() }));
+    items.push(navButton('Manage machines', { active: route.page === 'machines', run: () => go({ page: 'machines' }) }));
 
     if (machine()) {
       items.push(el('div', 'sb-label', 'This machine'));
@@ -704,6 +762,7 @@
           run: () => go({ page: 'server', serverId: server.id }),
           key: `server-${server.id}`,
         })));
+        items.push(navButton('+ Add server', { sub: true, gate: 'add-server', run: addServer }));
         items.push(navButton('All consoles', { sub: true, gate: 'console', active: route.page === 'consoles', run: () => go({ page: 'consoles' }) }));
       }
       items.push(navButton('Firewall', { gate: 'firewall', active: route.page === 'firewall', run: () => go({ page: 'firewall' }) }));
@@ -735,7 +794,8 @@
 
     drawSidebar();
     let content = [];
-    if (!machine()) {
+    if (route.page === 'machines') content = machinesPage();
+    else if (!machine()) {
       content = [note(dash().machines().length ? 'Pick a machine on the left.'
         : can('add-machine') ? 'No machines yet. Use “Add machine” on the left to connect your first one.'
         : 'This organization has no machines yet.')];
@@ -748,11 +808,12 @@
     drawQuickMenu();
 
     const server = route.page === 'server' ? currentServer() : null;
-    byId('pageTitle').textContent = !machine() ? 'Dashboard'
+    byId('pageTitle').textContent = route.page === 'machines' ? 'Machines'
+      : !machine() ? 'Dashboard'
       : route.page === 'overview' ? `${machine().name} overview`
       : route.page === 'server' ? server?.name ?? 'Server'
       : TITLES[route.page];
-    byId('pageCount').textContent = machine() && servers
+    byId('pageCount').textContent = route.page !== 'machines' && machine() && servers
       ? `${servers.filter(s => stateOf(s) === 'online').length} of ${servers.length} online` : '';
 
     const log = byId('view').querySelector('.log-box');
@@ -791,7 +852,8 @@
   // ── Moving around ─────────────────────────────────────────────────────────
   function pathFor(next) {
     const base = ['', dash().orgSlug() || 'dashboard'];
-    if (machine()) {
+    if (next.page === 'machines') base.push('machines');
+    else if (machine()) {
       base.push('machines', machine().slug);
       if (next.page === 'server') base.push('servers', next.serverId);
       else if (next.page === 'consoles') base.push('servers');
@@ -809,7 +871,8 @@
       ?? machines.find(m => String(m.status || '').toLowerCase() === 'online')
       ?? machines[0] ?? null;
     const next = { page: 'overview', serverId: null };
-    if (wanted && page === 'servers') Object.assign(next, id ? { page: 'server', serverId: id } : { page: 'consoles' });
+    if (section === 'machines' && !slug) next.page = 'machines';
+    else if (wanted && page === 'servers') Object.assign(next, id ? { page: 'server', serverId: id } : { page: 'consoles' });
     else if (wanted && (page === 'firewall' || page === 'system')) next.page = page;
     return { found, next };
   }

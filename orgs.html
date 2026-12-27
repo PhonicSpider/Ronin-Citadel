@@ -168,6 +168,7 @@
     .member-role-select { font: inherit; font-size: var(--font-xs); background: var(--bg-card); color: var(--text-dim);
       border: 1px solid var(--border-2); border-radius: var(--radius); padding: 2px 4px; cursor: pointer; }
   </style>
+  <link rel="stylesheet" href="/css/whats-new.css?v=20261227j">
 </head>
 <body>
 <div class="dash-layout">
@@ -474,6 +475,14 @@
         <div id="invitationList" style="margin-top:8px;">
           <div class="loading-text" style="font-size:var(--font-sm);">Loading…</div>
         </div>` : ''}
+
+        ${isOwner ? `
+        <div class="divider" style="margin-top:20px;"></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer;">
+          <input type="checkbox" id="adminsCanEdit" ${_selectedOrg.admins_can_edit_config ? 'checked' : ''}>
+          <span>Let admins edit game server settings files
+            <span style="display:block;color:var(--text-muted);font-size:var(--font-xs);">Off: only you can. Each PC also has its own switch in Server Manager.</span></span>
+        </label>` : ''}
 
         ${dangerZone}
       </div>`;
@@ -832,6 +841,23 @@
     changeRole(_selectedOrg.id, m.user_id, m.username, next);
   });
 
+  // Whether admins may edit settings files. The box goes back if the save fails.
+  document.addEventListener('change', async (e) => {
+    if (e.target.id !== 'adminsCanEdit' || !_selectedOrg) return;
+    const box = e.target;
+    const org = _selectedOrg;
+    box.disabled = true;
+    const res  = await RC.apiFetch(`/api/orgs/${org.id}/settings`, {
+      method: 'PATCH',
+      body: JSON.stringify({ adminsCanEditConfig: box.checked }),
+    });
+    const data = await res.json().catch(() => ({}));
+    box.disabled = false;
+    if (!res.ok) { box.checked = !box.checked; showPageAlert('error', data.error ?? 'Could not save that setting.'); return; }
+    org.admins_can_edit_config = data.adminsCanEditConfig;
+    showPageAlert('success', data.adminsCanEditConfig ? 'Admins can now edit settings files.' : 'Only you can edit settings files.');
+  });
+
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-act]');
     if (!btn || !_selectedOrg) return;
@@ -855,5 +881,6 @@
   });
 </script>
   <script src="/js/cookie-notice.js" defer></script>
+  <script src="/js/whats-new.js?v=20261227j"></script>
 </body>
 </html>

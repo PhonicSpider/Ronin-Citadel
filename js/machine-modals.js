@@ -1,14 +1,15 @@
-// machine-modals.js — Add Machine and Machine Setup dialogs for the dashboard.
+// machine-modals.js — Add Machine, Machine Setup and Remove Machine dialogs for the dashboard.
 //
 // Both are owner-only (the backend enforces it; the sidebar dims them below that
 // role). Adding a machine leads straight into its token dialog, since a machine
 // without a token cannot connect. Rows are built with textContent: machine and
 // token labels come from the database.
 //
-// Machine Setup holds everything the owner does once per machine: agent tokens, which
-// machine to land on after sign-in, and deleting the machine (type its name to confirm).
+// Machine Setup holds what the owner does once per machine: agent tokens and which
+// machine to land on after sign-in. Removing one is on the Machines page (type its
+// name to confirm).
 //
-// Public API: window.RC_machineModals = { openAddMachine(), openTokens(machine?) }.
+// Public API: window.RC_machineModals = { openAddMachine(), openTokens(machine?), openRemove(machine) }.
 
 (function () {
   'use strict';
@@ -86,8 +87,6 @@
     $('tokensMachineName').textContent = machine.name;
     $('tokenLabelInput').value = '';
     clearReveal();   // a token from an earlier open must not linger
-    $('deleteMachineInput').value = '';
-    $('deleteMachineBtn').disabled = true;
     clearError($('tokensError'));
     renderDefault();
     openModal('tokensModal');
@@ -224,7 +223,7 @@
     $('tokenReveal').hidden = true;
   }
 
-  // ── Sign-in default and delete ─────────────────────────────────────────────
+  // ── Sign-in default ─────────────────────────────────────────────
   function renderDefault() {
     const isDefault = dash().defaultMachineSlug() === _machine.slug;
     $('defaultMachineText').textContent = isDefault
@@ -247,8 +246,18 @@
     }
   }
 
+  // ── Removing a machine ─────────────────────────────────────────────────────
+  function openRemove(machine) {
+    _machine = { id: machine.id, slug: machine.slug, name: machine.name };
+    $('removeMachineName').textContent = machine.name;
+    $('deleteMachineInput').value = '';
+    $('deleteMachineBtn').disabled = true;
+    clearError($('removeMachineError'));
+    openModal('removeMachineModal');
+  }
+
   async function deleteMachine() {
-    const errEl = $('tokensError');
+    const errEl = $('removeMachineError');
     clearError(errEl);
     // The button is only enabled when the name matches, but check again: the DOM is editable.
     if ($('deleteMachineInput').value !== _machine.name) { showError(errEl, 'Type the machine name exactly to confirm.'); return; }
@@ -257,17 +266,17 @@
     try {
       const res  = await RC.apiFetch(`/api/machines/${encodeURIComponent(_machine.id)}`, { method: 'DELETE' });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) { showError(errEl, data.error || 'Could not delete the machine.'); btn.disabled = false; return; }
+      if (!res.ok) { showError(errEl, data.error || 'Could not remove the machine.'); btn.disabled = false; return; }
 
       const name = _machine.name;
-      closeTokens();
+      closeModal('removeMachineModal');
       if (dash().machine()?.id === _machine.id) dash().setMachine(null);
       if (dash().defaultMachineSlug() === _machine.slug) dash().setDefaultMachineSlug(null);
       await dash().reloadMachines();
-      toast(`${name} deleted.`, 'success');
+      toast(`${name} removed.`, 'success');
       window.RC_view?.refresh();
     } catch (err) {
-      showError(errEl, err.message || 'Could not delete the machine.');
+      showError(errEl, err.message || 'Could not remove the machine.');
       btn.disabled = false;
     }
   }
@@ -289,6 +298,7 @@
   $('tokensClose')?.addEventListener('click', closeTokens);
   $('defaultMachineBtn')?.addEventListener('click', makeDefault);
   $('deleteMachineBtn')?.addEventListener('click', deleteMachine);
+  $('removeMachineCancel')?.addEventListener('click', () => closeModal('removeMachineModal'));
   $('deleteMachineInput')?.addEventListener('input', () => {
     $('deleteMachineBtn').disabled = !_machine || $('deleteMachineInput').value !== _machine.name;
   });
@@ -297,5 +307,5 @@
   $('addMachineModal')?.addEventListener('click', function (e) { if (e.target === this) closeModal('addMachineModal'); });
   $('tokensModal')?.addEventListener('click', function (e) { if (e.target === this) closeTokens(); });
 
-  window.RC_machineModals = { openAddMachine, openTokens };
+  window.RC_machineModals = { openAddMachine, openTokens, openRemove };
 }());

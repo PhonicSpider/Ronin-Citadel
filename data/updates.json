@@ -1,0 +1,53 @@
+{
+  "updates": [
+    {
+      "id": "backups-schedule",
+      "date": "2026-12-27",
+      "type": "feature",
+      "title": "Backups, schedule and game updates",
+      "text": "Set automatic backups and daily restarts, update a game, and (owners) restore a backup from a server's page."
+    },
+    {
+      "id": "activity-log",
+      "date": "2026-12-27",
+      "type": "feature",
+      "title": "Activity log on each server",
+      "text": "A new tab beside the console shows who did what to the server, and what Server Manager did by itself."
+    },
+    {
+      "id": "add-server",
+      "date": "2026-12-27",
+      "type": "feature",
+      "title": "Add and remove game servers from the portal",
+      "text": "Owners can install a new game server on their PC, and remove one, with or without its files. Turn it on in Server Manager first; it is off by default."
+    },
+    {
+      "id": "settings-files",
+      "date": "2026-12-27",
+      "type": "feature",
+      "title": "Edit server settings files",
+      "text": "Owners can edit a game server's settings files from its page, and can allow admins too. Turn it on in Server Manager first; it is off by default."
+    },
+    {
+      "id": "machines-page",
+      "date": "2026-12-27",
+      "type": "feature",
+      "title": "A page for your machines",
+      "text": "Machines now has its own page, where owners can also remove a machine."
+    },
+    {
+      "id": "tool-page-text",
+      "date": "2026-12-27",
+      "type": "design",
+      "title": "Easier to read app pages",
+      "text": "Larger text on the app pages, and pictures open at full size."
+    },
+    {
+      "id": "server-page",
+      "date": "2026-12-26",
+      "type": "design",
+      "title": "A new dashboard and server page",
+      "text": "A sidebar of machines and their pages, with server controls, details and quick actions."
+    }
+  ]
+}

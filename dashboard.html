@@ -522,7 +522,8 @@
     .log-warn  { color: #ffaa00; }
     .log-info  { color: #aaffaa; }
   </style>
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261226e">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261227j">
+  <link rel="stylesheet" href="/css/whats-new.css?v=20261227j">
 </head>
 <body>
   <svg class="web-bg" id="webSvg" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
@@ -680,14 +681,21 @@
           <button class="btn btn-ghost" id="defaultMachineBtn">Make default</button>
         </div>
       </div>
+    </div>
+  </div>
 
-      <div class="mm-section mm-danger">
-        <div class="modal-label">Delete this machine</div>
-        <div class="mm-empty">Removes the machine, its tokens and its game servers from the portal and disconnects its RSM. This cannot be undone. Type the machine name to confirm.</div>
-        <div class="mm-setting-row">
-          <input class="modal-input" type="text" id="deleteMachineInput" autocomplete="off" spellcheck="false" aria-label="Type the machine name to confirm deletion">
-          <button class="btn mm-danger-btn" id="deleteMachineBtn" disabled>Delete</button>
-        </div>
+  <!-- ── Remove Machine Modal (owner) ── -->
+  <div class="modal-overlay" id="removeMachineModal">
+    <div class="modal-card">
+      <div class="modal-title">Remove <span id="removeMachineName"></span>?</div>
+      <div class="modal-sub">This cuts that PC off from the portal: its Server Manager is disconnected, and the machine, its tokens and its game servers leave this organization. Nothing on the PC itself is deleted. This cannot be undone. Type the machine name to confirm.</div>
+      <div class="modal-error" id="removeMachineError"></div>
+      <div class="modal-field">
+        <input class="modal-input" type="text" id="deleteMachineInput" autocomplete="off" spellcheck="false" aria-label="Type the machine name to confirm removal">
+      </div>
+      <div class="modal-actions">
+        <button class="btn mm-danger-btn" id="deleteMachineBtn" disabled>Remove machine</button>
+        <button class="btn btn-ghost" id="removeMachineCancel">Cancel</button>
       </div>
     </div>
   </div>
@@ -695,16 +703,22 @@
   <!-- ── Toasts ── -->
   <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="/js/router.js?v=20261226e"></script>
-  <script src="/js/api.js?v=20261226e"></script>
-  <script src="/js/shell.js?v=20261226e"></script>
+  <script src="/js/router.js?v=20261227j"></script>
+  <script src="/js/api.js?v=20261227j"></script>
+  <script src="/js/shell.js?v=20261227j"></script>
   <!-- console.js, game-servers.js and dashboard-view.js define what dashboard.js
        starts once initShell resolves. -->
-  <script src="/js/console.js?v=20261226e"></script>
-  <script src="/js/game-servers.js?v=20261226e"></script>
-  <script src="/js/machine-modals.js?v=20261226e"></script>
-  <script src="/js/dashboard-view.js?v=20261226e"></script>
-  <script src="/js/dashboard.js?v=20261226e"></script>
+  <script src="/js/console.js?v=20261227j"></script>
+  <script src="/js/game-servers.js?v=20261227j"></script>
+  <script src="/js/machine-modals.js?v=20261227j"></script>
+  <script src="/js/dashboard-view.js?v=20261227j"></script>
+  <script src="/js/settings-files.js?v=20261227j"></script>
+  <script src="/js/add-server.js?v=20261227j"></script>
+  <script src="/js/remove-server.js?v=20261227j"></script>
+  <script src="/js/activity-log.js?v=20261227j"></script>
+  <script src="/js/upkeep.js?v=20261227j"></script>
+  <script src="/js/dashboard.js?v=20261227j"></script>
+  <script src="/js/whats-new.js?v=20261227j"></script>
   <script src="/js/cookie-notice.js" defer></script>
 </body>
 </html>
