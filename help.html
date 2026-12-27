@@ -39,7 +39,7 @@
 <details open><summary>Getting started</summary><ul><li><a href="/get-started">Set up Ronin Citadel</a></li><li><a href="#getting-started" data-topic="getting-started">Install Server Manager</a></li></ul></details>
 <details open><summary>Citadel on the web</summary><ul><li><a href="#portal" data-topic="portal">Connect and control from anywhere</a></li></ul></details>
 <details open><summary>Looking after servers</summary><ul><li><a href="#upkeep" data-topic="upkeep">Backups, updates and schedules</a></li><li><a href="#troubleshooting" data-topic="troubleshooting">Troubleshooting</a></li></ul></details>
-<details><summary>Game guides</summary><ul><li><a href="#games" data-topic="games">All games</a></li><li><a href="#7-days-to-die" data-topic="7-days-to-die">7 Days to Die</a></li><li><a href="#abiotic-factor" data-topic="abiotic-factor">Abiotic Factor</a></li><li><a href="#ark-survival" data-topic="ark-survival">ARK: Survival Evolved</a></li><li><a href="#ark-survival-ascended" data-topic="ark-survival-ascended">ARK: Survival Ascended</a></li><li><a href="#conan-exiles" data-topic="conan-exiles">Conan Exiles</a></li><li><a href="#core-keeper" data-topic="core-keeper">Core Keeper</a></li><li><a href="#counter-strike-2" data-topic="counter-strike-2">Counter-Strike 2</a></li><li><a href="#dont-starve-together" data-topic="dont-starve-together">Don&#x27;t Starve Together</a></li><li><a href="#enshrouded" data-topic="enshrouded">Enshrouded</a></li><li><a href="#garrys-mod" data-topic="garrys-mod">Garry&#x27;s Mod</a></li><li><a href="#left-4-dead-2" data-topic="left-4-dead-2">Left 4 Dead 2</a></li><li><a href="#minecraft" data-topic="minecraft">Minecraft (Java Edition)</a></li><li><a href="#palworld" data-topic="palworld">Palworld</a></li><li><a href="#project-zomboid" data-topic="project-zomboid">Project Zomboid</a></li><li><a href="#rust" data-topic="rust">Rust</a></li><li><a href="#satisfactory" data-topic="satisfactory">Satisfactory</a></li><li><a href="#sons-of-the-forest" data-topic="sons-of-the-forest">Sons of the Forest</a></li><li><a href="#soulmask" data-topic="soulmask">Soulmask</a></li><li><a href="#space-engineers" data-topic="space-engineers">Space Engineers</a></li><li><a href="#team-fortress-2" data-topic="team-fortress-2">Team Fortress 2</a></li><li><a href="#terraria" data-topic="terraria">Terraria</a></li><li><a href="#unturned" data-topic="unturned">Unturned</a></li><li><a href="#v-rising" data-topic="v-rising">V Rising</a></li><li><a href="#valheim" data-topic="valheim">Valheim</a></li></ul></details>
+<details><summary>Game guides</summary><ul><li><a href="#games" data-topic="games">All games</a></li><li><a href="#7-days-to-die" data-topic="7-days-to-die">7 Days to Die</a></li><li><a href="#abiotic-factor" data-topic="abiotic-factor">Abiotic Factor</a></li><li><a href="#ark-survival" data-topic="ark-survival">ARK: Survival Evolved</a></li><li><a href="#ark-survival-ascended" data-topic="ark-survival-ascended">ARK: Survival Ascended</a></li><li><a href="#arma-reforger" data-topic="arma-reforger">Arma Reforger</a></li><li><a href="#conan-exiles" data-topic="conan-exiles">Conan Exiles</a></li><li><a href="#core-keeper" data-topic="core-keeper">Core Keeper</a></li><li><a href="#counter-strike-2" data-topic="counter-strike-2">Counter-Strike 2</a></li><li><a href="#dont-starve-together" data-topic="dont-starve-together">Don&#x27;t Starve Together</a></li><li><a href="#enshrouded" data-topic="enshrouded">Enshrouded</a></li><li><a href="#garrys-mod" data-topic="garrys-mod">Garry&#x27;s Mod</a></li><li><a href="#icarus" data-topic="icarus">Icarus</a></li><li><a href="#left-4-dead-2" data-topic="left-4-dead-2">Left 4 Dead 2</a></li><li><a href="#minecraft" data-topic="minecraft">Minecraft (Java Edition)</a></li><li><a href="#palworld" data-topic="palworld">Palworld</a></li><li><a href="#project-zomboid" data-topic="project-zomboid">Project Zomboid</a></li><li><a href="#rust" data-topic="rust">Rust</a></li><li><a href="#satisfactory" data-topic="satisfactory">Satisfactory</a></li><li><a href="#sons-of-the-forest" data-topic="sons-of-the-forest">Sons of the Forest</a></li><li><a href="#soulmask" data-topic="soulmask">Soulmask</a></li><li><a href="#space-engineers" data-topic="space-engineers">Space Engineers</a></li><li><a href="#squad" data-topic="squad">Squad</a></li><li><a href="#team-fortress-2" data-topic="team-fortress-2">Team Fortress 2</a></li><li><a href="#terraria" data-topic="terraria">Terraria</a></li><li><a href="#tmodloader" data-topic="tmodloader">tModLoader</a></li><li><a href="#unturned" data-topic="unturned">Unturned</a></li><li><a href="#v-rising" data-topic="v-rising">V Rising</a></li><li><a href="#valheim" data-topic="valheim">Valheim</a></li></ul></details>
         </nav>
       </details>
     </aside>
@@ -172,6 +172,7 @@
 </tbody>
 </table></div>
 <p>The gear next to a server in the list lets you <strong>Edit Launch Settings</strong>, <strong>Open Server Folder</strong> or <strong>Delete Server</strong>. Deleting removes it from RSM's list; the files stay on your disk.</p>
+<p>In Launch Settings, the port and password are what RSM uses to send commands, so they have to match the game's own settings. A warning appears there when a port does not match, or when another server uses the same one. Program files and start-up options are under <strong>Advanced</strong>.</p>
 <h2 id="getting-started--letting-friends-connect">Letting friends connect</h2>
 <p>Two doors are usually in the way.</p>
 <ol>
@@ -265,8 +266,34 @@
 <li><strong>Firewall:</strong> view and change the Windows Firewall rules RSM looks after.</li>
 </ul>
 <p>On a phone, a server page splits into <strong>Stats</strong> and <strong>Details</strong> tabs.</p>
+<p>A command with a blank in it, such as <code>kick &lt;player&gt;</code>, has to be filled in before it is sent.</p>
 <p>Passwords that RSM knows are hidden from console text before it leaves your PC.</p>
 <p>An older Server Manager does not send everything, so some figures show a dash and some controls are hidden.</p>
+<h2 id="portal--extra-switches-on-your-pc">Extra switches on your PC</h2>
+<p>These are off until you tick them in <strong>App Settings</strong> under <strong>Ronin Citadel Portal</strong>. They need a Server Manager newer than 1.11.0.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Tick</th>
+<th style="text-align: left;">What the portal can then do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Allow settings editing from Citadel</strong></td>
+<td style="text-align: left;">View and change a server's settings files. Passwords are hidden, and a backup is made before every save</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Allow adding and removing servers from Citadel</strong></td>
+<td style="text-align: left;">Install a new server, and remove a stopped one</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Allow restore, updates and schedules from Citadel</strong></td>
+<td style="text-align: left;">Change backup and restart times, restore a backup to a stopped server, and update a game</td>
+</tr>
+</tbody>
+</table></div>
+<p>Removing a server keeps its files. Choosing to uninstall it as well deletes the folder, and only if Server Manager downloaded it after this version, no other server uses it, and its world could be backed up first. Mods and other extra files in that folder are not in the backup.</p>
 <h2 id="portal--who-can-do-what">Who can do what</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -371,7 +398,7 @@
 <details class="question">
 <summary>Two servers get in each other's way</summary>
 <p>Every server needs its own folder and its own ports. Some games share default ports, for example Space Engineers and Sons of the Forest both use <code>27016</code>.</p>
-<p><strong>Commands go to the wrong server, or one server has no player count:</strong> two servers have the same RCON or API port. Only one of them can answer on it. Change one in the game's settings and in <strong>Edit Launch Settings</strong>, then restart that server.</p>
+<p><strong>Commands go to the wrong server, or one server has no player count:</strong> two servers have the same RCON or API port. Only one of them can answer on it. Change one in the game's settings and in <strong>Edit Launch Settings</strong>, then restart that server. Launch Settings warns you about this.</p>
 </details>
 <details class="question">
 <summary>A server is running but RSM shows it as Offline</summary>
@@ -427,6 +454,11 @@
 <td style="text-align: left;">Tested</td>
 </tr>
 <tr>
+<td style="text-align: left;"><a href="#arma-reforger">Arma Reforger</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
 <td style="text-align: left;"><a href="#conan-exiles">Conan Exiles</a></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Tested</td>
@@ -453,6 +485,11 @@
 </tr>
 <tr>
 <td style="text-align: left;"><a href="#garrys-mod">Garry's Mod</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#icarus">Icarus</a></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Tested</td>
 </tr>
@@ -502,6 +539,11 @@
 <td style="text-align: left;">Tested</td>
 </tr>
 <tr>
+<td style="text-align: left;"><a href="#squad">Squad</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
+</tr>
+<tr>
 <td style="text-align: left;"><a href="#team-fortress-2">Team Fortress 2</a></td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Known problem</td>
@@ -510,6 +552,11 @@
 <td style="text-align: left;"><a href="#terraria">Terraria</a></td>
 <td style="text-align: left;">No, you download it</td>
 <td style="text-align: left;">Not tested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#tmodloader">tModLoader</a></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Tested</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="#unturned">Unturned</a></td>
@@ -529,7 +576,7 @@
 </tbody>
 </table></div>
 <p>"Tested" means the server was started through RSM and the things its page describes were tried. Joining with a player, kicking and banning have not been tested for any game.</p>
-<p><img src="/images/help/app-game-grid.webp" alt="The list of games in RSM" width="420" height="661" loading="lazy"></p>
+<p><img src="/images/help/app-game-grid.webp" alt="The list of games in RSM" width="420" height="734" loading="lazy"></p>
 <h2 id="games--words-you-will-see">Words you will see</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -571,8 +618,14 @@
 </table></div>
 <h2 id="games--a-game-that-is-not-listed">A game that is not listed</h2>
 <p>Choose <strong>Add Existing Files</strong>, then <strong>Custom / Other</strong>, and fill in the program, its folder and any arguments. RSM can start, stop and watch it, but game-specific buttons and player counts are not available. You can also ask for it in <a href="https://github.com/PhonicSpider/Ronin-Server-Manager/issues" rel="noopener" target="_blank">GitHub Issues</a> or add it yourself, see <a href="https://phonicspider.github.io/Ronin-Server-Manager/contributing/new-game/" rel="noopener" target="_blank">Adding a Game</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Every game listed here, with its artwork, logos and other assets, belongs to the company that made or published it. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by those companies.</p>
+</div>
 </article>
 <article class="help-topic" id="7-days-to-die">
+<p><img src="/images/help/games-sevenDaysLogo.webp" alt="7 Days to Die logo" width="96" height="96" loading="lazy"></p>
 <h1 id="7-days-to-die--7-days-to-die">7 Days to Die</h1>
 <p><img src="/images/help/banners-7-days-to-die.webp" alt="7 Days to Die" width="1200" height="675" loading="lazy"></p>
 <p><small>Image from The Fun Pimps's press kit.</small></p>
@@ -686,8 +739,14 @@
 <p>Epic's online service refused this computer. Open <code>platform.cfg</code> next to the server program and change <code>crossplatform=EOS</code> to <code>crossplatform=</code>. Epic and console players cannot join while it is off, and a game update may undo the change.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>7 Days to Die and its artwork, logos and other assets belong to The Fun Pimps. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="abiotic-factor">
+<p><img src="/images/help/games-abioticLogo.webp" alt="Abiotic Factor logo" width="96" height="96" loading="lazy"></p>
 <h1 id="abiotic-factor--abiotic-factor">Abiotic Factor</h1>
 <p>This page takes you from nothing to a running Abiotic Factor server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -779,8 +838,14 @@
 <p>Check the password in the game matches the one after <code>-AdminPassword=</code>.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Abiotic Factor and its artwork, logos and other assets belong to Deep Field Games and Playstack. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="ark-survival">
+<p><img src="/images/help/games-arksLogo.webp" alt="ARK: Survival Evolved logo" width="96" height="96" loading="lazy"></p>
 <h1 id="ark-survival--ark-survival-evolved">ARK: Survival Evolved</h1>
 <p>This page takes you from nothing to a running ARK server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -892,8 +957,14 @@
 <p>Keep <code>-forcelogflush</code> in the arguments, and point the log box at the file <code>ShooterGame.log</code>, not at the folder.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>ARK: Survival Evolved and its artwork, logos and other assets belong to Studio Wildcard, Snail Games and their development partners. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="ark-survival-ascended">
+<p><img src="/images/help/games-arkAscendedLogo.webp" alt="ARK: Survival Ascended logo" width="96" height="96" loading="lazy"></p>
 <h1 id="ark-survival-ascended--ark-survival-ascended">ARK: Survival Ascended</h1>
 <p>This page takes you from nothing to a running ARK: Survival Ascended server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -1005,8 +1076,109 @@
 <p>Keep <code>-forcelogflush</code> in the arguments, and point the log box at the file <code>ShooterGame.log</code>, not at the folder.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>ARK: Survival Ascended and its artwork, logos and other assets belong to Studio Wildcard, Snail Games and their development partners. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
+</article>
+<article class="help-topic" id="arma-reforger">
+<p><img src="/images/help/games-reforgerLogo.webp" alt="Arma Reforger logo" width="96" height="96" loading="lazy"></p>
+<h1 id="arma-reforger--arma-reforger">Arma Reforger</h1>
+<p>This page takes you from nothing to a running Arma Reforger server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: download, setup, start and safe shutdown with a save. Joining from the game, the join password and mods have not been tried.</p>
+</div>
+<h2 id="arma-reforger--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Arma Reforger</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players search for</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (1 to 128, starts at 32)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Scenario</td>
+<td style="text-align: left;">Which map and game mode to run</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-arma-reforger.webp" alt="The setup form for Arma Reforger" width="420" height="407" loading="lazy"></p>
+<p>RSM downloads the server (about 12 GB, free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. </p>
+<h2 id="arma-reforger--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="arma-reforger--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">2001</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">17777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="arma-reforger--using-your-server">Using your server</h2>
+<h3 id="arma-reforger--admin">Admin</h3>
+<p>There are no RSM buttons for this game. In the game chat, type <code>#login</code> followed by the admin password shown on your server's card in RSM.</p>
+<h3 id="arma-reforger--settings-and-mods">Settings and mods</h3>
+<p>All settings are in <code>server.json</code> in the server folder. RSM keeps anything you add there, such as a <code>mods</code> list, when you go through setup again.</p>
+<h3 id="arma-reforger--player-count">Player count</h3>
+<p>RSM cannot show a player count for this game.</p>
+<h2 id="arma-reforger--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The server closes straight after starting</summary>
+<p>A mistake in <code>server.json</code>, such as a stray comma, stops it. The console names the problem. RSM keeps a copy of the old file (ending in <code>.bak-</code> and a date) whenever it changes it.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Arma Reforger and its artwork, logos and other assets belong to Bohemia Interactive. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="conan-exiles">
+<p><img src="/images/help/games-conanLogo.webp" alt="Conan Exiles logo" width="96" height="96" loading="lazy"></p>
 <h1 id="conan-exiles--conan-exiles">Conan Exiles</h1>
 <p>This page takes you from nothing to a running Conan Exiles server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -1113,8 +1285,14 @@
 <p>Check <code>RconEnabled=1</code> is in <code>Game.ini</code>, the password matches, and you restarted the server after adding it.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Conan Exiles and its artwork, logos and other assets belong to Funcom and Inflexion Games. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="core-keeper">
+<p><img src="/images/help/games-coreKeeperLogo.webp" alt="Core Keeper logo" width="96" height="96" loading="lazy"></p>
 <h1 id="core-keeper--core-keeper">Core Keeper</h1>
 <p><img src="/images/help/banners-core-keeper.webp" alt="Core Keeper" width="1200" height="550" loading="lazy"></p>
 <p><small>Image from Fireshine Games's press kit.</small></p>
@@ -1204,8 +1382,14 @@
 <p>Friends can use the Game ID shown in the console instead. It needs no router changes.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Core Keeper and its artwork, logos and other assets belong to Pugstorm and Fireshine Games. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="counter-strike-2">
+<p><img src="/images/help/games-cs2Logo.webp" alt="Counter-Strike 2 logo" width="96" height="96" loading="lazy"></p>
 <h1 id="counter-strike-2--counter-strike-2">Counter-Strike 2</h1>
 <p>This page takes you from nothing to a running Counter-Strike 2 server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -1308,8 +1492,14 @@
 <p>A public server needs a Steam token (the box on the setup form) and the router port opened.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Counter-Strike 2 and its artwork, logos and other assets belong to Valve. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="dont-starve-together">
+<p><img src="/images/help/games-dstLogo.webp" alt="Dont Starve Together logo" width="96" height="96" loading="lazy"></p>
 <h1 id="dont-starve-together--dont-starve-together">Don't Starve Together</h1>
 <p><img src="/images/help/banners-dont-starve-together.webp" alt="Don't Starve Together" width="1200" height="675" loading="lazy"></p>
 <p><small>Image from Klei's press kit.</small></p>
@@ -1406,8 +1596,14 @@
 <p>Get a Klei token and put it in <code>saves\\Cluster_1\\cluster_token.txt</code>, then set <code>offline_cluster</code> and <code>lan_only_cluster</code> to <code>false</code> in <code>cluster.ini</code>.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Don't Starve Together and its artwork, logos and other assets belong to Klei Entertainment. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="enshrouded">
+<p><img src="/images/help/games-enshroudedLogo.webp" alt="Enshrouded logo" width="96" height="96" loading="lazy"></p>
 <h1 id="enshrouded--enshrouded">Enshrouded</h1>
 <p><img src="/images/help/banners-enshrouded.webp" alt="Enshrouded" width="1200" height="675" loading="lazy"></p>
 <p><small>Image from Keen Games's press kit.</small></p>
@@ -1495,8 +1691,14 @@
 <p>Only port <code>15637</code> is needed. Older guides that mention <code>15636</code> are out of date.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Enshrouded and its artwork, logos and other assets belong to Keen Games. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="garrys-mod">
+<p><img src="/images/help/games-gmodLogo.webp" alt="Garrys Mod logo" width="96" height="96" loading="lazy"></p>
 <h1 id="garrys-mod--garrys-mod">Garry's Mod</h1>
 <p>This page takes you from nothing to a running Garry's Mod server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -1599,8 +1801,105 @@
 <p>A public server needs a Steam token (the box on the setup form) and the router port opened.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Garry's Mod and its artwork, logos and other assets belong to Facepunch Studios and Valve. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
+</article>
+<article class="help-topic" id="icarus">
+<p><img src="/images/help/games-icarusLogo.webp" alt="Icarus logo" width="96" height="96" loading="lazy"></p>
+<h1 id="icarus--icarus">Icarus</h1>
+<p>This page takes you from nothing to a running Icarus server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: download, setup, start and safe shutdown. Joining from the game, and the join password, have not been tried.</p>
+</div>
+<h2 id="icarus--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Icarus</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players search for</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (1 to 8)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-icarus.webp" alt="The setup form for Icarus" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (about 10 GB, free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. </p>
+<h2 id="icarus--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="icarus--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">17777</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27015</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="icarus--using-your-server">Using your server</h2>
+<h3 id="icarus--admin-commands">Admin commands</h3>
+<p>Icarus has no server console. Type admin commands in the game's own chat, starting with <code>/AdminLogin</code> and the admin password shown on your server's card in RSM.</p>
+<h3 id="icarus--where-your-progress-is">Where your progress is</h3>
+<p>Everything is kept in the <code>data</code> folder inside the server folder, so it is part of your RSM backups. The first player on the server picks or starts a prospect (a mission). The server opens the last one again the next time it starts.</p>
+<h3 id="icarus--an-empty-server-stays-up">An empty server stays up</h3>
+<p>Icarus normally closes itself after five minutes with nobody on it. RSM turns that off.</p>
+<h2 id="icarus--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>You already had an Icarus server</summary>
+<p>It most likely saves under <code>%localappdata%\Icarus</code>, shared by every server on the PC. RSM does not move saves. Add it with <strong>Add Existing Files</strong> and use the full settings screen.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Icarus and its artwork, logos and other assets belong to RocketWerkz. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="left-4-dead-2">
+<p><img src="/images/help/games-l4d2Logo.webp" alt="Left 4 Dead 2 logo" width="96" height="96" loading="lazy"></p>
 <h1 id="left-4-dead-2--left-4-dead-2">Left 4 Dead 2</h1>
 <p>This page takes you from nothing to a running Left 4 Dead 2 server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -1680,8 +1979,14 @@
 <p>Keep <code>-usercon</code> and <code>-ip 0.0.0.0</code> in the arguments, and the RCON password in <code>left4dead2\\cfg\\server.cfg</code>.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Left 4 Dead 2 and its artwork, logos and other assets belong to Valve. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="minecraft">
+<p><img src="/images/help/games-mcLogo.webp" alt="Minecraft logo" width="96" height="96" loading="lazy"></p>
 <h1 id="minecraft--minecraft-java-edition">Minecraft (Java Edition)</h1>
 <p>This page takes you from nothing to a running Minecraft server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition warning">
@@ -1777,8 +2082,15 @@
 <p>Raise the number in <code>-Xmx</code> and <code>-Xms</code>, but leave at least 2 GB for Windows.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Minecraft and its artwork, logos and other assets belong to Mojang Studios and Microsoft. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+<p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+</div>
 </article>
 <article class="help-topic" id="palworld">
+<p><img src="/images/help/games-palworldLogo.webp" alt="Palworld logo" width="96" height="96" loading="lazy"></p>
 <h1 id="palworld--palworld">Palworld</h1>
 <p>This page takes you from nothing to a running Palworld server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -1881,8 +2193,14 @@
 <p><code>RESTAPIEnabled</code> must be <code>True</code>, the password must match, and the server must have been restarted.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Palworld and its artwork, logos and other assets belong to Pocketpair. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="project-zomboid">
+<p><img src="/images/help/games-pzLogo.webp" alt="Project Zomboid logo" width="96" height="96" loading="lazy"></p>
 <h1 id="project-zomboid--project-zomboid">Project Zomboid</h1>
 <p>This page takes you from nothing to a running Project Zomboid server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -2028,8 +2346,14 @@
 <p>The port and password in RSM must match <code>pzserver.ini</code>, and the server must have been restarted since you set them.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Project Zomboid and its artwork, logos and other assets belong to The Indie Stone. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="rust">
+<p><img src="/images/help/games-rustLogo.webp" alt="Rust logo" width="96" height="96" loading="lazy"></p>
 <h1 id="rust--rust">Rust</h1>
 <p>This page takes you from nothing to a running Rust server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -2124,8 +2448,14 @@
 <p>Wait until the server has finished loading. If you changed the settings by hand, <code>+rcon.web 1</code> must stay in the arguments and the RCON password must match.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Rust and its artwork, logos and other assets belong to Facepunch Studios. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="satisfactory">
+<p><img src="/images/help/games-satisfactoryLogo.webp" alt="Satisfactory logo" width="96" height="96" loading="lazy"></p>
 <h1 id="satisfactory--satisfactory">Satisfactory</h1>
 <p>This page takes you from nothing to a running Satisfactory server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -2250,8 +2580,14 @@
 <p>It is only a launcher and cannot be shut down safely.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Satisfactory and its artwork, logos and other assets belong to Coffee Stain Studios and Coffee Stain Publishing. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="sons-of-the-forest">
+<p><img src="/images/help/games-sotfLogo.webp" alt="Sons of the Forest logo" width="96" height="96" loading="lazy"></p>
 <h1 id="sons-of-the-forest--sons-of-the-forest">Sons of the Forest</h1>
 <p>This page takes you from nothing to a running Sons of the Forest server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -2395,8 +2731,14 @@
 <p>Another server is using one of the ports. Space Engineers uses <code>27016</code> too: change <code>-queryport</code>.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Sons of the Forest and its artwork, logos and other assets belong to Endnight Games and Newnight. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="soulmask">
+<p><img src="/images/help/games-soulmaskLogo.webp" alt="Soulmask logo" width="96" height="96" loading="lazy"></p>
 <h1 id="soulmask--soulmask">Soulmask</h1>
 <p>This page takes you from nothing to a running Soulmask server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -2497,8 +2839,14 @@
 <p>On the test computer one first start stopped partway and never became ready. Click <strong>Shutdown</strong>, then <strong>Launch Server</strong> again. The second start worked.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Soulmask and its artwork, logos and other assets belong to CampFire Studio and Qooland Games. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="space-engineers">
+<p><img src="/images/help/games-seLogo.webp" alt="Space Engineers logo" width="96" height="96" loading="lazy"></p>
 <h1 id="space-engineers--space-engineers">Space Engineers</h1>
 <p>This page takes you from nothing to a running Space Engineers server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -2709,8 +3057,135 @@
 <p>Both use the same Remote API port (the tool suggests <code>8080</code> every time). Give the second one <code>8081</code> in the game's settings tool and in <strong>Edit Launch Settings</strong> in RSM, then restart it.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Space Engineers and its artwork, logos and other assets belong to Keen Software House. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
+</article>
+<article class="help-topic" id="squad">
+<p><img src="/images/help/games-squadLogo.webp" alt="Squad logo" width="96" height="96" loading="lazy"></p>
+<h1 id="squad--squad">Squad</h1>
+<p>This page takes you from nothing to a running Squad server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: download, setup, start, the player list, the password setting and safe shutdown. Joining from the game has not been tried.</p>
+</div>
+<h2 id="squad--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>Squad</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Server name</td>
+<td style="text-align: left;">The name players search for</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 80)</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-squad.webp" alt="The setup form for Squad" width="420" height="348" loading="lazy"></p>
+<p>RSM downloads the server (about 15 GB, free, no sign-in needed), writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up.</p>
+<h2 id="squad--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="squad--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7787</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Query port</td>
+<td style="text-align: left;">27165</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Beacon port</td>
+<td style="text-align: left;">15000</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Admin console (RCON)</td>
+<td style="text-align: left;">21114</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">No, keep it closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="squad--using-your-server">Using your server</h2>
+<h3 id="squad--commands">Commands</h3>
+<p>Type in the box under the Live Console, or use the button. RSM sends them over the server's admin console and shows the player count.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ListPlayers</code></td>
+<td style="text-align: left;">Lists who is on</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AdminBroadcast Hello</code></td>
+<td style="text-align: left;">Sends a message to everyone</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="squad--licensed-servers">Licensed servers</h3>
+<p>Offworld does not allow a join password on a <a href="https://joinsquad.com/server-licensing-and-administration-policies" rel="noopener" target="_blank">licensed server</a>. Leave the box empty if you have a licence.</p>
+<h3 id="squad--running-two-servers">Running two servers</h3>
+<p>RSM gives the second one its own ports. A full Squad server uses a lot of memory and processor, so check your PC can carry both.</p>
+<h2 id="squad--if-something-goes-wrong">If something goes wrong</h2>
+<details class="question">
+<summary>The player count stays at --</summary>
+<p>The password in <code>Rcon.cfg</code> has to match the one in the server's Launch Settings.</p>
+</details>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Squad and its artwork, logos and other assets belong to Offworld. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="team-fortress-2">
+<p><img src="/images/help/games-tf2Logo.webp" alt="Team Fortress 2 logo" width="96" height="96" loading="lazy"></p>
 <h1 id="team-fortress-2--team-fortress-2">Team Fortress 2</h1>
 <p>This page takes you from nothing to a running Team Fortress 2 server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition warning">
@@ -2821,8 +3296,14 @@
 <p>A public server needs a Steam token (the box on the setup form) and the router port opened.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Team Fortress 2 and its artwork, logos and other assets belong to Valve. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="terraria">
+<p><img src="/images/help/games-trLogo.webp" alt="Terraria logo" width="96" height="96" loading="lazy"></p>
 <h1 id="terraria--terraria">Terraria</h1>
 <p>This page takes you from nothing to a running Terraria server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition warning">
@@ -2911,8 +3392,130 @@
 <p>XNA 4.0 is missing. Install it from the link under <strong>Set it up</strong>.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Terraria and its artwork, logos and other assets belong to Re-Logic. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
+</article>
+<article class="help-topic" id="tmodloader">
+<p><img src="/images/help/games-tmodloaderLogo.webp" alt="tModLoader logo" width="96" height="96" loading="lazy"></p>
+<h1 id="tmodloader--tmodloader">tModLoader</h1>
+<p>This page takes you from nothing to a running tModLoader server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
+<div class="admonition success">
+<p class="admonition-title">Tested</p>
+<p>Tested on a real server: download, setup, start, console commands and safe shutdown with a save. Joining from the game and running mods have not been tried.</p>
+</div>
+<h2 id="tmodloader--set-it-up">Set it up</h2>
+<ol>
+<li>Click <strong>+ Add New Server</strong> at the bottom left.</li>
+<li>Choose <strong>Install New Server</strong>, then click <strong>tModLoader</strong>.</li>
+<li>
+<p>Fill in the few boxes below, or leave them as they are.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Box</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">World name</td>
+<td style="text-align: left;">The name of the new world</td>
+</tr>
+<tr>
+<td style="text-align: left;">Join password</td>
+<td style="text-align: left;">What friends type to join. Leave it empty for no password</td>
+</tr>
+<tr>
+<td style="text-align: left;">Max players</td>
+<td style="text-align: left;">How many can play at once (starts at 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">World size</td>
+<td style="text-align: left;">Small, medium or large</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Click <strong>Create server</strong>.</p>
+</li>
+</ol>
+<p><img src="/images/help/app-quick-tmodloader.webp" alt="The setup form for tModLoader" width="420" height="407" loading="lazy"></p>
+<p>RSM downloads tModLoader from its makers' own release page on GitHub (about 60 MB, no Steam account needed) and checks it arrived unaltered. It then writes its settings, picks ports that nothing else on your computer is using, opens Windows Firewall (when RSM runs as Administrator) and starts it. <strong>Ready to play</strong> appears when the server is up. The first start takes about a minute longer, because tModLoader fetches the Microsoft .NET files it needs.</p>
+<h2 id="tmodloader--start-and-stop-it">Start and stop it</h2>
+<p>Click your server in the list on the left. <strong>Launch Server</strong> starts it and <strong>Shutdown</strong> stops it. The dot next to the name is green while it runs, and the <strong>Live Console</strong> shows what it is saying.</p>
+<h2 id="tmodloader--if-friends-outside-your-home-cannot-join">If friends outside your home cannot join</h2>
+<p>Friends on your home network only need the Windows Firewall to be open. Friends elsewhere also need your router to forward the game ports to this computer. The Ready to play screen lists the numbers for your server. See <a href="#getting-started--letting-friends-connect">Letting friends connect</a>.</p>
+<p>These are the usual ports. A second server gets different ones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Forward on router?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game port</td>
+<td style="text-align: left;">7777</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tmodloader--using-your-server">Using your server</h2>
+<h3 id="tmodloader--adding-mods">Adding mods</h3>
+<ol>
+<li>In tModLoader on your own computer, turn on the mods you want.</li>
+<li>Stop the server.</li>
+<li>Copy the <code>.tmod</code> files and <code>enabled.json</code> into the server folder, under <code>tml-save\Mods</code>.</li>
+<li>Start the server.</li>
+</ol>
+<p>Everyone who joins needs the same mods.</p>
+<h3 id="tmodloader--commands">Commands</h3>
+<p>Type in the box under the Live Console, or use the buttons.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>playing</code></td>
+<td style="text-align: left;">Lists who is on</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>modlist</code></td>
+<td style="text-align: left;">Lists the mods that are running</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>say Hello</code></td>
+<td style="text-align: left;">Sends a message to everyone</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>save</code></td>
+<td style="text-align: left;">Saves the world</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tmodloader--updating">Updating</h3>
+<p>The <strong>Update</strong> button on the <strong>Upkeep</strong> tab fetches the newest tModLoader. A backup is made first. Mods made for an older version may need updating too.</p>
+<p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>tModLoader and its artwork belong to the tModLoader team. Terraria and its artwork belong to Re-Logic. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="unturned">
+<p><img src="/images/help/games-unturnedLogo.webp" alt="Unturned logo" width="96" height="96" loading="lazy"></p>
 <h1 id="unturned--unturned">Unturned</h1>
 <p><img src="/images/help/banners-unturned.webp" alt="Unturned" width="1200" height="675" loading="lazy"></p>
 <p><small>Image from Smartly Dressed Games' press kit.</small></p>
@@ -3002,8 +3605,14 @@
 <p>Listing needs a free Steam login token, which RSM does not set up yet. Friends can join by address, or with the server code shown in the console.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Unturned and its artwork, logos and other assets belong to Smartly Dressed Games. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="v-rising">
+<p><img src="/images/help/games-vRisingLogo.webp" alt="V Rising logo" width="96" height="96" loading="lazy"></p>
 <h1 id="v-rising--v-rising">V Rising</h1>
 <p>This page takes you from nothing to a running V Rising server. You do not need to have used Ronin Server Manager (RSM) before. If you have not installed it yet, do <a href="#getting-started">Getting Started</a> first.</p>
 <div class="admonition success">
@@ -3105,8 +3714,14 @@
 <p>Keep <code>-rconEnabled true</code> in the arguments, and check the password matches.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>V Rising and its artwork, logos and other assets belong to Stunlock Studios. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
 <article class="help-topic" id="valheim">
+<p><img src="/images/help/games-valheimLogo.webp" alt="Valheim logo" width="96" height="96" loading="lazy"></p>
 <h1 id="valheim--valheim">Valheim</h1>
 <p><img src="/images/help/banners-valheim.webp" alt="Valheim" width="1200" height="674" loading="lazy"></p>
 <p><small>Image from Iron Gate's press kit.</small></p>
@@ -3193,6 +3808,11 @@
 <p>If you changed the arguments by hand, keep <code>-logFile</code> (capital F) in them.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">Game artwork and trademarks</p>
+<p>Valheim and its artwork, logos and other assets belong to Iron Gate and Coffee Stain Publishing. Ronin Server Manager does not own any of them, and is not made, endorsed or sponsored by their owners. Names and trademarks belong to their owners.</p>
+</div>
 </article>
     </main>
   </div>

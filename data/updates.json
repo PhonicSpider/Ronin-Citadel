@@ -1,6 +1,20 @@
 {
   "updates": [
     {
+      "id": "dock-panels",
+      "date": "2026-12-27",
+      "type": "design",
+      "title": "Arrange a server's page your way",
+      "text": "On a wide screen, drag the panels to move or group them, drag the borders to resize, and use Reset layout to start over."
+    },
+    {
+      "id": "players",
+      "date": "2026-12-27",
+      "type": "feature",
+      "title": "See who is on a server",
+      "text": "A server's page lists who is playing. Admins and owners can open a player to see their details and act on them. Needs Server Manager 1.12 (now in beta)."
+    },
+    {
       "id": "quick-actions-values",
       "date": "2026-12-27",
       "type": "feature",

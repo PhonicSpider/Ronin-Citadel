@@ -31,9 +31,16 @@ SLUGS = {file: slug for _, topics in GROUPS for slug, file, _ in topics}
 
 
 def picture(source):
-    """Copies one screenshot as WebP and returns its address and size."""
+    """Copies one picture (screenshots as WebP, SVG as it is) and returns its address and size."""
     path = DOCS / source
-    name = '-'.join(Path(source).with_suffix('').parts[-2:]) + '.webp'
+    stem = '-'.join(Path(source).with_suffix('').parts[-2:])
+    if path.suffix.lower() == '.svg':
+        # Pillow cannot open SVG. Its shape comes from the viewBox.
+        shutil.copyfile(path, IMAGES / f'{stem}.svg')
+        box = re.search(r'viewBox="([^"]+)"', path.read_text(encoding='utf-8'))
+        size = tuple(round(float(n)) for n in box.group(1).replace(',', ' ').split()[2:]) if box else (96, 96)
+        return f'/images/help/{stem}.svg', size
+    name = stem + '.webp'
     with Image.open(path) as image:
         image.save(IMAGES / name, 'WEBP', quality=82)
         return f'/images/help/{name}', image.size

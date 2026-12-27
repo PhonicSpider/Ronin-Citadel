@@ -32,6 +32,8 @@
     { id: 'backup',      minRole: 'admin' },
     { id: 'history',     minRole: 'admin' },
     { id: 'quick-actions', minRole: 'admin' },
+    { id: 'players', minRole: 'community_admin' },
+    { id: 'player-actions', minRole: 'admin' },
     { id: 'force-kill',  minRole: 'admin' },
     { id: 'auto-restart', minRole: 'admin' },
   ];
@@ -258,16 +260,20 @@
   }
 
   // ── Overview ──────────────────────────────────────────────────────────────
-  function gauge(title, percent, className, detail) {
+  function gaugePicture(title, percent, className, reading) {
     const value = Math.max(0, Math.min(100, Math.round(percent) || 0));
     const picture = svg('svg', { viewBox: '0 0 200 110', class: `gauge ${className}`, role: 'img', 'aria-label': `${title} ${value}%` });
     const arc = { d: 'M20 100 A80 80 0 0 1 180 100', pathLength: '100' };
     picture.append(svg('path', { ...arc, class: 'gauge-track' }));
     if (value > 0) picture.append(svg('path', { ...arc, class: 'gauge-fill', 'stroke-dasharray': `${value} 100` }));
     const text = svg('text', { x: '100', y: '96', 'text-anchor': 'middle', class: 'gauge-text' });
-    text.textContent = `${value}%`;
+    text.textContent = reading ?? `${value}%`;
     picture.append(text);
-    return card(title, picture, detail ? el('div', 'dim center', detail) : null);
+    return picture;
+  }
+
+  function gauge(title, percent, className, detail) {
+    return card(title, gaugePicture(title, percent, className), detail ? el('div', 'dim center', detail) : null);
   }
 
   function networkCard() {
@@ -389,6 +395,7 @@
     'server.start': 'started', 'server.stop': 'stopped', 'server.restart': 'restarted',
     'server.command': 'sent a command to', 'server.backup': 'started a backup of',
     'server.kill': 'force killed', 'server.autorestart': 'changed auto-restart for',
+    'server.player_action': 'used a player action on',
     'firewall.add': 'added a firewall rule', 'firewall.remove': 'removed a firewall rule', 'firewall.toggle': 'changed a firewall rule',
     'system.restart': 'restarted Server Manager', 'config.saved': 'saved a settings file',
     'server.install_started': 'started installing', 'server.uninstalled': 'removed', 'server.uninstall_failed': 'could not remove',
@@ -455,6 +462,10 @@
   function serverPage() {
     const server = currentServer();
     if (!server) return [note(serversError ?? (servers ? 'That server is not on this machine.' : 'Loading…'), Boolean(serversError))];
+    return Object.values(serverParts(server)).filter(Boolean);
+  }
+
+  function serverParts(server) {
     const found = (overview?.servers ?? []).find(s => s.id === server.rsm_id);
     const state = stateOf(server);
 
@@ -465,11 +476,27 @@
     }
     if (found) buttons.append(...[backupButton(server)].filter(Boolean));
 
+    return {
+      figures: figuresCard(found, state, server.game || 'unknown game'),
+      controls: controlsCard(server, found, buttons),
+      details: found && detailsCard(server, found, state),
+      issues: issuesCard(server),
+    };
+  }
+
+  // On a wide window the server page is panels the user arranges (dock.js). Which
+  // ones there are depends only on the role, so a saved layout stays valid.
+  function dockPanels() {
+    if (route.page !== 'server' || !machine() || !currentServer()) return null;
+    const node = (id) => byId(id);
     return [
-      figuresCard(found, state, server.game || 'unknown game'),
-      controlsCard(server, found, buttons),
-      found && detailsCard(server, found, state),
-      issuesCard(server),
+      { id: 'figures', title: 'Status' },
+      { id: 'controls', title: 'Controls' },
+      can('console') && { id: 'console', title: 'Console', nodes: [node('consolePanel'), node('viewFoot')] },
+      can('players') && { id: 'players', title: 'Players', nodes: [node('playersPanel')] },
+      can('quick-actions') && { id: 'quick', title: 'Quick actions', nodes: [node('quickPanel')] },
+      { id: 'details', title: 'Details' },
+      { id: 'issues', title: 'Errors and warnings' },
     ].filter(Boolean);
   }
 
@@ -477,14 +504,19 @@
   function figuresCard(found, state, game) {
     const running = state === 'online';
     const figure = (value, label) => el('div', 'figure', el('b', '', value), el('small', '', label));
+    const total = overview?.ram?.totalMB;
+    const dial = (label, ...args) => el('div', 'server-gauge', gaugePicture(label, ...args), el('small', '', label));
+    const gauges = found && el('div', 'server-gauges',
+      dial('CPU', running ? found.cpu : 0, 'gauge-cpu', running ? undefined : '–'),
+      dial('RAM', running && total ? ((found.ramMB || 0) / total) * 100 : 0, 'gauge-ram',
+        running ? `${((found.ramMB || 0) / 1024).toFixed(1)} GB` : '–'));
     const figures = found && el('div', 'figures',
-      figure(running ? `${Math.round(found.cpu) || 0}%` : '–', 'CPU'),
-      figure(running ? `${((found.ramMB || 0) / 1024).toFixed(1)} GB` : '–', 'RAM'),
       figure(running && found.players !== null && found.players !== undefined ? String(found.players) : '–', 'players'),
       figure(running && Number.isFinite(found.upSeconds) ? uptime(found.upSeconds) : '–', 'online for'));
     return el('div', 'card server-figures', ...[
       el('div', 'title-row', el('div', 'server-state', dot(state), STATUS[state]), el('div', 'dim', game)),
       found && phoneTabs(),
+      gauges,
       figures,
     ].filter(Boolean));
   }
@@ -591,34 +623,22 @@
     return el('div', 'card server-details', el('div', 'card-title', 'Details'), el('div', 'detail-grid', ...sections));
   }
 
-  // ── Quick actions menu ────────────────────────────────────────────────────
-  // At the top of the console, so the page looks the same however many a game
+  // ── Quick actions ────────────────────────────────────────────────────
+  // Their own panel beside the console, which scrolls however many a game
   // has. Every game lists them in the same order: save, players, its own, then
   // the destructive ones.
-  const quickMenu = byId('quickMenu');
+  const quickPanel = byId('quickPanel');
   const rankOf = ({ label, command, confirm, danger }) => confirm || danger || DESTRUCTIVE.test(`${label} ${command}`) ? 3
     : /^save/i.test(label) ? 0 : /^list players/i.test(label) ? 1 : 2;
 
-  // Seen before a button's own handler redraws it away, so a first click on a
-  // destructive action does not count as a click outside.
-  document.addEventListener('click', (event) => {
-    if (quickMenu.open && !quickMenu.contains(event.target)) quickMenu.open = false;
-  }, true);
-  quickMenu.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !quickMenu.open) return;
-    quickMenu.open = false;
-    quickMenu.querySelector('summary').focus();
-  });
-
-  let menuFor = null;
   function drawQuickMenu() {
     const server = route.page === 'server' ? currentServer() : null;
     const found = server && (overview?.servers ?? []).find(s => s.id === server.rsm_id);
     const actions = [...(found?.quickActions ?? [])].sort((a, b) => rankOf(a) - rankOf(b));
-    if (menuFor !== (server?.id ?? null)) quickMenu.open = false;
-    menuFor = server?.id ?? null;
-    quickMenu.hidden = !actions.length;
-    if (!actions.length) return byId('quickList').replaceChildren();
+    // A docked panel stays put, and says so when the game has none.
+    const docked = quickPanel.closest('.dk-host');
+    quickPanel.hidden = !can('quick-actions') || (!actions.length && !docked);
+    if (!actions.length) return byId('quickList').replaceChildren(...(docked ? [el('div', 'dim', 'No quick actions right now.')] : []));
 
     const ready = stateOf(server) === 'online';
     // Server Manager marks a command that needs a value with `input`: blanks at
@@ -626,7 +646,6 @@
     const needsValue = ({ command, input }) => Boolean(input) || /<\w+>/.test(command);
     const run = async ({ label, command, input }) => {
       if (!can('quick-actions')) return needs('quick-actions');
-      quickMenu.open = false;
       if (needsValue({ command, input })) {
         const box = byId('viewFoot').querySelector('.command-form input');
         if (!box) return;
@@ -682,6 +701,15 @@
       }
     });
     return form;
+  }
+
+  // The player list and its window keep their own state outside the redraws.
+  function drawPlayers() {
+    const server = route.page === 'server' ? currentServer() : null;
+    window.RC_players.sync(server?.rsm_id && can('players') ? {
+      key: `${machine().id}:${server.rsm_id}`, serverId: server.rsm_id, online: stateOf(server) === 'online',
+      relay, canOpen: can('player-actions'), deny: () => needs('player-actions'),
+    } : null);
   }
 
   let footFor = null;
@@ -801,7 +829,7 @@
     // A redraw replaces the buttons; put the keyboard back where it was.
     const focused = document.activeElement?.dataset?.key;
     const logBox = byId('view').querySelector('.log-box');
-    const scrolled = ['.ov-backups', '.ov-history', '.issue-list'].map(name => [name, byId('view').querySelector(name)?.scrollTop ?? 0]);
+    const scrolled = ['.ov-backups', '.ov-history', '.issue-list'].map(name => [name, document.querySelector(name)?.scrollTop ?? 0]);
     const logAt = logBox && logBox.scrollHeight - logBox.scrollTop > logBox.clientHeight + 24 ? logBox.scrollTop : null;
 
     drawSidebar();
@@ -814,10 +842,19 @@
     } else if (route.page === 'overview') content = overviewPage();
     else if (route.page === 'server') content = serverPage();
     else if (route.page === 'system') content = systemPage();
+    const hosts = window.RC_dock?.show(dockPanels());
+    if (hosts) {
+      const parts = serverParts(currentServer());
+      for (const id of ['figures', 'controls', 'details', 'issues']) {
+        hosts[id].replaceChildren(parts[id] || el('p', 'dim', id === 'details' ? 'Waiting for Server Manager…' : 'None right now.'));
+      }
+      content = [];
+    }
     byId('view').replaceChildren(...content.filter(Boolean));
     byId('view').dataset.tab = phoneTab;
     drawFoot();
     drawQuickMenu();
+    drawPlayers();
 
     const server = route.page === 'server' ? currentServer() : null;
     byId('pageTitle').textContent = route.page === 'machines' ? 'Machines'
@@ -830,9 +867,11 @@
 
     const log = byId('view').querySelector('.log-box');
     if (log) log.scrollTop = logAt ?? log.scrollHeight;
-    for (const [name, top] of scrolled) { const node = byId('view').querySelector(name); if (node) node.scrollTop = top; }
+    for (const [name, top] of scrolled) { const node = document.querySelector(name); if (node) node.scrollTop = top; }
     if (focused) document.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   }
+
+  window.RC_dock?.onWidthChange(() => draw());
 
   // New error or warning lines show on the server page without waiting for the
   // next refresh; a burst of them redraws once.
