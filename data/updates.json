@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "quick-actions-values",
+      "date": "2026-12-27",
+      "type": "feature",
+      "title": "Quick actions that need a name or value",
+      "text": "A command that needs a player name or a value now goes to the command box for you to fill in, and a long list of commands scrolls."
+    },
+    {
       "id": "backups-schedule",
       "date": "2026-12-27",
       "type": "feature",

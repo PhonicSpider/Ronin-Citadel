@@ -596,7 +596,7 @@
   // has. Every game lists them in the same order: save, players, its own, then
   // the destructive ones.
   const quickMenu = byId('quickMenu');
-  const rankOf = ({ label, command }) => DESTRUCTIVE.test(`${label} ${command}`) ? 3
+  const rankOf = ({ label, command, confirm, danger }) => confirm || danger || DESTRUCTIVE.test(`${label} ${command}`) ? 3
     : /^save/i.test(label) ? 0 : /^list players/i.test(label) ? 1 : 2;
 
   // Seen before a button's own handler redraws it away, so a first click on a
@@ -621,9 +621,21 @@
     if (!actions.length) return byId('quickList').replaceChildren();
 
     const ready = stateOf(server) === 'online';
-    const run = async ({ label, command }) => {
+    // Server Manager marks a command that needs a value with `input`: blanks at
+    // the end are cut off, one in the middle stays as <blank>.
+    const needsValue = ({ command, input }) => Boolean(input) || /<\w+>/.test(command);
+    const run = async ({ label, command, input }) => {
       if (!can('quick-actions')) return needs('quick-actions');
       quickMenu.open = false;
+      if (needsValue({ command, input })) {
+        const box = byId('viewFoot').querySelector('.command-form input');
+        if (!box) return;
+        const blank = /<\w+>/.exec(command);
+        box.value = blank ? command : `${command} `;
+        box.focus();
+        if (blank) box.setSelectionRange(blank.index, blank.index + blank[0].length);
+        return toast(blank ? 'Fill in the parts between < and >, then press Send.' : `Type the ${input}, then press Send.`, 'success');
+      }
       try {
         await relay({ action: 'command', gameServer: server.rsm_id, command });
         toast(`${label} sent. The answer shows in the console.`, 'success');
@@ -633,9 +645,9 @@
     };
     const items = actions.map((action, i) => {
       const danger = rankOf(action) === 3;
-      const label = action.label === 'Save' ? 'Save World' : action.label;
+      const label = action.label === 'Save' ? 'Save World' : needsValue(action) ? `${action.label}…` : action.label;
       const style = ['qa-item', danger && 'qa-danger', !can('quick-actions') && 'is-locked'].filter(Boolean).join(' ');
-      const node = danger
+      const node = danger && !needsValue(action)   // filling the box sends nothing yet
         ? confirmButton(style, label, `quick-${server.id}-${i}`, () => run({ ...action, label }))
         : button(style, label, () => run({ ...action, label }), `quick-${server.id}-${i}`);
       node.disabled = !ready;
