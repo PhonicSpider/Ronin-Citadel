@@ -463,6 +463,7 @@
   </footer>
 
   <script src="/js/api.js"></script>
+  <script src="/js/signed-in.js"></script>
   <script>
     // ── Query param: show success banner if coming from register ────────────
     const params = new URLSearchParams(window.location.search);
@@ -617,6 +618,15 @@
     // they create an account first.
     const returnTo = new URLSearchParams(window.location.search).get('redirect');
     if (returnTo) document.getElementById('registerLink').href = '/register?redirect=' + encodeURIComponent(returnTo);
+
+    // Already signed in (another page sent them here): go straight on.
+    RC_signedIn.forward({
+      RC,
+      redirect: new URLSearchParams(window.location.search).get('redirect'),
+      safeRedirect,
+      landing: getLandingUrl,
+      go: to => window.location.replace(to),
+    });
 
     // Allow Enter key on step 1 fields
     ['identifier', 'password'].forEach(id => {
