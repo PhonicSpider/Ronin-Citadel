@@ -33,6 +33,7 @@
     <a class="home-link" href="#servers">Game servers</a>
     <a class="home-link" href="#pc">Your PC</a>
     <a class="home-link" href="#more">More tools</a>
+    <a class="home-link" href="#updates" id="updatesLink" hidden>What’s new</a>
     <a class="home-link" href="#developer">About me</a>
     <a class="btn btn-ghost" href="/login" data-auth="out">Sign In</a>
     <a class="btn btn-primary" href="/register" data-auth="out">Sign Up</a>
@@ -133,6 +134,18 @@ Checking startup programs... done</pre></div>
       </div>
     </section>
 
+    <section class="changes" id="updates" hidden>
+      <div class="wrap">
+        <h2>What’s new</h2>
+        <p class="sub">Recent changes to Ronin Citadel.</p>
+        <ul class="change-list" id="changesLatest"></ul>
+        <details class="change-more" id="changesMore" hidden>
+          <summary>Show earlier changes</summary>
+          <ul class="change-list" id="changesEarlier"></ul>
+        </details>
+      </div>
+    </section>
+
     <section class="band" id="developer">
       <div class="wrap dev">
         <img class="face reveal" src="/images/home/phonicspider.webp" alt="Cartoon portrait of PhonicSpider in a brown hat and red jacket, with a robot spider" loading="lazy">
@@ -179,6 +192,7 @@ Checking startup programs... done</pre></div>
   <script src="/js/apps.js"></script>
   <script src="/js/landing.js"></script>
   <script src="/js/about.js"></script>
+  <script src="/js/recent-changes.js"></script>
   <script src="/js/cookie-notice.js" defer></script>
 </body>
 </html>

@@ -12,42 +12,42 @@
       "date": "2026-12-27",
       "type": "feature",
       "title": "See who is on a server",
-      "text": "A server's page lists who is playing. Admins and owners can open a player to see their details and act on them. Needs Server Manager 1.12 (now in beta)."
+      "text": "A server's page lists who is playing. Admins and owners can open a player to see their details and act on them. Needs Server Manager 1.12 beta."
     },
     {
       "id": "quick-actions-values",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Quick actions that need a name or value",
-      "text": "A command that needs a player name or a value now goes to the command box for you to fill in, and a long list of commands scrolls."
+      "text": "A command that needs a player name or a value now goes to the command box for you to fill in, and a long list of commands scrolls. Needs Server Manager 1.12 beta."
     },
     {
       "id": "backups-schedule",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Backups, schedule and game updates",
-      "text": "Set automatic backups and daily restarts, update a game, and (owners) restore a backup from a server's page."
+      "text": "Set automatic backups and daily restarts, update a game, and (owners) restore a backup from a server's page. Needs Server Manager 1.12 beta."
     },
     {
       "id": "activity-log",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Activity log on each server",
-      "text": "A new tab beside the console shows who did what to the server, and what Server Manager did by itself."
+      "text": "A new tab beside the console shows who did what to the server, and what Server Manager did by itself. The Server Manager entries need Server Manager 1.12 beta."
     },
     {
       "id": "add-server",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Add and remove game servers from the portal",
-      "text": "Owners can install a new game server on their PC, and remove one, with or without its files. Turn it on in Server Manager first; it is off by default."
+      "text": "Owners can install a new game server on their PC, and remove one, with or without its files. Turn it on in Server Manager first; it is off by default. Needs Server Manager 1.12 beta."
     },
     {
       "id": "settings-files",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Edit server settings files",
-      "text": "Owners can edit a game server's settings files from its page, and can allow admins too. Turn it on in Server Manager first; it is off by default."
+      "text": "Owners can edit a game server's settings files from its page, and can allow admins too. Turn it on in Server Manager first; it is off by default. Needs Server Manager 1.12 beta."
     },
     {
       "id": "machines-page",
