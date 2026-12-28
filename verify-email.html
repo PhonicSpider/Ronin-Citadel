@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080808">
+  <title>Ronin Citadel — Confirm Email</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .auth-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl) var(--space-md);
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(139,21,0,0.07) 0%, transparent 70%),
+        var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--red-bright);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl) var(--space-xl);
+    }
+
+    .auth-card-header { text-align: center; margin-bottom: var(--space-xl); }
+    .auth-card-title  { font-size: var(--font-xl); font-weight: 700; color: var(--text); margin-bottom: var(--space-xs); }
+    .auth-card-sub    { font-size: var(--font-sm); color: var(--text-dim); line-height: 1.5; }
+
+    .auth-form { display: flex; flex-direction: column; gap: var(--space-md); }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-label {
+      font-size: var(--font-xs); font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--text-dim);
+    }
+
+    .form-input {
+      width: 100%; padding: 9px 12px; background: var(--bg-3);
+      border: 1px solid var(--border-2); border-radius: var(--radius-md);
+      font-size: var(--font-base); color: var(--text); font-family: inherit;
+      outline: none; transition: border-color var(--t-base), box-shadow var(--t-base);
+    }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input:focus { border-color: var(--red); box-shadow: 0 0 0 2px rgba(139, 21, 0, 0.2); }
+    .form-input.error { border-color: var(--red-bright); box-shadow: 0 0 0 2px rgba(204, 34, 0, 0.2); }
+
+    .form-error { font-size: var(--font-xs); color: var(--red-text); display: none; }
+    .form-error.visible { display: block; }
+
+    .auth-banner { padding: 10px 14px; border-radius: var(--radius-md); font-size: var(--font-sm); display: none; }
+    .auth-banner.error   { display: flex; background: rgba(139,21,0,0.15); border: 1px solid var(--red); color: #ff6655; gap: 8px; align-items: flex-start; }
+    .auth-banner.success { display: flex; background: rgba(0, 170, 68, 0.12); border: 1px solid #00aa44; color: #44dd88; gap: 8px; align-items: flex-start; }
+
+    .btn-auth {
+      width: 100%; padding: 10px; background: var(--red); border: 1px solid var(--red);
+      border-radius: var(--radius-md); color: var(--text); font-size: var(--font-base);
+      font-weight: 700; letter-spacing: 0.06em; cursor: pointer;
+      transition: background var(--t-base), box-shadow var(--t-base); font-family: inherit;
+    }
+    .btn-auth:hover { background: var(--red-bright); box-shadow: 0 0 16px var(--red-glow); }
+    .btn-auth:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .auth-footer { text-align: center; margin-top: var(--space-md); font-size: var(--font-sm); color: var(--text-dim); }
+    .auth-footer a { color: var(--cyan); text-decoration: none; font-weight: 600; transition: color var(--t-base); }
+    .auth-footer a:hover { color: #fff; }
+
+    .page-footer { padding: var(--space-md); text-align: center; font-size: var(--font-xs); color: var(--text-muted); border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <div class="top-accent-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
+    </a>
+    <div class="nav-center">
+      <span class="nav-title">Ronin Empire</span>
+    </div>
+    <div class="nav-actions">
+      <a href="/login" class="btn btn-ghost">Sign In</a>
+    </div>
+  </nav>
+
+  <div class="auth-body">
+    <div class="auth-card">
+
+      <div class="auth-card-header">
+        <div class="auth-card-title" role="heading" aria-level="1">Confirm your email</div>
+        <div class="auth-card-sub">One click confirms that this address is yours.</div>
+      </div>
+
+      <div class="auth-banner" id="successBanner" role="status">
+        <span>✓</span>
+        <span id="successText"></span>
+      </div>
+
+      <div class="auth-banner" id="errorBanner" role="alert">
+        <span>⚠</span>
+        <span id="errorText"></span>
+      </div>
+
+      <div class="auth-form" id="formWrap">
+        <button class="btn-auth" id="confirmBtn" type="button">Confirm my email</button>
+      </div>
+
+      <div class="auth-footer">
+        <a href="/dashboard">Continue to your portal</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    Ronin Citadel · Ronin Empire &nbsp;·&nbsp; Self-hosted portal &nbsp;·&nbsp; <a href="/terms">Terms</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/cookies">Cookies</a> &nbsp;·&nbsp; <button type="button" class="footer-link" data-cookie-settings>Cookie settings</button>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const token = new URLSearchParams(window.location.search).get('token');
+    // Keep the one-time token out of the address bar and history.
+    if (token) history.replaceState(null, '', window.location.pathname);
+
+    const button = document.getElementById('confirmBtn');
+    function show(kind, text) {
+      document.getElementById(kind + 'Text').textContent = text;
+      document.getElementById('errorBanner').classList.remove('error');
+      document.getElementById(kind + 'Banner').classList.add(kind);
+    }
+    if (!token) {
+      document.getElementById('formWrap').style.display = 'none';
+      show('error', 'This link is missing its code. Open the link from your email again.');
+    }
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        const res = await fetch(`${RC.API_BASE}/api/auth/verify-email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { show('error', data.error ?? 'This link is invalid or has expired.'); button.disabled = false; return; }
+        document.getElementById('formWrap').style.display = 'none';
+        show('success', data.message);
+      } catch {
+        show('error', 'Could not reach the server. Try again in a moment.');
+        button.disabled = false;
+      }
+    });
+  </script>
+
+  <script src="/js/cookie-notice.js" defer></script>
+</body>
+</html>

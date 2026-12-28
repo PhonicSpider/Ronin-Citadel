@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "email-confirmation",
+      "date": "2026-12-28",
+      "type": "feature",
+      "title": "New accounts confirm their email",
+      "text": "Signing up now sends a link to confirm your email address. It is needed before you can create an organization or accept an invitation. Accounts made before today are already confirmed."
+    },
+    {
       "id": "free-panels",
       "date": "2026-12-28",
       "type": "design",

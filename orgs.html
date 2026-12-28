@@ -326,6 +326,7 @@
 <script src="/js/router.js"></script>
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/verify-notice.js"></script>
 <script>
   // ── Slug helper ────────────────────────────────────────────────────────────
   function toSlug(name) {
@@ -577,6 +578,8 @@
 
     btn.disabled    = false;
     btn.textContent = 'Create';
+
+    if (data.code === 'email_unverified') { RC_verify.show(alertEl, data.error); return; }
 
     if (!res.ok) {
       alertEl.textContent   = data.error ?? 'Failed to create organization.';

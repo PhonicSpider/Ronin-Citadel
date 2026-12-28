@@ -308,6 +308,7 @@
   </footer>
 
   <script src="/js/api.js"></script>
+  <script src="/js/verify-notice.js"></script>
   <script>
     const params    = new URLSearchParams(window.location.search);
     const rawToken  = params.get('token');
@@ -395,6 +396,13 @@
 
       const res  = await RC.apiFetch(`/api/invitations/${encodeURIComponent(rawToken)}/accept`, { method: 'POST' });
       const data = await res.json();
+
+      if (data.code === 'email_unverified') {
+        RC_verify.show(alertEl, data.error);
+        btn.disabled    = false;
+        btn.textContent = 'Accept Invitation';
+        return;
+      }
 
       if (!res.ok) {
         alertEl.textContent   = data.error ?? 'Failed to accept invitation.';
