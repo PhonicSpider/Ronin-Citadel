@@ -416,6 +416,25 @@
     return el('div', 'card ov-list ov-history', el('div', 'card-title', 'Recent actions'), ...rows);
   }
 
+  // What a connected machine's overview is made of, one entry per panel.
+  function overviewParts() {
+    const ram = overview.ram ?? {};
+    const log = can('console') ? el('pre', 'log-box', (overview.activity ?? []).join('\n') || 'Nothing logged yet.') : null;
+    if (log) log.dataset.key = 'activity';
+    return {
+      warnings: warningBar(overview.warnings ?? []),
+      cpu: gauge('CPU', overview.cpu, 'gauge-cpu'),
+      ram: gauge('RAM', ram.totalMB ? (ram.usedMB / ram.totalMB) * 100 : 0, 'gauge-ram',
+        ram.totalMB ? `${(ram.usedMB / 1024).toFixed(1)} of ${(ram.totalMB / 1024).toFixed(0)} GB` : ''),
+      network: networkCard(),
+      drives: drivesCard(overview.drives),
+      servers: serverTiles(),
+      backups: backupsCard(),
+      history: historyCard(),
+      log: log && el('div', 'card ov-log', el('div', 'card-title', 'Server Manager activity'), log),
+    };
+  }
+
   function overviewPage() {
     if (!can('overview')) return [note('You are a viewer of this organization. Machine details are for moderators and above.')];
     if (!isOnline()) return [note('This machine is not connected. Open Ronin Server Manager on it.'), serverTiles()];
@@ -427,27 +446,13 @@
         serverTiles(),
       ];
     }
-    const ram = overview.ram ?? {};
-    const log = el('pre', 'log-box', (overview.activity ?? []).join('\n') || 'Nothing logged yet.');
-    log.dataset.key = 'activity';
-    const drives = drivesCard(overview.drives);
+    const part = overviewParts();
     return [el('div', 'overview', ...[
-      warningBar(overview.warnings ?? []),
-      el('div', drives ? 'ov-top' : 'ov-top no-drives', ...[
-        el('div', 'grid-2',
-          gauge('CPU', overview.cpu, 'gauge-cpu'),
-          gauge('RAM', ram.totalMB ? (ram.usedMB / ram.totalMB) * 100 : 0, 'gauge-ram',
-            ram.totalMB ? `${(ram.usedMB / 1024).toFixed(1)} of ${(ram.totalMB / 1024).toFixed(0)} GB` : '')),
-        networkCard(),
-        drives,
-      ].filter(Boolean)),
+      part.warnings,
+      el('div', part.drives ? 'ov-top' : 'ov-top no-drives', ...[el('div', 'grid-2', part.cpu, part.ram), part.network, part.drives].filter(Boolean)),
       el('div', 'sb-label', 'Game servers'),
-      serverTiles(),
-      el('div', can('console') ? 'ov-bottom' : 'ov-bottom no-log', ...[
-        backupsCard(),
-        historyCard(),
-        can('console') ? el('div', 'card ov-log', el('div', 'card-title', 'Server Manager activity'), log) : null,
-      ].filter(Boolean)),
+      part.servers,
+      el('div', part.log ? 'ov-bottom' : 'ov-bottom no-log', ...[part.backups, part.history, part.log].filter(Boolean)),
     ].filter(Boolean))];
   }
 
@@ -484,9 +489,11 @@
     };
   }
 
-  // On a wide window the server page is panels the user arranges (dock.js). Which
-  // ones there are depends only on the role, so a saved layout stays valid.
+  // On a wide window a server's page and a machine's overview are panels the user
+  // arranges (dock.js). Which ones there are depends only on the role, so a saved
+  // layout stays valid.
   function dockPanels() {
+    if (route.page === 'overview') return overviewPanels();
     if (route.page !== 'server' || !machine() || !currentServer()) return null;
     const node = (id) => byId(id);
     return [
@@ -497,6 +504,20 @@
       can('quick-actions') && { id: 'quick', title: 'Quick actions', nodes: [node('quickPanel')] },
       { id: 'details', title: 'Details' },
       { id: 'issues', title: 'Errors and warnings' },
+    ].filter(Boolean);
+  }
+
+  function overviewPanels() {
+    if (!machine() || !can('overview') || !isOnline() || !overview) return null;
+    return [
+      { id: 'cpu', title: 'CPU' },
+      { id: 'ram', title: 'RAM' },
+      { id: 'network', title: 'Network' },
+      { id: 'drives', title: 'Drives' },
+      { id: 'servers', title: 'Game servers' },
+      { id: 'backups', title: 'Backups' },
+      can('history') && { id: 'history', title: 'Recent actions' },
+      can('console') && { id: 'log', title: 'Server Manager activity' },
     ].filter(Boolean);
   }
 
@@ -828,8 +849,9 @@
   function draw() {
     // A redraw replaces the buttons; put the keyboard back where it was.
     const focused = document.activeElement?.dataset?.key;
-    const logBox = byId('view').querySelector('.log-box');
-    const scrolled = ['.ov-backups', '.ov-history', '.issue-list'].map(name => [name, document.querySelector(name)?.scrollTop ?? 0]);
+    const logBox = document.querySelector('.ov-log .log-box');
+    const scrolled = ['.ov-backups', '.ov-history', '.issue-list', '.dk-servers', '.dk-backups', '.dk-history', '.dk-drives']
+      .map(name => [name, document.querySelector(name)?.scrollTop ?? 0]);
     const logAt = logBox && logBox.scrollHeight - logBox.scrollTop > logBox.clientHeight + 24 ? logBox.scrollTop : null;
 
     drawSidebar();
@@ -843,7 +865,13 @@
     else if (route.page === 'server') content = serverPage();
     else if (route.page === 'system') content = systemPage();
     const hosts = window.RC_dock?.show(dockPanels());
-    if (hosts) {
+    if (hosts && route.page === 'overview') {
+      const parts = overviewParts();
+      for (const [id, host] of Object.entries(hosts)) {
+        host.replaceChildren(parts[id] || el('p', 'dim', id === 'drives' ? 'No drives reported.' : 'Nothing to show yet.'));
+      }
+      content = [parts.warnings];
+    } else if (hosts) {
       const parts = serverParts(currentServer());
       for (const id of ['figures', 'controls', 'details', 'issues']) {
         hosts[id].replaceChildren(parts[id] || el('p', 'dim', id === 'details' ? 'Waiting for Server Manager…' : 'None right now.'));
@@ -865,7 +893,7 @@
     byId('pageCount').textContent = route.page !== 'machines' && machine() && servers
       ? `${servers.filter(s => stateOf(s) === 'online').length} of ${servers.length} online` : '';
 
-    const log = byId('view').querySelector('.log-box');
+    const log = document.querySelector('.ov-log .log-box');
     if (log) log.scrollTop = logAt ?? log.scrollHeight;
     for (const [name, top] of scrolled) { const node = document.querySelector(name); if (node) node.scrollTop = top; }
     if (focused) document.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });

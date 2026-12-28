@@ -593,33 +593,48 @@ button.tile, .tile-add { font: inherit; text-align: left; }
 .up-list { list-style: none; margin: 0; padding: 0; }
 .up-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 6px 0; border-bottom: 1px solid var(--border); }
 
-/* ── Dockable panels on a server's page (dock.js) ── */
+/* ── Dockable panels (dock.js): a server's page and a machine's overview ── */
 .page-wrap:has(> #dock:not([hidden])) { max-width: none; }
-.dk-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm); }
-/* Clipped: a hidden tab keeps its old width until it is shown again. */
-#dockArea { position: relative; height: 1200px; overflow: hidden; }
-#dockArea > * { height: 100%; }
-#dockArea [class*='dockview-theme'] {
-  --dv-group-view-background-color: var(--bg-2);
-  --dv-tabs-and-actions-container-background-color: var(--bg);
-  --dv-activegroup-visiblepanel-tab-background-color: var(--bg-2);
-  --dv-inactivegroup-visiblepanel-tab-background-color: var(--bg-2);
-  --dv-activegroup-visiblepanel-tab-color: var(--text);
-  --dv-inactivegroup-visiblepanel-tab-color: var(--text);
-  --dv-activegroup-hiddenpanel-tab-color: var(--text-muted);
-  --dv-inactivegroup-hiddenpanel-tab-color: var(--text-muted);
-  --dv-separator-border: var(--border-2);
-  --dv-activegroup-hiddenpanel-tab-background-color: var(--bg);
-  --dv-inactivegroup-hiddenpanel-tab-background-color: var(--bg);
-  --dv-tab-font-size: var(--font-base);
-  --dv-tabs-and-actions-container-height: 40px;
-  --dv-tabs-and-actions-container-font-size: var(--font-base);
-  --dv-paneview-header-border-color: var(--border-2);
-  --dv-active-sash-color: var(--red);
-  --dv-drag-over-background-color: color-mix(in srgb, var(--red) 35%, transparent);
+.dk-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-block: var(--space-sm); }
+#view:has(> .warn-bar:only-child) { margin-bottom: var(--space-sm); }
+#dockArea { position: relative; }
+.dk-tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-2);
+
+  &.dk-target .dk-head { background: color-mix(in srgb, var(--red) 45%, var(--bg)); }
 }
-/* The panels cannot be closed: there is nowhere to open them again from. */
-#dockArea .dv-default-tab-action { display: none; }
+.dk-head { display: flex; flex-shrink: 0; height: 40px; overflow: hidden; background: var(--bg); cursor: grab; touch-action: none; }
+.dk-tab {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: grab;
+
+  &.active { background: var(--bg-2); color: var(--text); }
+  &:focus-visible { outline-offset: -2px; }
+}
+.dk-body { flex: 1; min-height: 0; }
+.dk-size { position: absolute; z-index: 2; touch-action: none; }
+.dk-size:hover { background: color-mix(in srgb, var(--red) 55%, transparent); }
+.dk-size-left, .dk-size-right { top: 40px; bottom: 14px; width: 6px; cursor: ew-resize; }
+.dk-size-left { left: 0; }
+.dk-size-right { right: 0; }
+.dk-size-bottom { right: 14px; bottom: 0; left: 0; height: 6px; cursor: ns-resize; }
+.dk-size-corner { right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); }
+.dk-ghost { position: absolute; border: 2px dashed var(--red-bright); border-radius: var(--radius-md); pointer-events: none; }
+.dk-dragging { cursor: grabbing; user-select: none; }
 .dk-host { box-sizing: border-box; width: 100%; height: 100%; overflow: auto; }
 .dk-host > .card { box-sizing: border-box; min-height: 100%; margin: 0; border: 0; border-radius: 0; background: none; }
 .dk-host > .card[hidden] { display: none; }
@@ -629,6 +644,16 @@ button.tile, .tile-add { font: inherit; text-align: left; }
 .dk-host .issue-list { max-height: none; }
 .dk-host .pl-list, .dk-host .qa-list { max-height: none; }
 .dk-host .phone-tabs { display: none; }
+.dk-host[hidden] { display: none; }
+/* The overview's cards fill their panel; the tab already names them. */
+.dk-cpu > .card, .dk-ram > .card, .dk-network > .card, .dk-log > .card { display: flex; flex-direction: column; height: 100%; }
+.dk-cpu > .card, .dk-ram > .card { align-items: center; justify-content: center; }
+.dk-cpu .card-title, .dk-ram .card-title, .dk-network .card-title, .dk-drives .card-title,
+.dk-history .card-title, .dk-log .card-title { display: none; }
+.dk-network .net-graph { flex: 1; min-height: 0; }
+.dk-log .log-box { flex: 1; min-height: 0; max-height: none; font-size: var(--font-md); }
+.dk-servers { padding: var(--space-sm); }
+.dk-servers .card { margin: 0; }
 .dk-console { display: flex; flex-direction: column; overflow: hidden; }
 .dk-console > #consolePanel:not([hidden]) { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .dk-console .console-output { flex: 1; height: auto; min-height: 0; }

@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "free-panels",
+      "date": "2026-12-28",
+      "type": "design",
+      "title": "Place panels anywhere",
+      "text": "On a wide screen, the machine overview now has movable panels too. Each panel has its own width and height, can leave space around it, and can be dropped on another to group them as tabs."
+    },
+    {
       "id": "dock-panels",
       "date": "2026-12-27",
       "type": "design",

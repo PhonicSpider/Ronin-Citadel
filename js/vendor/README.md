@@ -8,7 +8,6 @@ and so the Content-Security-Policy can allow scripts from this site only.
 |---|---|---|---|---|
 | `gsap.min.js` | GSAP | 3.15.0 | GSAP Standard "no charge" licence (free for commercial use; https://gsap.com/standard-license) | `npm pack gsap@3.15.0`, `dist/gsap.min.js` |
 | `qrcode.js` | qrcode-generator by Kazuhiko Arase | 2.0.4 | MIT (notice kept in the file header) | `npm pack qrcode-generator@2.0.4`, `dist/qrcode.js` |
-| `dockview-core.min.js` | Dockview by mathuo | 8.11.1 | MIT (notice kept in the file header) | `npm pack dockview-core@8.11.1`, `dist/dockview-core.min.js` |
 
 QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 
