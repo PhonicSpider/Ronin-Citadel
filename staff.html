@@ -70,6 +70,12 @@
     .st-check small { display: block; color: var(--text-muted); }
     .st-scroll { max-height: 46vh; overflow-y: auto; padding-right: 6px; margin-bottom: var(--space-md); }
     .st-modal-wide { max-width: 560px; }
+      .bill-row { display: flex; flex-direction: column; gap: var(--space-xs); max-width: 320px; margin-bottom: var(--space-md); }
+    .bill-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md); }
+    .bill-form .field-input { width: auto; }
+    .bill-plans input[type="number"] { width: 12ch; }
+    #panel-billing h3 { margin-top: var(--space-lg); }
+    .bill-row[hidden], .bill-form[hidden] { display: none; }
   </style>
   <link rel="stylesheet" href="/css/whats-new.css?v=20261227l">
 </head>
@@ -197,6 +203,44 @@
               <tbody id="reportRows"></tbody>
             </table></div>
             <div class="st-detail" id="reportDetail" aria-live="polite"></div>
+          </section>
+
+          <section id="panel-billing" role="tabpanel" aria-labelledby="tab-billing" hidden>
+            <p id="billState" role="status">Loading…</p>
+            <p class="st-meta" id="billProvider"></p>
+            <div class="bill-row" data-manage>
+              <label class="field-label" for="billPassword">Your password (needed to save)</label>
+              <input class="field-input" type="password" id="billPassword" autocomplete="current-password">
+            </div>
+
+            <h3>Switch</h3>
+            <form class="bill-form" id="billSwitchForm">
+              <label><input type="checkbox" id="billEnabled"> Paid plans on</label>
+              <label>Limits start on <input class="field-input" type="date" id="billFrom"></label>
+              <button class="btn btn-primary" type="submit" data-manage>Save</button>
+            </form>
+
+            <h3>Plans</h3>
+            <div class="st-table-wrap"><table class="st-table bill-plans">
+              <thead><tr><th>Plan</th><th>Per month ($)</th><th>Per year ($)</th><th>PCs</th><th>People</th><th>History (days)</th><th>Daily restarts from the web</th></tr></thead>
+              <tbody id="billPlanRows"></tbody>
+            </table></div>
+            <button class="btn btn-primary" type="button" id="billSavePlans" data-manage>Save plans</button>
+
+            <h3>Organizations with a paid plan</h3>
+            <form class="bill-form" id="billGrantForm" data-manage>
+              <input class="field-input" type="text" id="billSlug" placeholder="Organization URL name" aria-label="Organization URL name">
+              <select class="field-input" id="billPlan" aria-label="Plan to give">
+                <option value="crew">Crew, free of charge</option>
+                <option value="community">Community, free of charge</option>
+                <option value="free">Back to Free</option>
+              </select>
+              <button class="btn btn-ghost" type="submit">Apply</button>
+            </form>
+            <div class="st-table-wrap"><table class="st-table">
+              <thead><tr><th>Name</th><th>URL name</th><th>Plan</th><th>Status</th></tr></thead>
+              <tbody id="billOrgRows"></tbody>
+            </table></div>
           </section>
 
           <section id="panel-orgs" role="tabpanel" aria-labelledby="tab-orgs" hidden>
@@ -372,6 +416,7 @@
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/staff-charts.js"></script>
+<script src="/js/staff-billing.js?v=20261227m"></script>
 <script>
 (function () {
   'use strict';
@@ -392,6 +437,8 @@
     { id: 'overview', label: 'Overview',      perm: 'dashboard.view', load: () => loadOverview() },
     { id: 'apps',     label: 'App stats',     perm: 'dashboard.view', load: () => loadAppStats() },
     { id: 'reports',  label: 'Reports',       any: ['reports.request', 'reports.view', 'reports.approve'], load: () => loadReports() },
+    { id: 'billing',  label: 'Billing',       perm: 'billing.view',
+      load: () => window.RC_staffBilling.load({ api, note, canManage: has('billing.manage') }) },
     { id: 'orgs',     label: 'Organizations', perm: 'orgs.read',      load: () => { if (!$('orgRows').children.length) loadOrgs(); } },
     { id: 'users',    label: 'Users',         perm: 'users.read',     load: () => { if (!$('userRows').children.length) loadUsers(); } },
     { id: 'team',     label: 'Staff team',    perm: 'staff.read',     load: () => loadTeam() },
