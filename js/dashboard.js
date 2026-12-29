@@ -51,8 +51,13 @@
     setNavLinks();
 
     if (RC.DEV_MODE) document.getElementById('devBadge').style.display = 'flex';
-    window.RC_view.init(ctx.role);
+    window.RC_view.init();
   });
+
+  const DEV_PERMISSIONS = ['organization.view', 'servers.view', 'servers.power', 'servers.force_kill', 'servers.auto_restart',
+    'console.view', 'console.command', 'players.details', 'players.act', 'backups.manage', 'backups.restore', 'firewall.manage',
+    'server_manager.restart', 'activity.view', 'machines.rename', 'machines.manage', 'servers.install', 'servers.remove_record',
+    'settings_files.edit', 'members.manage'];
 
   // Returns the caller's role string for the selected org (defaults to viewer).
   async function resolveOrgRole(orgSlug, user) {
@@ -127,7 +132,6 @@
     closeFirewall();
     await loadMachines();
     setNavLinks();
-    window.RC_view.setRole(ctx.role);
   }
 
   // ── Relay helper ──────────────────────────────────────────────────────────────
@@ -277,11 +281,12 @@
   window.RC_dashboard = {
     openFirewall, closeFirewall, rsmRestart,
     role: () => ctx.role,
+    // What the caller may do here, as the backend reports it (Dev Mode shows everything).
+    permissions: () => (RC.DEV_MODE ? DEV_PERMISSIONS : currentOrg()?.permissions ?? []),
     // data for the sidebar and pages
     orgSlug: () => ctx.orgSlug, orgId: () => ctx.orgId, orgs: () => ctx.orgs, machines: () => ctx.machines, machine: () => ctx.machine,
     setMachine, switchOrg, reloadMachines: loadMachines,
     defaultMachineSlug, setDefaultMachineSlug,
-    adminsCanEditConfig: () => Boolean(currentOrg()?.admins_can_edit_config),
   };
 
   // ── DOM wiring ─────────────────────────────────────────────────────────────────

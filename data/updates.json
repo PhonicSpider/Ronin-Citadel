@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "organization-roles",
+      "date": "2026-12-29",
+      "type": "feature",
+      "title": "Your own roles and permissions",
+      "text": "Owners can create roles, change what each role can do and give one person extra access. Also new: a reworked Organization page, ownership hand over and optional two-step sign-in for admins."
+    },
+    {
       "id": "email-confirmation",
       "date": "2026-12-28",
       "type": "feature",

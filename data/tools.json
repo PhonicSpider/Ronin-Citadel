@@ -414,12 +414,12 @@
       {
         "icon": "👑",
         "title": "Owner Role",
-        "desc": "Everything admins can do, plus adding and deleting machines, managing agent tokens and changing member roles."
+        "desc": "Everything admins can do, plus adding and deleting machines, managing agent tokens, making admins, creating your own roles and changing what each role can do."
       },
       {
         "icon": "🔧",
         "title": "Admin Role",
-        "desc": "Live console, firewall rules, Ronin Server Manager restart, and inviting or removing members."
+        "desc": "Live console, firewall rules, Ronin Server Manager restart, inviting or removing members, and changing the role of members below them."
       },
       {
         "icon": "👥",
@@ -509,7 +509,7 @@
       {
         "icon": "🎭",
         "title": "Role Assignment",
-        "desc": "Choose viewer, community admin or admin when you invite someone. The owner can change roles later."
+        "desc": "Choose a role when you invite someone. The owner can create roles, change what each one can do and give one person extra permissions."
       },
       {
         "icon": "⚡",

@@ -107,6 +107,9 @@
 
     .member-username {
       flex: 1;
+      /* Long names wrap, so the role and remove controls stay on a phone screen. */
+      min-width: 0;
+      overflow-wrap: anywhere;
       font-size: var(--font-base);
       color: var(--text);
     }
@@ -118,6 +121,23 @@
       justify-content: space-between;
       margin-bottom: 4px;
     }
+
+    /* ── One organization on one screen: machines beside people ── */
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: 16px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .org-grid .section-card { margin: 0; min-width: 0; }
+    .machine-row { color: inherit; text-decoration: none; }
+    .machine-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--offline); flex-shrink: 0; }
+    .machine-dot.online { background: var(--online); }
+    .row-note { font-size: var(--font-xs); color: var(--text-muted); }
+    .machine-figures { display: block; font-size: var(--font-xs); color: var(--text-muted); margin-top: 2px; }
+    .org-warning { padding: 6px 10px; font-size: var(--font-sm); color: var(--text); border-left: 3px solid var(--red-bright); margin-top: 6px; overflow-wrap: anywhere; }
+    .invites-link { display: inline-block; margin-top: 12px; }
 
     /* ── Danger zone ── */
     .danger-zone {
@@ -165,8 +185,20 @@
     .btn-danger:hover {
       background: rgba(204, 34, 0, 0.12);
     }
-    .member-role-select { font: inherit; font-size: var(--font-xs); background: var(--bg-card); color: var(--text-dim);
-      border: 1px solid var(--border-2); border-radius: var(--radius); padding: 2px 4px; cursor: pointer; }
+    #roleCards { display: grid; gap: 16px; margin-top: 16px; }
+    #roleCards:empty { display: none; }
+    #roleCards .section-card { margin: 0; }
+    .role-dialog { margin: auto; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; color: var(--text); }
+    .role-dialog::backdrop { background: rgba(0,0,0,0.7); }
+    .permission-scroll { overflow-x: auto; }
+    .permission-table { width: 100%; border-collapse: collapse; font-size: var(--font-sm); }
+    .permission-table th, .permission-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
+    .permission-table td { text-align: center; width: 4.5em; }
+    .permission-list { display: grid; gap: 8px; margin: 6px 0 12px; }
+    .permission-extra { display: flex; gap: 10px; align-items: flex-start; font-size: var(--font-sm); }
+    .permission-sensitive { color: var(--red-text); font-size: var(--font-xs); }
+    .permission-why { display: block; }
+    .activity-row { justify-content: space-between; flex-wrap: wrap; }
   </style>
   <link rel="stylesheet" href="/css/whats-new.css?v=20261227l">
 </head>
@@ -275,6 +307,29 @@
   </div>
 </div>
 
+<!-- ── Hand Over Modal ── -->
+<div class="modal-overlay" id="transferModal">
+  <div class="modal-card">
+    <div class="modal-title">Hand over this organization</div>
+    <div class="modal-sub">The person you pick becomes the owner and you become an admin. Only they can give it back.</div>
+    <form onsubmit="event.preventDefault(); confirmTransfer();" novalidate>
+      <div class="field">
+        <label class="field-label" for="transferMember">New owner</label>
+        <select class="field-input" id="transferMember"></select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="transferPassword">Your password</label>
+        <input class="field-input" type="password" id="transferPassword" autocomplete="current-password">
+      </div>
+      <div id="transferAlert" class="alert alert-error" style="display:none;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="transferBtn" type="submit">Make them the owner</button>
+        <button class="btn btn-ghost" type="button" onclick="closeModal('transferModal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- ── Delete Org Modal ── -->
 <div class="modal-overlay" id="deleteOrgModal">
   <div class="modal-card">
@@ -293,10 +348,10 @@
   </div>
 </div>
 
-<!-- ── Invite Member Modal ── -->
+<!-- ── Add Member Modal ── -->
 <div class="modal-overlay" id="inviteMemberModal">
   <div class="modal-card">
-    <div class="modal-title">Invite Member</div>
+    <div class="modal-title">Add member</div>
     <div class="modal-sub">Send an invitation email. They will receive a link to join this organization.</div>
 
     <div class="field">
@@ -307,17 +362,13 @@
 
     <div class="field">
       <label class="field-label" for="inviteRole">Role</label>
-      <select class="field-input" id="inviteRole">
-        <option value="viewer">Viewer — signs in, sees no servers</option>
-        <option value="community_admin">Community Admin — sees the server list and agent status</option>
-        <option value="admin">Admin — console, firewall, restarts and invites</option>
-      </select>
+      <select class="field-input" id="inviteRole"></select>
     </div>
 
     <div id="inviteAlert" class="alert alert-error" style="display:none;"></div>
 
     <div class="modal-actions">
-      <button class="btn btn-primary" id="inviteSubmitBtn" onclick="sendInvite()">Send Invitation</button>
+      <button class="btn btn-primary" id="inviteSubmitBtn" onclick="sendInvite()">Send invite</button>
       <button class="btn btn-ghost" onclick="closeModal('inviteMemberModal')">Cancel</button>
     </div>
   </div>
@@ -327,6 +378,7 @@
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/verify-notice.js"></script>
+<script src="/js/org-roles.js?v=20261229a"></script>
 <script>
   // ── Slug helper ────────────────────────────────────────────────────────────
   function toSlug(name) {
@@ -341,6 +393,8 @@
   let _selectedOrg  = null;
   let _currentUser  = null;
   let _invitations  = [];
+  // /{org}/orgs/invites is the list of people who have not accepted yet.
+  const _invitesPage = /\/orgs\/invites$/.test(location.pathname);
 
   initShell('orgs', async function (user, orgSlug) {
     if (orgSlug) {
@@ -368,10 +422,17 @@
 
     _orgs = data.orgs ?? [];
     renderOrgList();
+
+    // Straight to an organization: the one in the address, or the first.
+    if (!_selectedOrg && _orgs.length) {
+      const here = location.pathname.split('/')[1];
+      selectOrg((_orgs.find(o => o.slug === here) ?? _orgs[0]).id);
+    }
   }
 
   function renderOrgList() {
     const list = document.getElementById('orgList');
+    list.style.display = _orgs.length === 1 ? 'none' : '';   // nothing to pick between
     if (_orgs.length === 0) {
       list.innerHTML = `
         <div class="empty-state">
@@ -387,7 +448,7 @@
            data-org-id="${org.id}" onclick="selectOrg('${org.id}')">
         <div class="org-card-name">${escHtml(org.name)}</div>
         <div class="org-card-meta">
-          <span class="role-badge ${org.role}">${roleLabel(org.role)}</span>
+          <span class="role-badge ${org.role}">${org.role_name ? escHtml(org.role_name) : roleLabel(org.role)}</span>
           <span class="org-member-count">${org.member_count ?? '—'} member${org.member_count === 1 ? '' : 's'}</span>
         </div>
       </div>`
@@ -408,27 +469,38 @@
       clearDetail();
     };
 
-    const res  = await RC.apiFetch(`/api/orgs/${orgId}`);
+    const [res, machineRes, serverRes] = await Promise.all([
+      RC.apiFetch(`/api/orgs/${orgId}`),
+      RC.apiFetch(`/api/machines?orgId=${orgId}`),
+      // Without that permission the server list is refused, so there are no counts.
+      org?.permissions?.includes('servers.view') ? RC.apiFetch(`/api/servers?orgId=${orgId}`) : null,
+    ]);
     const data = await res.json();
+    const machines = machineRes.ok ? (await machineRes.json()).machines : null;
+    const servers  = serverRes?.ok ? (await serverRes.json()).servers : null;
 
     if (!res.ok) {
       detail.innerHTML = `<div class="alert alert-error"><span>⚠</span><span>${escHtml(data.error ?? 'Failed to load.')}</span></div>`;
       return;
     }
 
-    _selectedOrg = { ...data.org, members: data.members ?? [], role: org?.role };
+    _selectedOrg = { ...data.org, members: data.members ?? [], role: org?.role, roleName: org?.role_name, needs_2fa: org?.needs_2fa,
+      permissions: data.you?.permissions ?? [], rank: data.you?.rank ?? 0, machines, servers };
+    const selected = _selectedOrg;
+    await RC_orgRoles.load(selected, async () => { await loadOrgs(); await selectOrg(orgId); });
+    if (_selectedOrg !== selected) return;   // another organization was picked meanwhile
 
     _orgs = _orgs.map(o => o.id === orgId ? { ...o, member_count: data.members?.length } : o);
     renderOrgList();
     renderOrgDetail();
-    if (_selectedOrg.role === 'admin' || _selectedOrg.role === 'owner') {
+    if (_selectedOrg.permissions.includes('members.manage')) {
       loadInvitations(_selectedOrg.id);
     }
   }
 
   function renderOrgDetail() {
     const { id, name, slug, members, role } = _selectedOrg;
-    const canManage = role === 'admin' || role === 'owner';
+    const canManage = _selectedOrg.permissions.includes('members.manage');
     const isOwner   = role === 'owner';
 
     const dangerZone = isOwner
@@ -448,68 +520,174 @@
          </div>`;
 
     document.getElementById('orgDetail').innerHTML = `
-      <div class="section-card">
-        <div class="section-header">
-          <div>
-            <div class="section-title">${escHtml(name)}</div>
-            <div class="section-sub" style="font-family:monospace;font-size:11px;">/${escHtml(slug)}</div>
-          </div>
-          <span class="role-badge ${role}">${roleLabel(role)}</span>
+      <div class="section-header">
+        <div>
+          <div class="section-title">${escHtml(name)}</div>
+          <div class="section-sub" style="font-family:monospace;font-size:11px;">/${escHtml(slug)}</div>
         </div>
+        <span class="role-badge ${role}">${_selectedOrg.roleName ? escHtml(_selectedOrg.roleName) : roleLabel(role)}</span>
+      </div>
 
-        <div class="divider"></div>
+      ${_selectedOrg.needs_2fa ? `
+      <div class="alert alert-error" style="display:flex;margin-top:12px;">
+        <span>This organization requires two-step sign-in for your role. Until you turn it on you can only do what a moderator can.
+          <a href="/${escHtml(slug)}/settings">Turn it on</a></span>
+      </div>` : ''}
 
+      ${_invitesPage && canManage ? `
+      <a class="btn btn-ghost btn-sm invites-link" href="/${escHtml(slug)}/orgs">‹ Back to ${escHtml(name)}</a>
+      <div class="section-card" style="margin-top:12px;">
         <div class="member-list-header">
-          <span class="sb-label" style="margin-bottom:0;">Members (${members.length})</span>
-          ${canManage ? `<button class="btn btn-ghost btn-sm" onclick="openInviteMemberModal()">+ Invite</button>` : ''}
-        </div>
-
-        <div class="member-list" id="memberList">
-          ${members.map(m => memberRowHtml(m, canManage, isOwner, id)).join('')}
-        </div>
-
-        ${canManage ? `
-        <div class="divider" style="margin-top:20px;"></div>
-        <div class="member-list-header" style="margin-top:16px;">
-          <span class="sb-label" style="margin-bottom:0;">Pending Invitations</span>
+          <span class="sb-label" style="margin-bottom:0;">Waiting to accept</span>
+          <button class="btn btn-primary btn-sm" onclick="openInviteMemberModal()">+ Add member</button>
         </div>
         <div id="invitationList" style="margin-top:8px;">
           <div class="loading-text" style="font-size:var(--font-sm);">Loading…</div>
-        </div>` : ''}
+        </div>
+      </div>` : `
+      <div class="section-card" id="orgWarnings" style="margin-top:16px;" hidden></div>
+      <div class="org-grid">
+        <div class="section-card">
+          <div class="member-list-header">
+            <span class="sb-label" style="margin-bottom:0;">Machines${_selectedOrg.machines ? ` (${_selectedOrg.machines.length})` : ''}</span>
+            ${isOwner ? `<a class="btn btn-ghost btn-sm" href="/${escHtml(slug)}/machines">Add or remove</a>` : ''}
+          </div>
+          <div class="member-list">${machineRowsHtml()}</div>
+        </div>
 
-        ${isOwner ? `
-        <div class="divider" style="margin-top:20px;"></div>
-        <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer;">
+        <div class="section-card">
+          <div class="member-list-header">
+            <span class="sb-label" style="margin-bottom:0;">People (${members.length})</span>
+            ${canManage ? '<button class="btn btn-primary btn-sm" onclick="openInviteMemberModal()">+ Add member</button>' : ''}
+          </div>
+          <div class="member-list" id="memberList">
+            ${members.map(m => memberRowHtml(m, canManage)).join('')}
+          </div>
+          ${canManage ? `<a class="btn btn-ghost btn-sm invites-link" id="invitesLink" href="/${escHtml(slug)}/orgs/invites">Waiting to accept ›</a>` : ''}
+        </div>
+      </div>`}
+
+      ${isOwner && !_invitesPage ? `
+      <div class="section-card" style="margin-top:16px;">
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
           <input type="checkbox" id="adminsCanEdit" ${_selectedOrg.admins_can_edit_config ? 'checked' : ''}>
           <span>Let admins edit game server settings files
             <span style="display:block;color:var(--text-muted);font-size:var(--font-xs);">Off: only you can. Each PC also has its own switch in Server Manager.</span></span>
-        </label>` : ''}
+        </label>
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:14px;">
+          <input type="checkbox" id="adminsNeed2fa" ${_selectedOrg.admins_require_2fa ? 'checked' : ''}>
+          <span>Require two-step sign-in for admins and anyone with a sensitive permission
+            <span style="display:block;color:var(--text-muted);font-size:var(--font-xs);">Without it they can only do what a moderator can, until they turn it on.</span></span>
+        </label>
+      </div>` : ''}
 
-        ${dangerZone}
-      </div>`;
+      ${isOwner && !_invitesPage && members.length > 1 ? `
+      <div class="section-card" style="margin-top:16px;">
+        <div class="member-list-header">
+          <span class="sb-label" style="margin-bottom:0;">Ownership</span>
+          <button class="btn btn-ghost btn-sm" onclick="openTransferModal()">Hand over…</button>
+        </div>
+        <div class="row-note">Make another member the owner. You become an admin.</div>
+      </div>` : ''}
+
+      ${_invitesPage ? '' : '<div id="roleCards"></div>'}
+
+      ${_invitesPage ? '' : dangerZone}`;
+    if (!_invitesPage) { RC_orgRoles.mount(document.getElementById('roleCards')); loadMachineStats(); }
   }
 
-  function memberRowHtml(m, canManage, actorIsOwner, orgId) {
-    const isOwner    = m.role === 'owner';
-    const isSelf     = m.user_id === _currentUser?.id;
-    const showRemove = canManage && !isOwner && !isSelf && (actorIsOwner || m.role !== 'admin');
-    const showRole   = actorIsOwner && !isOwner && !isSelf;
+  function machineRowsHtml() {
+    const { machines, servers, slug, role } = _selectedOrg;
+    if (!machines) return '<div class="row-note">The machine list could not be loaded.</div>';
+    if (!machines.length) {
+      return `<div class="row-note">No machines yet.${role === 'owner' ? ' Use “Add or remove” to connect your first one.' : ''}</div>`;
+    }
+    return machines.map(machine => {
+      const count = servers?.filter(s => s.machine_id === machine.id).length;
+      const online = machine.status === 'online';
+      return `
+        <a class="member-row machine-row" href="/${escHtml(slug)}/machines/${escHtml(machine.slug)}">
+          <span class="machine-dot ${online ? 'online' : ''}"></span>
+          <span class="member-username">${escHtml(machine.name)}
+            <span class="machine-figures" data-figures="${escHtml(machine.id)}"></span></span>
+          <span class="row-note">${online ? 'Online' : 'Offline'}${count === undefined ? '' : ` · ${count} server${count === 1 ? '' : 's'}`}</span>
+        </a>`;
+    }).join('');
+  }
+
+  // Live figures and warnings, one request per connected machine, after the page is up.
+  // Moderators get the figures; the backend sends warning lines to admins only.
+  async function loadMachineStats() {
+    const org = _selectedOrg;
+    const box = document.getElementById('orgWarnings');
+    if (!org.machines || !box) return;
+    const warnings = [];
+    const warn = (machine, text) => warnings.push(`${machine.name}: ${text}`);
+    const show = () => {
+      box.hidden = !warnings.length;
+      box.innerHTML = `<span class="sb-label" style="margin-bottom:0;">Warnings (${warnings.length})</span>`
+        + warnings.map(w => `<div class="org-warning">${escHtml(w)}</div>`).join('');
+    };
+    org.machines.filter(m => m.status !== 'online').forEach(m => warn(m, 'Not connected.'));
+    show();
+    if (!org.permissions.includes('servers.view')) return;
+
+    await Promise.all(org.machines.filter(m => m.status === 'online').map(async machine => {
+      const line = document.querySelector(`[data-figures="${CSS.escape(machine.id)}"]`);
+      line.textContent = 'Reading stats…';
+      let data = null, error = '';
+      try {
+        const res = await RC.apiFetch(`/api/agent/${machine.id}/command`, {
+          method: 'POST', body: JSON.stringify({ action: 'system', system: { op: 'overview' } }),
+        });
+        const json = await res.json();
+        if (res.ok) data = json.data; else error = json.error ?? '';
+      } catch { error = 'no answer'; }   // shown on the row below
+      if (org !== _selectedOrg) return;
+      if (!data) {
+        line.textContent = /Unknown system op/i.test(error) ? 'Update Server Manager to see stats.' : 'Stats unavailable right now.';
+        return;
+      }
+      line.textContent = machineFigures(data);
+      (data.warnings ?? []).forEach(text => warn(machine, text));
+      // A failed backup is worth saying even to people who get no warning lines.
+      for (const stat of data.servers ?? []) {
+        const server = org.servers?.find(s => s.machine_id === machine.id && s.rsm_id === stat.id);
+        if (server && stat.backupFailed && !(data.warnings ?? []).some(w => w.includes(`"${server.name}"`))) {
+          warn(machine, `Last backup of "${server.name}" failed.`);
+        }
+      }
+      show();
+    }));
+  }
+
+  function machineFigures(data) {
+    const parts = [];
+    if (Number.isFinite(data.cpu)) parts.push(`CPU ${Math.round(data.cpu)}%`);
+    if (data.ram?.totalMB) parts.push(`RAM ${Math.round((data.ram.usedMB / data.ram.totalMB) * 100)}%`);
+    const full = (data.drives ?? []).filter(d => d.totalBytes).map(d => Math.round(100 - (d.freeBytes / d.totalBytes) * 100));
+    if (full.length) parts.push(`fullest drive ${Math.max(...full)}%`);
+    const players = (data.servers ?? []).reduce((sum, x) => sum + (Number(x.players) || 0), 0);
+    if (data.servers) parts.push(`${players} player${players === 1 ? '' : 's'}`);
+    return parts.join(' · ');
+  }
+
+  function memberRowHtml(m, canManage) {
+    const isOwner   = m.role === 'owner';
+    const isSelf    = m.user_id === _currentUser?.id;
+    const changeable = canManage && !isOwner && !isSelf && RC_orgRoles.canChange(m);
+    const name = m.role_name ? escHtml(m.role_name) : roleLabel(m.role);
     return `
       <div class="member-row" id="member-${m.user_id}">
         <div class="member-avatar">${escHtml(m.username.charAt(0).toUpperCase())}</div>
         <div class="member-username">${escHtml(m.username)}</div>
-        ${showRole ? '' : `<span class="role-badge ${m.role}">${roleLabel(m.role)}</span>`}
-        ${showRole
-          ? `<select class="member-role-select" aria-label="Role for ${escHtml(m.username)}"
-                     data-user-id="${escHtml(m.user_id)}">
-               ${['viewer', 'community_admin', 'admin'].map(r =>
-                 `<option value="${r}" ${r === m.role ? 'selected' : ''}>${roleLabel(r)}</option>`).join('')}
-             </select>`
-          : ''}
-        ${showRemove
-          ? `<button class="btn-icon" title="Remove member"
+        <span class="role-badge ${m.custom_role_id ? '' : m.role}">${name}</span>
+        ${changeable
+          ? `<button class="btn btn-ghost btn-sm" data-act="edit-member" data-user-id="${escHtml(m.user_id)}"
+                     aria-label="Change role for ${escHtml(m.username)}">Change</button>
+             <button class="btn-icon" title="Remove member" aria-label="Remove ${escHtml(m.username)}"
                      data-act="remove-member" data-user-id="${escHtml(m.user_id)}">&#x2715;</button>`
-          : '<span style="width:24px;"></span>'}
+          : ''}
       </div>`;
   }
 
@@ -592,12 +770,49 @@
     selectOrg(data.org.id);
   }
 
+  // ── Hand over ownership ────────────────────────────────────────────────────
+  function openTransferModal() {
+    const select = document.getElementById('transferMember');
+    select.replaceChildren(..._selectedOrg.members
+      .filter(m => m.user_id !== _currentUser.id)
+      .map(m => new Option(`${m.username} (${m.role_name ?? roleLabel(m.role)})`, m.user_id)));
+    document.getElementById('transferPassword').value = '';
+    document.getElementById('transferAlert').style.display = 'none';
+    document.getElementById('transferModal').classList.add('open');
+  }
+
+  async function confirmTransfer() {
+    const alertEl = document.getElementById('transferAlert');
+    const btn = document.getElementById('transferBtn');
+    const orgId = _selectedOrg.id;
+    alertEl.style.display = 'none';
+    btn.disabled = true;
+    const res = await RC.apiFetch(`/api/orgs/${orgId}/transfer`, {
+      method: 'POST',
+      body: JSON.stringify({
+        userId: document.getElementById('transferMember').value,
+        password: document.getElementById('transferPassword').value,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    btn.disabled = false;
+    document.getElementById('transferPassword').value = '';
+    if (!res.ok) {
+      alertEl.textContent = data.error ?? 'Could not hand it over.';
+      alertEl.style.display = 'flex';
+      return;
+    }
+    closeModal('transferModal');
+    showPageAlert('success', data.message);
+    await loadOrgs();          // our own role changed
+    await selectOrg(orgId);
+  }
+
   // ── Invite member ──────────────────────────────────────────────────────────
   function openInviteMemberModal() {
-    // Only the owner can invite an admin.
-    const adminOption = document.querySelector('#inviteRole option[value="admin"]');
-    adminOption.hidden = adminOption.disabled = _selectedOrg?.role !== 'owner';
-    document.getElementById('inviteRole').value = 'viewer';
+    // Only the roles this person may hand out, lowest first and chosen by default.
+    const choices = RC_orgRoles.assignable().slice().reverse();
+    document.getElementById('inviteRole').replaceChildren(...choices.map(role => new Option(role.name, role.key)));
     document.getElementById('inviteEmail').value = '';
     document.getElementById('inviteEmailError').classList.remove('visible');
     document.getElementById('inviteAlert').style.display = 'none';
@@ -640,7 +855,7 @@
     const data = await res.json();
 
     btn.disabled    = false;
-    btn.textContent = 'Send Invitation';
+    btn.textContent = 'Send invite';
 
     if (!res.ok) {
       alertEl.textContent   = data.error ?? 'Failed to send invitation.';
@@ -656,10 +871,13 @@
   // ── Pending invitations ────────────────────────────────────────────────────
   async function loadInvitations(orgId) {
     const el = document.getElementById('invitationList');
-    if (!el) return;
+    const link = document.getElementById('invitesLink');
+    if (!el && !link) return;
 
     const res  = await RC.apiFetch(`/api/orgs/${orgId}/invitations`);
     const data = await res.json();
+    if (link) link.textContent = `Waiting to accept (${res.ok ? data.invitations?.length ?? 0 : '?'}) ›`;
+    if (!el) return;
 
     if (!res.ok || !data.invitations?.length) {
       el.innerHTML = '<div style="font-size:var(--font-sm);color:var(--text-muted);padding:4px 0;">No pending invitations.</div>';
@@ -674,7 +892,7 @@
             ${escHtml(inv.email)}
           </div>
           <div style="font-size:var(--font-xs);color:var(--text-muted);margin-top:2px;">
-            Invited as ${escHtml(inv.role)} &middot; expires ${fmtDate(inv.expires_at)}
+            Invited as ${inv.role_name ? escHtml(inv.role_name) : roleLabel(inv.role)} &middot; expires ${fmtDate(inv.expires_at)}
           </div>
         </div>
         <button class="btn-icon" title="Cancel invitation"
@@ -756,24 +974,6 @@
     );
   }
 
-  // ── Change member role ─────────────────────────────────────────────────────
-  async function changeRole(orgId, userId, username, newRole) {
-    openConfirmModal(
-      'Change Role',
-      `Change ${username}'s role to ${newRole.replace(/_/g, ' ')}?`,
-      'Confirm',
-      async () => {
-        const res  = await RC.apiFetch(`/api/orgs/${orgId}/members/${userId}`, {
-          method: 'PATCH',
-          body: JSON.stringify({ role: newRole }),
-        });
-        const data = await res.json();
-        if (!res.ok) { showPageAlert('error', data.error ?? 'Failed to change role.'); return; }
-        await selectOrg(orgId);
-      }
-    );
-  }
-
   // ── Leave org ──────────────────────────────────────────────────────────────
   async function leaveOrg(orgId, name) {
     openConfirmModal(
@@ -826,39 +1026,36 @@
 
   // Human-friendly role label: 'community_admin' → 'community admin'.
   function roleLabel(role) {
-    return escHtml(String(role ?? '').replace(/_/g, ' '));
+    // 'community_admin' is called Moderator everywhere people see it.
+    return escHtml(role === 'community_admin' ? 'moderator' : String(role ?? ''));
   }
 
   // Buttons rendered into the org detail carry only ids in data-* attributes.
   // Names and emails are looked up from state here, never spliced into inline
   // JS: HTML-escaping stops protecting a value once it sits inside onclick="…",
   // because the browser decodes &#39; back to ' before running the handler.
-  // Role picker. It snaps back until the change is confirmed and the list reloads.
-  document.addEventListener('change', (e) => {
-    const pick = e.target.closest('.member-role-select');
-    if (!pick || !_selectedOrg) return;
-    const m = _selectedOrg.members.find(x => x.user_id === pick.dataset.userId);
-    if (!m) return;
-    const next = pick.value;
-    pick.value = m.role;
-    changeRole(_selectedOrg.id, m.user_id, m.username, next);
-  });
-
-  // Whether admins may edit settings files. The box goes back if the save fails.
+  // The owner's two switches. A box goes back if the save fails.
+  const SWITCHES = {
+    adminsCanEdit: { send: 'adminsCanEditConfig', field: 'admins_can_edit_config',
+      on: 'Admins can now edit settings files.', off: 'Only you can edit settings files.' },
+    adminsNeed2fa: { send: 'adminsRequire2fa', field: 'admins_require_2fa',
+      on: 'Admins now need two-step sign-in.', off: 'Admins no longer need two-step sign-in.' },
+  };
   document.addEventListener('change', async (e) => {
-    if (e.target.id !== 'adminsCanEdit' || !_selectedOrg) return;
+    const setting = SWITCHES[e.target.id];
+    if (!setting || !_selectedOrg) return;
     const box = e.target;
     const org = _selectedOrg;
     box.disabled = true;
     const res  = await RC.apiFetch(`/api/orgs/${org.id}/settings`, {
       method: 'PATCH',
-      body: JSON.stringify({ adminsCanEditConfig: box.checked }),
+      body: JSON.stringify({ [setting.send]: box.checked }),
     });
     const data = await res.json().catch(() => ({}));
     box.disabled = false;
     if (!res.ok) { box.checked = !box.checked; showPageAlert('error', data.error ?? 'Could not save that setting.'); return; }
-    org.admins_can_edit_config = data.adminsCanEditConfig;
-    showPageAlert('success', data.adminsCanEditConfig ? 'Admins can now edit settings files.' : 'Only you can edit settings files.');
+    org[setting.field] = box.checked;
+    showPageAlert('success', box.checked ? setting.on : setting.off);
   });
 
   document.addEventListener('click', (e) => {
@@ -870,6 +1067,11 @@
     switch (btn.dataset.act) {
       case 'delete-org': openDeleteOrgModal(org.id, org.name); break;
       case 'leave-org':  leaveOrg(org.id, org.name); break;
+      case 'edit-member': {
+        const m = member();
+        if (m) RC_orgRoles.openMember(m);
+        break;
+      }
       case 'remove-member': {
         const m = member();
         if (m) removeMember(org.id, m.user_id, m.username);

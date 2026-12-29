@@ -308,7 +308,6 @@
   </footer>
 
   <script src="/js/api.js"></script>
-  <script src="/js/verify-notice.js"></script>
   <script>
     const params    = new URLSearchParams(window.location.search);
     const rawToken  = params.get('token');
@@ -316,6 +315,9 @@
 
     let _invitation = null;
     let _user       = null;
+
+    const ROLE_NAMES = { viewer: 'Viewer', community_admin: 'Moderator', admin: 'Admin' };
+    const roleName = (role) => ROLE_NAMES[role] ?? role;
 
     function show(stateId) {
       document.querySelectorAll('.state-panel').forEach(el => el.classList.remove('active'));
@@ -334,7 +336,7 @@
         </div>
         <div class="invite-detail-row">
           <span class="invite-detail-label">Role</span>
-          <span class="invite-detail-value">${escHtml(inv.role)}</span>
+          <span class="invite-detail-value">${escHtml(inv.roleName ?? roleName(inv.role))}</span>
         </div>
         <div class="invite-detail-row">
           <span class="invite-detail-label">Invited by</span>
@@ -371,16 +373,18 @@
         document.getElementById('pillAvatar').textContent = _user.username.charAt(0).toUpperCase();
         document.getElementById('pillName').textContent   = _user.username;
         document.getElementById('loggedInSub').textContent =
-          `${_invitation.invitedBy} has invited you to join ${_invitation.orgName} as a ${_invitation.role}.`;
+          `${_invitation.invitedBy} has invited you to join ${_invitation.orgName}. Role: ${_invitation.roleName ?? roleName(_invitation.role)}.`;
         document.getElementById('loggedInDetail').innerHTML = detailHtml(_invitation);
         show('stateLoggedIn');
       } else {
         // Not logged in — show auth options
+        // For the sign-up form in this tab, kept out of the address bar.
+        sessionStorage.setItem('rc_invite_email', _invitation.email);
         const redirectParam = encodeURIComponent(pageUrl);
         document.getElementById('signInLink').href   = `/login?redirect=${redirectParam}`;
         document.getElementById('registerLink').href = `/register?redirect=${redirectParam}`;
         document.getElementById('guestSub').textContent =
-          `${_invitation.invitedBy} has invited you to join ${_invitation.orgName} as a ${_invitation.role}.`;
+          `${_invitation.invitedBy} has invited you to join ${_invitation.orgName}. Role: ${_invitation.roleName ?? roleName(_invitation.role)}.`;
         document.getElementById('guestDetail').innerHTML = detailHtml(_invitation);
         show('stateGuest');
       }
@@ -396,13 +400,6 @@
 
       const res  = await RC.apiFetch(`/api/invitations/${encodeURIComponent(rawToken)}/accept`, { method: 'POST' });
       const data = await res.json();
-
-      if (data.code === 'email_unverified') {
-        RC_verify.show(alertEl, data.error);
-        btn.disabled    = false;
-        btn.textContent = 'Accept Invitation';
-        return;
-      }
 
       if (!res.ok) {
         alertEl.textContent   = data.error ?? 'Failed to accept invitation.';

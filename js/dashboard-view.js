@@ -15,30 +15,30 @@
 (function () {
   'use strict';
 
+  // What each item needs, by the backend's permission names. The backend enforces
+  // it; this only dims what would be refused.
   const GATES = [
-    { id: 'add-machine', minRole: 'owner' },
-    { id: 'setup',       minRole: 'owner' },
-    { id: 'remove-machine', minRole: 'owner' },
-    { id: 'add-server', minRole: 'owner' },
-    { id: 'remove-server', minRole: 'owner' },
-    { id: 'upkeep', minRole: 'admin' },
-    { id: 'restore', minRole: 'owner' },
-    { id: 'console',     minRole: 'admin' },
-    { id: 'firewall',    minRole: 'admin' },
-    { id: 'servers',     minRole: 'community_admin' },
-    { id: 'overview',    minRole: 'community_admin' },
-    { id: 'system',      minRole: 'community_admin' },
-    { id: 'restart-rsm', minRole: 'admin' },
-    { id: 'backup',      minRole: 'admin' },
-    { id: 'history',     minRole: 'admin' },
-    { id: 'quick-actions', minRole: 'admin' },
-    { id: 'players', minRole: 'community_admin' },
-    { id: 'player-actions', minRole: 'admin' },
-    { id: 'force-kill',  minRole: 'admin' },
-    { id: 'auto-restart', minRole: 'admin' },
+    { id: 'add-machine', permission: 'machines.manage' },
+    { id: 'setup', permission: 'machines.manage' },
+    { id: 'remove-machine', permission: 'machines.manage' },
+    { id: 'add-server', permission: 'servers.install' },
+    { id: 'remove-server', permission: 'servers.install' },
+    { id: 'upkeep', permission: 'backups.manage' },
+    { id: 'restore', permission: 'backups.restore' },
+    { id: 'console', permission: 'console.view' },
+    { id: 'firewall', permission: 'firewall.manage' },
+    { id: 'servers', permission: 'servers.view' },
+    { id: 'overview', permission: 'servers.view' },
+    { id: 'system', permission: 'servers.view' },
+    { id: 'restart-rsm', permission: 'server_manager.restart' },
+    { id: 'backup', permission: 'backups.manage' },
+    { id: 'history', permission: 'activity.view' },
+    { id: 'quick-actions', permission: 'console.command' },
+    { id: 'players', permission: 'servers.view' },
+    { id: 'player-actions', permission: 'players.act' },
+    { id: 'force-kill', permission: 'servers.force_kill' },
+    { id: 'auto-restart', permission: 'servers.auto_restart' },
   ];
-  const ROLES = ['viewer', 'community_admin', 'admin', 'owner'];
-  const ROLE_NAMES = { viewer: 'viewer', community_admin: 'moderator', admin: 'admin', owner: 'owner' };
 
   // The API allows 300 requests per 15 minutes, so an open page has to be sparing:
   // these come to about 200, and nothing is asked while the tab is hidden.
@@ -72,8 +72,9 @@
   let generation = 0;          // replies for an earlier machine are dropped
   const open = { servers: true, system: false };
 
-  const can = (id) => ROLES.indexOf(role) >= ROLES.indexOf(GATES.find(g => g.id === id).minRole);
-  const needs = (id) => toast(`That needs the ${ROLE_NAMES[GATES.find(g => g.id === id).minRole]} role or higher.`, 'error');
+  const permitted = (permission) => dash().permissions().includes(permission);
+  const can = (id) => permitted(GATES.find(g => g.id === id).permission);
+  const needs = () => toast('Your role does not allow this. The organization owner can change that.', 'error');
 
   // ── Small DOM helpers ─────────────────────────────────────────────────────
   function el(tag, className, ...children) {
@@ -242,7 +243,7 @@
 
   // ── Server buttons ────────────────────────────────────────────────────────
   function serverButtons(server) {
-    const controls = window.RC_serverControls(server, role);
+    const controls = window.RC_serverControls(server, dash().permissions());
     const send = (action, done) => act({ action, gameServer: server.rsm_id }, `${done} to ${server.name}.`);
     return el('div', 'btn-row',
       controls.includes('start') && button('btn btn-start', '▶ Start', () => send('start', 'Start sent'), `start-${server.id}`),
@@ -436,7 +437,7 @@
   }
 
   function overviewPage() {
-    if (!can('overview')) return [note('You are a viewer of this organization. Machine details are for moderators and above.')];
+    if (!can('overview')) return [note('Your role in this organization does not include machine details.')];
     if (!isOnline()) return [note('This machine is not connected. Open Ronin Server Manager on it.'), serverTiles()];
     if (!overview) {
       const old = /Unknown system op/i.test(overviewError ?? '');
@@ -569,10 +570,9 @@
       parts.push(el('label', 'auto-restart', box, 'Restart if it crashes'));
     }
     if (server.rsm_id) {
-      // Owners, and admins when the owner allows it. The backend holds the same rule.
-      const allowed = role === 'owner' || (role === 'admin' && dash().adminsCanEditConfig());
+      const allowed = permitted('settings_files.edit');
       parts.push(button(allowed ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Settings files', () => {
-        if (!allowed) return toast('Only the owner can edit settings files. The owner can allow admins on the Organization page.', 'error');
+        if (!allowed) return needs();
         window.RC_settingsFiles.open(machine(), server);
       }, `settings-${server.id}`));
       parts.push(button(can('upkeep') ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Backups and schedule', () => {
@@ -740,7 +740,7 @@
       machineId: machine().id, serverId: server.rsm_id, words: DID,
       allowed: can('history'), deny: () => needs('history'),
     });
-    const wanted = server && window.RC_serverControls(server, role).includes('command') ? server.rsm_id : null;
+    const wanted = server && window.RC_serverControls(server, dash().permissions()).includes('command') ? server.rsm_id : null;
     if (wanted === footFor) return;
     footFor = wanted;
     byId('viewFoot').replaceChildren(...(wanted ? [commandForm(server)] : []));
@@ -748,7 +748,7 @@
 
   // ── System ────────────────────────────────────────────────────────────────
   function systemPage() {
-    if (!can('system')) return [note('Machine details are for moderators and above.')];
+    if (!can('system')) return [note('Your role in this organization does not include machine details.')];
     const facts = !system ? [el('div', 'dim', 'Asking Server Manager…')]
       : system.error ? [el('div', 'dim', system.error)]
       : [['Server Manager', system.version], ['Platform', system.platform], ['Servers online', `${system.online ?? 0} of ${system.servers ?? 0}`]]
@@ -1057,8 +1057,7 @@
   }
 
   // ── Entry points ──────────────────────────────────────────────────────────
-  function init(userRole) {
-    role = userRole || 'viewer';
+  function init() {
     drawWeb();
     restore();
     window.addEventListener('popstate', onPopState);
@@ -1069,7 +1068,6 @@
 
   window.RC_view = {
     init,
-    setRole: (next) => { role = next || 'viewer'; },
     // After a machine was added or deleted.
     refresh: () => restore(false),
     open: (m) => selectMachine(m),

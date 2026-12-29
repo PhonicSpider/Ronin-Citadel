@@ -1,15 +1,16 @@
-// Which buttons a game server gets, by its state and the person's role. The
-// dashboard view draws them; the portal relay enforces the same roles.
+// Which buttons a game server gets, by its state and what the person may do. The
+// dashboard view draws them; the portal relay enforces the same permissions.
 
 (function () {
-  // Buttons for one server. The relay allows these to admins and owners only.
-  function serverControls(server, role) {
-    if (!server?.rsm_id || (role !== 'admin' && role !== 'owner')) return [];
+  function serverControls(server, permissions = []) {
+    if (!server?.rsm_id) return [];
+    const power = permissions.includes('servers.power');
+    const command = permissions.includes('console.command');
     const status = String(server.status || '').toLowerCase();
-    if (status === 'online')   return ['stop', 'restart', 'command'];
-    if (status === 'starting') return ['stop', 'restart'];
+    if (status === 'online')   return [...(power ? ['stop', 'restart'] : []), ...(command ? ['command'] : [])];
+    if (status === 'starting') return power ? ['stop', 'restart'] : [];
     if (status === 'unreachable') return [];   // the agent could not report it
-    return ['start'];
+    return power ? ['start'] : [];
   }
   window.RC_serverControls = serverControls;
 })();

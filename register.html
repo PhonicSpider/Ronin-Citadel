@@ -529,6 +529,11 @@
       return ok;
     }
 
+    // Coming from an invitation: the account has to use the address it was sent to.
+    if (new URLSearchParams(location.search).get('redirect')?.startsWith('/accept-invite')) {
+      document.getElementById('email').value = sessionStorage.getItem('rc_invite_email') ?? '';
+    }
+
     // ── Submit ────────────────────────────────────────────────────────
     document.getElementById('registerForm').addEventListener('submit', function (e) {
       e.preventDefault();
