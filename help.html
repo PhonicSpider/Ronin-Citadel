@@ -1066,6 +1066,10 @@
 <p><strong>List Players</strong> and <strong>Save World</strong> buttons. In the command box you can type <code>ServerChat hello</code> or <code>DestroyWildDinos</code>.</p>
 <h3 id="ark-survival-ascended--shutting-down">Shutting down</h3>
 <p>Click <strong>Shutdown</strong>. RSM saves the world, then shuts the server down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<div class="admonition warning">
+<p class="admonition-title">Wait for ARK to finish loading</p>
+<p>ARK takes about 2 to 3 minutes to load after <strong>Launch</strong>, and cannot save until it has. It is loaded when the console says <strong>advertising for join</strong> (the line "has successfully started!" comes much earlier). If you press <strong>Shutdown</strong> or <strong>Stop All</strong> before that, Server Manager 1.12.9-beta or newer asks first, because shutting down then closes it without saving. A shutdown or restart from Citadel, the API or a schedule does not ask. Saving at shutdown needs Server Manager 1.12.8-beta or newer.</p>
+</div>
 <h2 id="ark-survival-ascended--if-something-goes-wrong">If something goes wrong</h2>
 <details class="question">
 <summary>Buttons do nothing</summary>

@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "ark-loading-note",
+      "date": "2026-12-29",
+      "type": "feature",
+      "title": "ARK: Survival Ascended loading warning",
+      "text": "The server’s page now warns that ARK cannot save until it has finished loading, so stopping it too soon closes it without saving. Saving on stop needs Server Manager 1.12 beta."
+    },
+    {
       "id": "organization-roles",
       "date": "2026-12-29",
       "type": "feature",

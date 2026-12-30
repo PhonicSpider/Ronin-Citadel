@@ -556,6 +556,9 @@
 
   function controlsCard(server, found, buttons) {
     const parts = [buttons];
+    // The live state, not the stored one, so it matches the Status card.
+    const warning = window.RC_serverNote({ ...server, status: stateOf(server) });
+    if (warning) parts.push(el('p', 'server-note', warning));
     if (typeof found?.autoRestart === 'boolean') {
       const box = el('input');
       box.type = 'checkbox';
