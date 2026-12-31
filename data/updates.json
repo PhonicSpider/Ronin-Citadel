@@ -5,14 +5,14 @@
       "date": "2026-12-31",
       "type": "feature",
       "title": "Server history",
-      "text": "A server's page can show the last 30 days of players, time played, processor and memory use, crashes, start-up times and disk space. It is kept on your PC, and people who manage backups can clear it. It needs Server Manager beta 1.12.36 or newer, which is not out yet."
+      "text": "A server's page can show the last 30 days of players, time played, processor and memory use, crashes, start-up times and disk space. It is kept on your PC, and people who manage backups can clear it. It needs Server Manager beta 1.12.36 or newer."
     },
     {
       "id": "automatic-updates",
       "date": "2026-12-31",
       "type": "feature",
       "title": "Automatic game updates",
-      "text": "On a server's Backups and schedule window, choose to update when no one is on or after a countdown. It needs Server Manager beta 1.12.27 or newer, which is not out yet."
+      "text": "On a server's Backups and schedule window, choose to update when no one is on or after a countdown. It needs Server Manager beta 1.12.27 or newer."
     },
     {
       "id": "discord-integration",
