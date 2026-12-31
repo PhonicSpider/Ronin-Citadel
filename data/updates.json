@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "server-history",
+      "date": "2026-12-31",
+      "type": "feature",
+      "title": "Server history",
+      "text": "A server's page can show the last 30 days of players, time played, processor and memory use, crashes, start-up times and disk space. It is kept on your PC, and people who manage backups can clear it. It needs Server Manager beta 1.12.36 or newer, which is not out yet."
+    },
+    {
       "id": "automatic-updates",
       "date": "2026-12-31",
       "type": "feature",

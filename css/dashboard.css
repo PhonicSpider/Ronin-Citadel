@@ -308,6 +308,7 @@ button.tile, .tile-add { font: inherit; text-align: left; }
     & > #sidePanel > .card { flex: 1 1 0; min-height: 0; }
     & > #sidePanel > #quickPanel:not([hidden]) { display: flex; flex-direction: column; }
     & > #sidePanel .pl-list, & > #sidePanel .qa-list { flex: 1; max-height: none; }
+    & > #usagePanel { grid-column: 1 / -1; margin: 0; }
     & > #view > .server-details { grid-area: 4 / 1; }
     & > #view > .server-issues { grid-area: 4 / 2; }
   }
@@ -347,6 +348,7 @@ button.tile, .tile-add { font: inherit; text-align: left; }
     & > #viewFoot { order: 5; margin-bottom: 12px; }
     & > #sidePanel { order: 6; margin-bottom: 12px; }
     & > #view > .server-details { order: 7; }
+    & > #usagePanel { order: 8; margin-top: 12px; }
   }
 }
 
@@ -710,3 +712,42 @@ button.tile, .tile-add { font: inherit; text-align: left; }
 .dk-console > #consolePanel:not([hidden]) { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .dk-console .console-output { flex: 1; height: auto; min-height: 0; }
 .dk-console #viewFoot .command-form { margin: 0; padding: var(--space-sm); }
+
+/* Player and performance history */
+#usagePanel:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; }
+.dk-host #usagePanel > .card-title { display: none; }
+.hy-ranges { display: flex; gap: 6px; flex-wrap: wrap; }
+.hy-ranges .is-on { border-color: var(--cyan); color: var(--cyan); }
+.hy-tiles { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.hy-tiles > .hy-card { flex: 1 1 130px; }
+.hy-tiles b { display: block; font-size: var(--font-xl); white-space: nowrap; }
+.hy-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(340px, 45%)), 1fr)); gap: var(--space-sm); }
+.hy-card { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; min-width: 0; }
+.hy-card h4 { margin: 0 0 6px; font-size: var(--font-base); }
+.hy-card svg { display: block; touch-action: pan-y; }
+.hy-card svg text { fill: var(--text-dim); font-size: 11px; }
+.hy-card svg .hy-tip-text { fill: var(--text); }
+.hy-grid { stroke: var(--border); }
+.hy-line { fill: none; stroke: var(--cyan); stroke-width: 2; }
+.hy-fill { fill: var(--cyan); opacity: .12; }
+.hy-dot { fill: var(--cyan); }
+.hy-cross { stroke: var(--text-dim); }
+.hy-tip { fill: var(--bg); stroke: var(--border); }
+.hy-bars { list-style: none; margin: 0 0 6px; padding: 0; }
+.hy-bars li { display: grid; grid-template-columns: minmax(60px, 1fr) 3fr auto; gap: 8px; align-items: center; margin: 7px 0; }
+.hy-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hy-track i { display: block; height: 12px; background: var(--cyan); border-radius: 0 4px 4px 0; }
+.hy-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--font-base); color: var(--text-dim); }
+.hy-badge { display: inline-block; width: 18px; margin-right: 6px; text-align: center; border: 1px solid var(--text-dim); border-radius: 4px; font-size: 11px; color: var(--text); }
+.hy-badge.hy-crash { border-color: var(--red); }
+.hy-event { stroke: var(--text-dim); stroke-dasharray: 3 3; }
+.hy-mark rect { fill: var(--bg); stroke: var(--text-dim); }
+.hy-mark.hy-crash rect { stroke: var(--red); }
+.hy-card svg .hy-mark text { fill: var(--text); }
+.hy-bar { fill: var(--cyan); }
+.hy-log { list-style: none; margin: 0 0 6px; padding: 0; }
+.hy-log li { display: grid; grid-template-columns: 24px auto 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+.hy-sec { margin: var(--space-sm) 0 0; }
+.hy-clear { align-self: flex-start; }
+.hy-card > .hy-ranges { margin: 8px 0 4px; }
+.hy-off { border: 1px solid #8a5300; background: #160f00; color: #ffcc80; border-radius: 8px; padding: 12px 14px; }

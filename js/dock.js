@@ -78,7 +78,7 @@
       if (has('console')) Object.assign(spots, { players: [16, 9, 8, has('quick') ? 7 : 16], quick: [16, has('players') ? 16 : 9, 8, has('players') ? 9 : 16] });
       else Object.assign(spots, { players: [0, 9, has('quick') ? 16 : 24, 10], quick: [has('players') ? 16 : 0, 9, has('players') ? 8 : 24, 10] });
       const top = has('console') ? 25 : has('players') || has('quick') ? 19 : 9;
-      Object.assign(spots, { details: [0, top, 16, 10], issues: [16, top, 8, 10] });
+      Object.assign(spots, { details: [0, top, 16, 10], issues: [16, top, 8, 10], usage: [0, top + 10, 24, 18] });
     }
     return ids.map((id) => {
       const [x, y, w, h] = spots[id];
@@ -102,12 +102,12 @@
 
   // A panel added to the site later: keep the arrangement saved without it and put
   // the newcomer underneath.
-  function adopt(text, ids, added) {
+  function adopt(text, ids, added, height = 8) {
     if (!ids.includes(added)) return null;
     const tiles = readLayout(text, ids.filter(id => id !== added));
     if (!tiles) return null;
     const y = Math.max(0, ...tiles.map(t => t.y + t.h));
-    return [...tiles, { ...fit({ x: 0, y, w: COLS, h: 8 }), tabs: [added], active: added }];
+    return [...tiles, { ...fit({ x: 0, y, w: COLS, h: height }), tabs: [added], active: added }];
   }
 
   // ── The page ──────────────────────────────────────────────────────────────
@@ -341,12 +341,13 @@
     }
     builtFor = ids.join();
     root.hidden = false;
-    let saved = null, older = null;
+    let saved = null, older = null, beforeUsage = null;
     try {
       saved = localStorage.getItem(KEY + builtFor);
       older = localStorage.getItem(KEY + ids.filter(id => id !== 'health').join());
+      beforeUsage = localStorage.getItem(KEY + ids.filter(id => id !== 'usage').join());
     } catch { /* storage blocked: start from the default */ }
-    tiles = readLayout(saved, ids) ?? adopt(older, ids, 'health') ?? arrange(ids);
+    tiles = readLayout(saved, ids) ?? adopt(older, ids, 'health') ?? adopt(beforeUsage, ids, 'usage', 18) ?? arrange(ids);
     render();
     return hosts;
   }

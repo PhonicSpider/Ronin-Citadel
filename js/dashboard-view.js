@@ -564,6 +564,7 @@
       can('quick-actions') && { id: 'quick', title: 'Quick actions', nodes: [node('quickPanel')] },
       { id: 'details', title: 'Details' },
       { id: 'issues', title: 'Errors and warnings' },
+      { id: 'usage', title: 'History', nodes: [node('usagePanel')] },
     ].filter(Boolean);
   }
 
@@ -799,6 +800,14 @@
     } : null);
   }
 
+  // The history asks the PC itself, so it only needs to know which server this is.
+  function drawUsage() {
+    const server = route.page === 'server' ? currentServer() : null;
+    window.RC_usage.sync(server?.rsm_id ? {
+      key: `${machine().id}:${server.rsm_id}`, machineId: machine().id, serverId: server.rsm_id, online: isOnline(),
+    } : null);
+  }
+
   let footFor = null;
   function drawFoot() {
     const server = route.page === 'server' ? currentServer() : null;
@@ -949,6 +958,7 @@
     drawFoot();
     drawQuickMenu();
     drawPlayers();
+    drawUsage();
 
     const server = route.page === 'server' ? currentServer() : null;
     byId('pageTitle').textContent = route.page === 'machines' ? 'Machines'
