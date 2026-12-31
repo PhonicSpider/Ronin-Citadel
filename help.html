@@ -171,13 +171,13 @@
 </tr>
 </tbody>
 </table></div>
-<p>The gear next to a server in the list lets you <strong>Edit Launch Settings</strong>, <strong>Open Server Folder</strong> or <strong>Delete Server</strong>. Deleting removes it from RSM's list; the files stay on your disk.</p>
-<p>In Launch Settings, the port and password are what RSM uses to send commands, so they have to match the game's own settings. A warning appears there when a port does not match, or when another server uses the same one. Program files and start-up options are under <strong>Advanced</strong>.</p>
+<p>Open a server and go to its <strong>Settings</strong> tab to change its <strong>Launch settings</strong> and ports, turn on Auto-Restart, open its folder or delete it. Deleting removes it from Server Manager's list; you are asked first, and can keep or delete its files.</p>
+<p>In Launch settings, the port and password are what RSM uses to send commands, so they have to match the game's own settings. A warning appears there when a port does not match, or when another server uses the same one. Program files and start-up options are under <strong>Advanced</strong>.</p>
 <h2 id="getting-started--letting-friends-connect">Letting friends connect</h2>
 <p>Two doors are usually in the way.</p>
 <ol>
 <li><strong>Windows Firewall</strong> on your computer. On the server's screen, click <strong>Apply Rules</strong> (RSM must be running as Administrator).</li>
-<li><strong>Your router</strong>, only for friends outside your home. Sign in to the router (the address and password are often on a sticker on it), find <strong>Port forwarding</strong>, and forward the ports listed on your game's page to your computer's local address. Router menus differ, so your router's manual is the best guide.</li>
+<li><strong>Your router</strong>, only for friends outside your home. Only you, the host, do this. Your friends change nothing on their routers. Sign in to the router (the address and password are often on a sticker on it), find <strong>Port forwarding</strong>, and forward the ports listed on your game's page to your computer's local address. Router menus differ, so your router's manual is the best guide.</li>
 </ol>
 <p>Friends on your home network connect to your computer's local address. Friends elsewhere use your public address, which you can find by searching "what is my IP". Share it only with people you trust.</p>
 <div class="admonition danger">
@@ -262,7 +262,7 @@
 <li><strong>A page for each server:</strong> CPU, RAM, players and how long it has been online.</li>
 <li><strong>Controls:</strong> Start, Restart, Stop, Force kill, Back up, and <strong>Restart if it crashes</strong>.</li>
 <li><strong>Console:</strong> watch it live, send commands, or pick one from <strong>Quick actions</strong>.</li>
-<li><strong>Details:</strong> backup and daily restart settings, the ports players use, the world name and the player limit. The portal can only read these. A dash means RSM could not find it for that game.</li>
+<li><strong>Details:</strong> backup and schedule settings, the ports players use, the world name and the player limit. A dash means RSM could not find it for that game. Changing schedules needs a switch on your PC (see below).</li>
 <li><strong>Firewall:</strong> view and change the Windows Firewall rules RSM looks after.</li>
 </ul>
 <p>On a phone, a server page splits into <strong>Stats</strong> and <strong>Details</strong> tabs.</p>
@@ -289,12 +289,36 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Allow restore, updates and schedules from Citadel</strong></td>
-<td style="text-align: left;">Change backup and restart times, restore a backup to a stopped server, and update a game</td>
+<td style="text-align: left;">Change schedules, restore a backup to a stopped server, and update a game. A restart countdown and cancelling one work without it</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Show this PC's health checks on Citadel</strong></td>
+<td style="text-align: left;">See the results of the PC health card: each check's result and one sentence about it. Needs 1.12.13 or newer</td>
 </tr>
 </tbody>
 </table></div>
 <p>Removing a server keeps its files. Choosing to uninstall it as well deletes the folder, and only if Server Manager downloaded it after this version, no other server uses it, and its world could be backed up first. Mods and other extra files in that folder are not in the backup.</p>
+<h2 id="portal--what-server-manager-tells-citadel-for-alerts">What Server Manager tells Citadel for alerts</h2>
+<p>While connected, Server Manager tells Citadel when:</p>
+<ul>
+<li>a server starts, stops, crashes, does not start, or is closed without saving</li>
+<li>it restarts a server by itself (after a crash, on schedule or after the PC reboots), or that fails</li>
+<li>a game update is found, finishes or fails, or an automatic backup fails</li>
+<li>a new Server Manager is found or installed</li>
+<li>a countdown starts, is delayed, is cancelled or is given up, with the time it ends</li>
+</ul>
+<p>Each message is only which server, the time and a short code. No names of players, console text, passwords, addresses or folders. The last 24 hours (at most 1,000) are kept on your PC so nothing is missed if the connection drops. Citadel uses them for Discord alerts, which are off until you turn them on there. Needs Server Manager 1.12.18 or newer.</p>
+<h2 id="portal--discord">Discord</h2>
+<p>Citadel can send your server alerts to Discord, and people can start, stop and restart servers from there. It needs a Discord bot that supports Citadel, and Server Manager 1.12.18 or newer.</p>
+<ol>
+<li><strong>The owner connects the bot.</strong> On your organisation's <strong>Discord</strong> page in Citadel, make a connection, get the code and give it to the bot. Then choose which servers send alerts and which accept commands. Both are off until you turn them on.</li>
+<li><strong>Each person links their Discord.</strong> In their Citadel account settings they ask for a code, give it to the bot in Discord, then confirm on the same page.</li>
+</ol>
+<p>A command from Discord only works if that person's role in Citadel lets them start and stop servers. Stop and restart ask you to confirm in Discord. A server that is still loading is not closed.</p>
+<h2 id="portal--pc-health">PC health</h2>
+<p>The home screen has a <strong>PC health</strong> card. Press <strong>Check this PC</strong> and it looks at disk space, memory, updates waiting for a restart, sleep settings, Windows Firewall, unexpected shutdowns and how long your Windows gets security updates. It only reads, changes nothing and needs no administrator rights. A check it cannot read says <strong>Not checked</strong>, never <strong>OK</strong>. Needs 1.12.12 or newer.</p>
 <h2 id="portal--who-can-do-what">Who can do what</h2>
+<p>These are the roles as they come. The owner can change what Viewer, Moderator and Admin may do, add roles of their own, and give one person extra permissions.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -303,6 +327,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: left;"><strong>Viewer</strong></td>
+<td style="text-align: left;">See the organisation and its PCs, not the game servers</td>
+</tr>
 <tr>
 <td style="text-align: left;"><strong>Moderator</strong></td>
 <td style="text-align: left;">Look only: servers, players and machine figures</td>
@@ -342,10 +370,30 @@
 </ol>
 <p>RSM first copies the world you have now, marked <strong>before a restore</strong>, so you can change your mind.</p>
 <h2 id="upkeep--game-updates">Game updates</h2>
-<p><strong>Update game</strong> warns the players, stops the server, backs it up, downloads the new version and starts it again. Servers that share one game folder are all stopped for it. If the backup cannot be made, nothing is changed and the servers start again. If the download fails, they stay stopped.</p>
+<p><strong>Update game…</strong> asks when: now, after a countdown or at a date and time. When it starts it stops the server, backs it up, downloads the new version and starts it again. Servers that share one game folder are all stopped for it. If the backup cannot be made, nothing is changed and the servers start again. If the download fails, they stay stopped.</p>
 <p>RSM cannot do this for Minecraft or Terraria (download the new server from their websites), or for a copy installed through your own Steam library (Steam updates that one).</p>
-<h2 id="upkeep--restart-every-day">Restart every day</h2>
-<p>Long-running servers often slow down. Turn on <strong>Restart every day at</strong> and pick a quiet hour. Players get a warning 10 minutes and 1 minute before, where the game allows messages. The world is backed up while the server is stopped. A server you stopped yourself is never started by this.</p>
+<h2 id="upkeep--restart-or-update-with-a-countdown">Restart or update with a countdown</h2>
+<p>Click <strong>Restart server…</strong> or <strong>Update game…</strong> and choose:</p>
+<ul>
+<li><strong>In 5 minutes</strong>, which is already chosen</li>
+<li><strong>Now</strong>, with no warning</li>
+<li>a number of minutes, up to 1440 (one day)</li>
+<li>a date and time. More than a day ahead is saved as a one-time schedule.</li>
+</ul>
+<p>Pick how many minutes before the end the players are warned. While the countdown runs, a bar at the top of the server shows the time left, with <strong>Delay</strong> and <strong>Cancel</strong>. Players are told when you delay or cancel. Stopping or restarting the server yourself cancels it, and so does closing Server Manager.</p>
+<p>A countdown that ends while the server is still loading waits until it has loaded. If a backup or update is running, it waits up to 30 minutes and then gives up.</p>
+<p>Space Engineers can take about a minute to shut down, so its restarts take that much longer. Server Manager says so when you pick one.</p>
+<h2 id="upkeep--schedules">Schedules</h2>
+<p>Long-running servers often slow down, so a daily restart at a quiet hour helps. Click <strong>Add a schedule</strong> for a restart, update or backup, <strong>every day</strong>, on <strong>chosen days</strong> or <strong>once</strong>. A server can have up to 20.</p>
+<ul>
+<li>A restart or update counts down first, starting at your largest warning time.</li>
+<li>A scheduled restart needs the server to be running. A server you stopped yourself is never started by it.</li>
+<li>A scheduled backup also runs while the server is stopped. A scheduled update on a stopped server leaves it stopped.</li>
+<li>Times use this PC's clock. A time missed while the PC was off or asleep is skipped, not run late.</li>
+</ul>
+<p>The restart is backed up while the server is stopped.</p>
+<h2 id="upkeep--games-that-cannot-warn-players">Games that cannot warn players</h2>
+<p>Some games have no command for a message, including Valheim, Satisfactory, Enshrouded, Icarus, Unturned, Arma Reforger, Abiotic Factor, Core Keeper, Soulmask and Sons of the Forest. Server Manager says so before you start a countdown. Tell your players another way.</p>
 <h2 id="upkeep--start-after-the-pc-restarts">Start after the PC restarts</h2>
 <p>Turn on <strong>Start this server after the PC restarts</strong> for the servers you want back after a Windows update or a power cut. You also need <strong>Launch Manager on Windows Startup</strong> (in <strong>App Settings</strong>), and Windows must be signed in.</p>
 <p>Servers start one at a time. RSM skips one if there does not seem to be enough free memory, and says so in its console.</p>
@@ -369,18 +417,18 @@
 <ol>
 <li>Read the <strong>Live Console</strong> and the log on <strong>Network Home</strong>. The last lines usually say why.</li>
 <li>Check the settings your game's page lists. If you added the server yourself with the full settings screen, make sure passwords and settings files are in place.</li>
-<li>Click the gear next to the server, <strong>Edit Launch Settings</strong>, and check that the program and folder still exist.</li>
+<li>Open the server, go to <strong>Settings</strong>, and under <strong>Launch settings</strong> check that the program and folder still exist.</li>
 <li>Undo recent changes to the arguments. A missing quote mark is enough to stop a server.</li>
 <li>Run RSM as Administrator.</li>
 </ol>
 </details>
 <details class="question">
 <summary>The console stays empty</summary>
-<p>Give the server a few minutes: large games write nothing while loading. If it stays empty, the log box in <strong>Edit Launch Settings</strong> must point to the file the game writes, as described on your game's page. Palworld never shows console text.</p>
+<p>Give the server a few minutes: large games write nothing while loading. If it stays empty, the log box in <strong>Launch settings</strong> (on the server's <strong>Settings</strong> tab) must point to the file the game writes, as described on your game's page. Palworld never shows console text.</p>
 </details>
 <details class="question">
 <summary>Buttons and commands do nothing, or there is no player count</summary>
-<p>Wait until the server has finished loading. Then check that the port and password in <strong>Edit Launch Settings</strong> are exactly the ones the server uses, and that you restarted the server after changing them. Some games have no commands at all: their page says so.</p>
+<p>Wait until the server has finished loading. Then check that the port and password in <strong>Launch settings</strong> (on the server's <strong>Settings</strong> tab) are exactly the ones the server uses, and that you restarted the server after changing them. Some games have no commands at all: their page says so.</p>
 </details>
 <details class="question">
 <summary>Edit Config shows an empty file or \"Could not read file\"</summary>
@@ -398,7 +446,7 @@
 <details class="question">
 <summary>Two servers get in each other's way</summary>
 <p>Every server needs its own folder and its own ports. Some games share default ports, for example Space Engineers and Sons of the Forest both use <code>27016</code>.</p>
-<p><strong>Commands go to the wrong server, or one server has no player count:</strong> two servers have the same RCON or API port. Only one of them can answer on it. Change one in the game's settings and in <strong>Edit Launch Settings</strong>, then restart that server. Launch Settings warns you about this.</p>
+<p><strong>Commands go to the wrong server, or one server has no player count:</strong> two servers have the same RCON or API port. Only one of them can answer on it. Change one in the game's settings and in <strong>Launch settings</strong> (on the server's <strong>Settings</strong> tab), then restart that server. Launch Settings warns you about this.</p>
 </details>
 <details class="question">
 <summary>A server is running but RSM shows it as Offline</summary>
@@ -1069,6 +1117,10 @@
 <div class="admonition warning">
 <p class="admonition-title">Wait for ARK to finish loading</p>
 <p>ARK takes about 2 to 3 minutes to load after <strong>Launch</strong>, and cannot save until it has. It is loaded when the console says <strong>advertising for join</strong> (the line "has successfully started!" comes much earlier). If you press <strong>Shutdown</strong> or <strong>Stop All</strong> before that, Server Manager 1.12.9-beta or newer asks first, because shutting down then closes it without saving. A shutdown or restart from Citadel, the API or a schedule does not ask. Saving at shutdown needs Server Manager 1.12.8-beta or newer.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Do not close ARK's own window</p>
+<p>ARK opens a console window of its own. Closing it stops the server at once without saving, and Server Manager records a crash. Stop the server with <strong>Shutdown</strong> instead.</p>
 </div>
 <h2 id="ark-survival-ascended--if-something-goes-wrong">If something goes wrong</h2>
 <details class="question">
@@ -2344,6 +2396,14 @@
 <p><strong>List Players</strong> and <strong>Save</strong> buttons. In the command box: <code>servermsg "hello"</code> or <code>help</code>.</p>
 <h3 id="project-zomboid--shutting-down">Shutting down</h3>
 <p>Click <strong>Shutdown</strong>. RSM types <code>quit</code>, which saves. Java can stay open afterwards, so RSM closes it after 30 seconds. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
+<h2 id="project-zomboid--adding-mods">Adding mods</h2>
+<p>Stop the server, open the <strong>Mods</strong> tab and click <strong>Add mod</strong>.</p>
+<ol>
+<li>Under <strong>Source</strong>, choose <strong>Steam Workshop</strong>, then paste the number at the end of the mod's Workshop page address.</li>
+<li>In <strong>Mod ID</strong>, type the Mod ID written at the bottom of that page. Separate several with <code>;</code>.</li>
+<li>Click <strong>Add</strong>, then start the server.</li>
+</ol>
+<p>Many mods need another mod. Add the one it requires the same way, or the game leaves both out. Friends get the mods automatically when they join.</p>
 <h2 id="project-zomboid--if-something-goes-wrong">If something goes wrong</h2>
 <details class="question">
 <summary>No player count</summary>
