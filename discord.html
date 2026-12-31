@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080808">
+  <title>Ronin Citadel — Discord alerts</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <style>
+    .dc-narrow { max-width: 620px; }
+    #view > * + * { margin-top: 16px; }
+    .dc-scroll { overflow-x: auto; }
+    .dc-table { width: 100%; border-collapse: collapse; }
+    .dc-table th, .dc-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .dc-table th { font-size: var(--font-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+    .dc-switch { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .dc-note { font-size: var(--font-sm); color: var(--text-dim); margin-top: var(--space-sm); }
+    .dc-code {
+      font: 700 34px Consolas, monospace; letter-spacing: 0.14em; display: inline-block; padding: 12px 18px;
+      background: var(--bg); border: 1px solid var(--cyan); border-radius: var(--radius-md);
+    }
+    .dc-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--space-md); }
+    .dc-state { display: inline-block; border: 1px solid var(--border-2); border-radius: 20px; padding: 0 9px; font-size: var(--font-xs); white-space: nowrap; }
+    .dc-state.ok    { color: #44dd88; border-color: #1b7f4d; }
+    .dc-state.quiet { color: #e6a817; border-color: rgba(200,140,0,0.6); }
+    ol.dc-steps { margin: var(--space-md) 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+<div class="dash-layout">
+  <div class="sidebar-overlay"></div>
+
+  <aside class="dash-sidebar">
+    <a href="/" class="sidebar-logo" style="text-decoration:none; color:inherit;">
+      <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
+    </a>
+    <div class="sb-section">
+      <div class="sb-label">Portal</div>
+      <nav class="side-nav">
+        <a href="" class="side-nav-item" data-nav="dashboard" id="navDashboard">⛩ Dashboard</a>
+        <a href="" class="side-nav-item" data-nav="orgs"      id="navOrgs">⊞ Organizations</a>
+        <a href="" class="side-nav-item" data-nav="servers"   id="navMachines">⚙ Machines</a>
+        <a href="" class="side-nav-item" data-nav="settings"  id="navSettings">◎ Account</a>
+      </nav>
+    </div>
+    <div class="sb-footer">
+      <a href="#" class="logout-btn">↩ Logout</a>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <button class="sb-toggle" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb">
+        <span class="crumb active" id="crumbOrg"></span>
+        <span class="crumb-sep">›</span>
+        <span class="crumb active">Discord alerts</span>
+      </div>
+      <div class="topbar-user">
+        <span class="user-name"></span>
+        <div class="user-avatar"></div>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="pageTitle">Discord alerts</h1>
+          <div class="page-sub" id="pageSub">Hear in Discord when a server crashes, starts, stops or has an update.</div>
+        </div>
+      </div>
+      <div id="pageAlert" class="alert" role="alert" style="display:none; margin-bottom:16px;"></div>
+      <div id="view"><div class="loading-text">Loading…</div></div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/router.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/discord.js"></script>
+<script src="/js/cookie-notice.js" defer></script>
+</body>
+</html>

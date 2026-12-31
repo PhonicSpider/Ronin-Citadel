@@ -52,13 +52,39 @@
       inputs[key] = node;
       return el('td', '', node);
     });
-    inputs.scheduledRestarts = input('checkbox', plan.scheduledRestarts, `${plan.name}: set daily restarts from the website`);
     const read = () => ({
       ...Object.fromEntries(PLAN_FIELDS.map(([key]) =>
         [key, PRICES.includes(key) ? Math.round(Number(inputs[key].value) * 100) : Number(inputs[key].value)])),
-      scheduledRestarts: inputs.scheduledRestarts.checked,
     });
-    return { row: el('tr', '', el('th', '', plan.name), ...cells, el('td', '', inputs.scheduledRestarts)), read };
+    return { row: el('tr', '', el('th', '', plan.name), ...cells), read };
+  }
+
+  const PART_NAMES = { org: 'Organization', seat: 'Seat' };
+  const PERIOD_NAMES = { monthly: 'a month', yearly: 'a year' };
+
+  // One block per product: an on-sale box and a price box for each thing it sells.
+  function productBlock(product) {
+    const onSale = input('checkbox', product.onSale, `${product.name}: on sale`);
+    const prices = product.periods.map((period) => ({
+      period,
+      parts: product.parts.map((part) => {
+        const cents = product.prices[period]?.[part];
+        const node = input('number', cents ? cents / 100 : '', `${product.name}: ${PART_NAMES[part]} ${PERIOD_NAMES[period]} ($)`);
+        node.min = '0.01';
+        node.step = '0.01';
+        node.placeholder = 'Not set';
+        return { part, node };
+      }),
+    }));
+    const fields = prices.flatMap(({ period, parts }) => parts.map(({ part, node }) =>
+      el('label', '', `${PART_NAMES[part]} ${PERIOD_NAMES[period]} ($) `, node)));
+    const block = el('fieldset', 'bill-form', el('legend', '', product.name), el('label', '', onSale, ' On sale'), ...fields);
+    const read = () => ({
+      onSale: onSale.checked,
+      prices: Object.fromEntries(prices.map(({ period, parts }) => [period,
+        Object.fromEntries(parts.map(({ part, node }) => [part, node.value ? Math.round(Number(node.value) * 100) : null]))])),
+    });
+    return { id: product.id, block, read };
   }
 
   function draw(data) {
@@ -75,6 +101,11 @@
     byId('billPlanRows').replaceChildren(...rows.map(([, r]) => r.row));
     byId('billSavePlans').onclick = () => save('/plans',
       { plans: Object.fromEntries(rows.map(([id, r]) => [id, r.read()])) }, 'Plans saved.');
+
+    const blocks = data.products.map(productBlock);
+    byId('billProducts').replaceChildren(...blocks.map((b) => b.block));
+    byId('billSaveProducts').onclick = () => save('/products',
+      { products: Object.fromEntries(blocks.map((b) => [b.id, b.read()])) }, 'Products saved.');
 
     byId('billOrgRows').replaceChildren(...(data.organizations.length
       ? data.organizations.map(o => el('tr', '', ...[o.name, o.slug, data.plans[o.plan].name,

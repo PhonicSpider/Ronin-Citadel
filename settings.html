@@ -312,10 +312,32 @@
         </div>
 
         <!-- ── Active sessions ── -->
+        <div class="section-card" id="backup-email" style="margin-top:16px;">
+          <div class="section-title" style="margin-bottom:4px;">Backup email</div>
+          <div class="section-sub" style="margin-bottom:var(--space-md);">A second address. If you lose two-step sign-in, support asks for a code sent to both.</div>
+          <div id="backupCurrent" class="section-sub"></div>
+          <form id="backupForm">
+            <div class="field"><label class="field-label" for="backupAddress">Backup email</label>
+              <input class="field-input" type="email" id="backupAddress" required autocomplete="email"></div>
+            <div class="field"><label class="field-label" for="backupPassword">Your password</label>
+              <input class="field-input" type="password" id="backupPassword" required autocomplete="current-password"></div>
+            <div class="field" id="backupTotpField" hidden><label class="field-label" for="backupTotp">Two-step code</label>
+              <input class="field-input" type="text" id="backupTotp" inputmode="numeric" maxlength="12" autocomplete="one-time-code"></div>
+            <button class="btn btn-primary" type="submit">Send code</button>
+            <button class="btn btn-ghost" type="button" id="backupRemove" hidden>Remove backup email</button>
+          </form>
+          <form id="backupConfirm" hidden>
+            <div class="field"><label class="field-label" for="backupCode">Code from that address</label>
+              <input class="field-input" type="text" id="backupCode" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8"></div>
+            <button class="btn btn-primary" type="submit">Confirm</button>
+          </form>
+          <div id="backupAlert" class="alert" style="display:none; margin:14px 0 0;"></div>
+        </div>
+
         <div class="section-card" id="sessions" style="margin-top:16px;">
           <div class="section-title" style="margin-bottom:4px;">Where you're signed in</div>
           <div class="section-sub" style="margin-bottom:var(--space-md);">
-            Every browser or device signed in to your account. If you don't recognise one, sign it out and change your password.
+            Every browser or device signed in to your account. If you don't recognise one, sign it out and change your password. Signing out of all other devices also unlinks your Discord.
           </div>
 
           <div id="sessionList" aria-live="polite">
@@ -327,6 +349,16 @@
           <div class="modal-actions" style="margin-top:var(--space-md);">
             <button class="btn btn-ghost" id="sessionsRevokeOthersBtn" type="button" hidden>Sign out of all other devices</button>
           </div>
+        </div>
+
+        <!-- ── Discord ── -->
+        <div class="section-card" id="discordCard" style="margin-top:16px;" hidden>
+          <div class="section-title" style="margin-bottom:4px;">Link your Discord account</div>
+          <div class="section-sub" style="margin-bottom:var(--space-md);">
+            So you can start, stop or restart servers from Discord, where your role here allows it. Each person does this once, for each Discord server.
+          </div>
+          <div id="discordAlert" class="alert" role="alert" style="display:none; margin-bottom:var(--space-md);"></div>
+          <div id="discordBody"></div>
         </div>
 
         <!-- ── Your data ── -->
@@ -531,6 +563,8 @@
 <script src="/js/router.js"></script>
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/backup-email.js?v=20261231a"></script>
+<script src="/js/discord-link.js"></script>
 <script>
   let _fullUser    = null;
   let _otpauthUrl  = '';
@@ -545,6 +579,7 @@
     }
     await loadProfile();
     loadSessions();
+    loadDiscordLinks();
   });
 
   // ── Your data: export and account deletion ────────────────────────────────

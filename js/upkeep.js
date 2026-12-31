@@ -36,10 +36,15 @@
   const afterBoot = input('checkbox');
   const save = el('button', 'btn btn-primary', 'Save schedule');
   save.type = 'submit';
+  // A PC that can count down takes a list of times; the daily restart is one row.
+  let schedules = [];
+  const times = el('div', 'up-times');
+  const restartField = field('Restart every day at (empty is off)', restartAt);
   const schedule = el('form', 'as-fields',
+    times,
     field('Automatic backup every … hours (0 is off)', every),
     field('Backups to keep', keep),
-    field('Restart every day at (empty is off)', restartAt),
+    restartField,
     el('label', 'as-check', afterBoot, el('span', '', 'Start this server after the PC reboots')),
     el('div', 'btn-row', save));
 
@@ -93,12 +98,98 @@
     keep.value = data.settings.keep;
     restartAt.value = data.settings.restartAt;
     afterBoot.checked = data.settings.startAfterBoot;
+    ctx.data = data;
+    schedules = data.supportsSchedules ? [...(data.schedules ?? [])] : null;
+    restartField.hidden = Boolean(schedules);
+    drawTimes();
     update.disabled = !data.canUpdate || Boolean(data.busy);
     updateNote.textContent = data.canUpdate
       ? 'Warns players, stops the server, backs up the world, downloads the update and starts it again.'
       : data.updateProblem;
     list.replaceChildren(...(data.backups.length ? data.backups.map(backupRow) : [el('li', 'dim', 'No backups yet.')]));
     say(data.busy ? `This server is ${data.busy}.` : data.failure ?? '', data.busy || data.failure ? 'is-warn' : '');
+  }
+
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const WHAT = { restart: 'Restart', update: 'Update game', backup: 'Back up' };
+  const whenText = (s) => (s.repeat === 'daily' ? `Every day at ${s.time}`
+    : s.repeat === 'once' ? `Once, ${s.date} at ${s.time}`
+    : `${s.days.map((d) => DAYS[d]).join(', ')} at ${s.time}`);
+  const warnText = (s) => (s.what === 'backup' ? 'The server keeps running, so no warning'
+    : s.warnings.length ? `Warns ${s.warnings.join(', ')} min before` : 'No warning');
+  const unsaved = () => say('Not saved yet. Press Save schedule.', 'is-warn');
+
+  function timeRow(title, detail, edit, remove) {
+    return el('li', '', el('span', '', title, el('small', 'dim', ` ${detail}`)),
+      el('span', 'btn-row', button('btn btn-ghost', 'Edit', edit), button('btn btn-ghost', 'Remove', remove)));
+  }
+
+  function drawTimes() {
+    times.replaceChildren();
+    if (!schedules) return;
+    const rows = schedules.map((s, i) => timeRow(WHAT[s.what], `${whenText(s)}. ${warnText(s)}`,
+      () => editTime(i), () => { schedules.splice(i, 1); drawTimes(); unsaved(); }));
+    if (restartAt.value) {
+      rows.unshift(timeRow('Restart', `Every day at ${restartAt.value}. Warns 10, 1 min before`,
+        () => { restartField.hidden = false; restartAt.focus(); },
+        () => { restartAt.value = ''; restartField.hidden = true; drawTimes(); unsaved(); }));
+    }
+    const clock = ctx.data.clock?.timeZone;
+    times.append(
+      el('ul', 'up-list', ...(rows.length ? rows : [el('li', 'dim', 'Nothing is scheduled.')])),
+      el('small', 'dim', `Times are the PC's clock${clock ? ` (${clock})` : ''}. A time missed while the PC is off is skipped.`),
+      el('div', 'btn-row', button('btn btn-ghost', '+ Add to schedule', () => editTime(-1))));
+  }
+
+  // The form for one schedule. `index` is -1 for a new one.
+  function editTime(index) {
+    const given = schedules[index] ?? { what: 'restart', repeat: 'daily', time: '05:00', warnings: window.RC_countdown.usual() };
+    const select = (options, value) => {
+      const node = el('select', 'modal-input', ...options.map(([v, text]) => Object.assign(el('option', '', text), { value: v })));
+      node.value = value;
+      return node;
+    };
+    const what = select(Object.entries(WHAT), given.what);
+    const repeat = select([['once', 'Once'], ['daily', 'Every day'], ['weekdays', 'Chosen days']], given.repeat);
+    const date = input('date', { value: given.date ?? '' });
+    const time = input('time', { value: given.time, required: true });
+    const boxes = DAYS.map((name, d) => input('checkbox', { checked: given.days?.includes(d) ?? false }));
+    const days = el('div', 'cd-chips', ...boxes.map((box, d) => el('label', 'as-check', box, el('span', '', DAYS[d]))));
+    const dateField = field('Date', date);
+    const picker = window.RC_countdown.warnings(given.warnings);
+    const shape = () => {
+      days.hidden = repeat.value !== 'weekdays';
+      dateField.hidden = repeat.value !== 'once';
+      picker.node.hidden = what.value === 'backup';
+    };
+    what.addEventListener('change', shape);
+    repeat.addEventListener('change', shape);
+    shape();
+    const done = () => {
+      const chosen = boxes.flatMap((box, d) => (box.checked ? [d] : []));
+      if (!time.value) return say('Choose a time.', 'is-error');
+      if (repeat.value === 'once' && !date.value) return say('Choose a date.', 'is-error');
+      if (repeat.value === 'weekdays' && !chosen.length) return say('Choose at least one day.', 'is-error');
+      const next = {
+        ...(given.id ? { id: given.id } : {}), what: what.value, repeat: repeat.value, time: time.value,
+        ...(repeat.value === 'once' ? { date: date.value } : {}),
+        ...(repeat.value === 'weekdays' ? { days: chosen } : {}),
+        warnings: what.value === 'backup' ? [] : picker.values(),
+      };
+      if (index < 0) schedules.push(next); else schedules[index] = next;
+      drawTimes();
+      unsaved();
+    };
+    const editor = el('div', 'up-edit', field('What', what), field('How often', repeat), dateField, days,
+      field('Time', time), picker.node,
+      el('div', 'btn-row', button('btn btn-primary', index < 0 ? 'Add' : 'Done', done), button('btn btn-ghost', 'Back', () => { drawTimes(); say(''); })));
+    // Enter adds this entry; on its own it would save the schedule without it.
+    editor.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.defaultPrevented || e.target.tagName !== 'INPUT') return;
+      e.preventDefault();
+      done();
+    });
+    times.replaceChildren(editor);
   }
 
   function backupRow(backup) {
@@ -135,11 +226,16 @@
     save.disabled = true;
     say('Saving…');
     try {
-      await send('/schedule', 'PUT', { settings: {
+      const saved = await send('/schedule', 'PUT', { settings: {
         backupEveryHours: every.valueAsNumber, keep: keep.valueAsNumber,
         restartAt: restartAt.value, startAfterBoot: afterBoot.checked,
-      } });
-      if (ctx === mine) say('Schedule saved.');
+      }, ...(schedules ? { schedules } : {}) });
+      if (ctx === mine) {
+        if (schedules && saved.schedules) schedules = [...saved.schedules];   // now with their ids
+        restartField.hidden = Boolean(schedules);
+        drawTimes();
+        say('Schedule saved.');
+      }
     } catch (err) {
       if (ctx === mine) say(err.message, 'is-error');
     } finally {
@@ -148,8 +244,20 @@
   });
 
   async function confirmUpdate() {
+    if (schedules) {
+      const mine = ctx;
+      return window.RC_countdown.ask({
+        machineId: mine.machine.id, server: mine.server, what: 'update',
+        canMessage: mine.data.canMessage, clock: mine.data.clock,
+        now: () => updateNow(), started: () => { if (ctx === mine) dialog.close(); },
+      });
+    }
     if (update.textContent !== 'Confirm update?') { update.textContent = 'Confirm update?'; return; }
     update.textContent = 'Update game';
+    updateNow();
+  }
+
+  async function updateNow() {
     update.disabled = true;
     const mine = ctx;
     try {

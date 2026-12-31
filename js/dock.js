@@ -71,6 +71,7 @@
       const each = (has('log') ? 12 : 24) / lists.length;
       lists.forEach((id, i) => { spots[id] = [i * each, 14, each, 11]; });
       spots.log = [12, 14, 12, 11];
+      spots.health = [0, 25, 24, 8];
     } else {
       const side = has('console') && (has('players') || has('quick'));
       Object.assign(spots, { figures: [0, 0, 16, 9], controls: [16, 0, 8, 9], console: [0, 9, side ? 16 : 24, 16] });
@@ -97,6 +98,16 @@
     } catch {
       return null;   // missing or damaged: start from the default
     }
+  }
+
+  // A panel added to the site later: keep the arrangement saved without it and put
+  // the newcomer underneath.
+  function adopt(text, ids, added) {
+    if (!ids.includes(added)) return null;
+    const tiles = readLayout(text, ids.filter(id => id !== added));
+    if (!tiles) return null;
+    const y = Math.max(0, ...tiles.map(t => t.y + t.h));
+    return [...tiles, { ...fit({ x: 0, y, w: COLS, h: 8 }), tabs: [added], active: added }];
   }
 
   // ── The page ──────────────────────────────────────────────────────────────
@@ -330,9 +341,12 @@
     }
     builtFor = ids.join();
     root.hidden = false;
-    let saved = null;
-    try { saved = localStorage.getItem(KEY + builtFor); } catch { /* storage blocked: start from the default */ }
-    tiles = readLayout(saved, ids) ?? arrange(ids);
+    let saved = null, older = null;
+    try {
+      saved = localStorage.getItem(KEY + builtFor);
+      older = localStorage.getItem(KEY + ids.filter(id => id !== 'health').join());
+    } catch { /* storage blocked: start from the default */ }
+    tiles = readLayout(saved, ids) ?? adopt(older, ids, 'health') ?? arrange(ids);
     render();
     return hosts;
   }
@@ -351,5 +365,5 @@
     });
   }
 
-  window.RC_dock = { show, readLayout, arrange, settle, fit, group, ungroup, onWidthChange: (run) => wide.addEventListener('change', run) };
+  window.RC_dock = { show, readLayout, adopt, arrange, settle, fit, group, ungroup, onWidthChange: (run) => wide.addEventListener('change', run) };
 })();

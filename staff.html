@@ -213,6 +213,8 @@
               <input class="field-input" type="password" id="billPassword" autocomplete="current-password">
             </div>
 
+            <div id="billReviews" class="st-detail"></div>
+
             <h3>Switch</h3>
             <form class="bill-form" id="billSwitchForm">
               <label><input type="checkbox" id="billEnabled"> Paid plans on</label>
@@ -222,10 +224,15 @@
 
             <h3>Plans</h3>
             <div class="st-table-wrap"><table class="st-table bill-plans">
-              <thead><tr><th>Plan</th><th>Per month ($)</th><th>Per year ($)</th><th>PCs</th><th>People</th><th>History (days)</th><th>Daily restarts from the web</th></tr></thead>
+              <thead><tr><th>Plan</th><th>Per month ($)</th><th>Per year ($)</th><th>PCs</th><th>People</th><th>History (days)</th></tr></thead>
               <tbody id="billPlanRows"></tbody>
             </table></div>
             <button class="btn btn-primary" type="button" id="billSavePlans" data-manage>Save plans</button>
+
+            <h3 id="billProductsTitle">Other products</h3>
+            <p>A product with a blank price cannot be bought.</p>
+            <div id="billProducts"></div>
+            <button class="btn btn-primary" type="button" id="billSaveProducts" data-manage>Save products</button>
 
             <h3>Organizations with a paid plan</h3>
             <form class="bill-form" id="billGrantForm" data-manage>
@@ -253,6 +260,8 @@
               <tbody id="orgRows"></tbody>
             </table></div>
             <div class="st-detail" id="orgDetail" aria-live="polite"></div>
+            <div class="st-detail" id="orgSupport"></div>
+            <div class="st-detail" id="orgRemoved"></div>
           </section>
 
           <section id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
@@ -303,6 +312,19 @@
             <div class="st-table-wrap"><table class="st-table">
               <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr></thead>
               <tbody id="auditRows"></tbody>
+            </table></div>
+          </section>
+          <section id="panel-security" role="tabpanel" aria-labelledby="tab-security" hidden>
+            <form class="st-search" id="securityFilter">
+              <input class="field-input" id="securityUser" placeholder="User ID" aria-label="User ID">
+              <input class="field-input" id="securityAddress" placeholder="Internet address" aria-label="Internet address">
+              <input class="field-input" id="securityFrom" type="date" aria-label="From date">
+              <input class="field-input" id="securityTo" type="date" aria-label="To date">
+              <button class="btn btn-ghost btn-sm" type="submit">Filter</button>
+            </form>
+            <div class="st-table-wrap"><table class="st-table">
+              <thead><tr><th>When</th><th>Who</th><th>Event</th><th>About</th><th>Details</th></tr></thead>
+              <tbody id="securityRows"></tbody>
             </table></div>
           </section>
         </div>
@@ -415,8 +437,10 @@
 <script src="/js/router.js"></script>
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
+<script src="/js/staff-security.js"></script>
 <script src="/js/staff-charts.js"></script>
-<script src="/js/staff-billing.js?v=20261227m"></script>
+<script src="/js/staff-billing.js?v=20261229a"></script>
+<script src="/js/staff-support.js?v=20261229a"></script>
 <script>
 (function () {
   'use strict';
@@ -438,12 +462,16 @@
     { id: 'apps',     label: 'App stats',     perm: 'dashboard.view', load: () => loadAppStats() },
     { id: 'reports',  label: 'Reports',       any: ['reports.request', 'reports.view', 'reports.approve'], load: () => loadReports() },
     { id: 'billing',  label: 'Billing',       perm: 'billing.view',
-      load: () => window.RC_staffBilling.load({ api, note, canManage: has('billing.manage') }) },
-    { id: 'orgs',     label: 'Organizations', perm: 'orgs.read',      load: () => { if (!$('orgRows').children.length) loadOrgs(); } },
+      load: () => {
+        window.RC_staffBilling.load({ api, note, canManage: has('billing.manage') });
+        window.RC_staffSupport.reviews({ api, note, show: has('billing.review') });
+      } },
+    { id: 'orgs',     label: 'Organizations', perm: 'orgs.read',      load: () => { if (!$('orgRows').children.length) loadOrgs(); window.RC_staffSupport.removed({ api, note }); } },
     { id: 'users',    label: 'Users',         perm: 'users.read',     load: () => { if (!$('userRows').children.length) loadUsers(); } },
     { id: 'team',     label: 'Staff team',    perm: 'staff.read',     load: () => loadTeam() },
     { id: 'roles',    label: 'Roles',         perm: 'staff.read',     load: () => loadRoles() },
     { id: 'audit',    label: 'Audit log',     perm: 'audit.read',     load: () => loadAudit() },
+    { id: 'security', label: 'Security',      perm: 'security.read',  load: () => window.RC_staffSecurity.events({ api, note }) },
   ];
 
   function note(kind, msg) {
@@ -652,6 +680,9 @@
   async function openOrg(id) {
     const box = $('orgDetail');
     box.textContent = 'Loading…';
+    $('orgSupport').replaceChildren();
+    // Its own request: a removed organization has records and nothing else.
+    window.RC_staffSupport.org($('orgSupport'), id, { api, note });
     try {
       const d = await get('/api/staff/orgs/' + encodeURIComponent(id));
       const canUsers = has('users.read');
@@ -663,8 +694,17 @@
           canUsers ? '<a href="#" data-open="user" data-id="' + esc(m.user_id) + '">' + esc(m.username) + '</a>' : esc(m.username),
           esc(m.email), esc(m.role), esc(when(m.joined_at))])) +
         '<h3>Machines (' + d.machines.length + ')</h3>' +
-        table(['Name', 'URL name', 'Status', 'Active tokens', 'Last seen'], d.machines.map(m => [
-          esc(m.name), esc(m.slug), esc(m.status), m.active_tokens, esc(when(m.last_seen))])) +
+        table(['Name', 'URL name', 'Status', 'Active tokens', 'Last seen', 'Server Manager', 'Windows', 'Switches on'], d.machines.map(m => {
+          // What Server Manager said about itself when it connected.
+          const sm = m.server_manager;
+          return [esc(m.name), esc(m.slug), esc(m.status), m.active_tokens, esc(when(m.last_seen)),
+            esc(sm.connected ? sm.version ?? 'Unknown version' : 'Not connected'),
+            esc([sm.windows?.release, sm.windows?.build].filter(Boolean).join(', ') || '—'),
+            esc(sm.switches ? Object.keys(sm.switches).filter(k => sm.switches[k]).join(', ') || 'None' : '—')];
+        })) +
+        '<h3>Failed machine commands (30 days)</h3>' +
+        table(['When', 'Machine', 'Command', 'Code'], d.machines.flatMap(m => m.failures.map(f => [
+          esc(when(f.at)), esc(m.name), esc(f.command), esc(f.code)]))) +
         '<h3>Game servers (' + d.servers.length + ')</h3>' +
         table(['Name', 'Game', 'Status'], d.servers.map(s => [esc(s.name), esc(s.game ?? '—'), esc(s.status)])) +
         '<h3>Invitations (' + d.invitations.length + ')</h3>' +
@@ -677,7 +717,10 @@
           : table(['When', 'Who', 'Action', 'Item'], d.activity.map(a => [
               esc(when(a.created_at)), esc(a.username ?? '—'), esc(a.action), esc([a.resource_type, a.resource_id].filter(Boolean).join(' '))])));
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e) { box.textContent = ''; note('error', e.message); }
+    } catch (e) {
+      box.textContent = '';
+      if (e.message !== 'Organization not found.') note('error', e.message);
+    }
   }
 
   // ── Users ───────────────────────────────────────────────────────────────────
@@ -706,6 +749,7 @@
         ' · Terms ' + (u.terms_accepted_at ? 'accepted ' + esc(when(u.terms_accepted_at)) + ' (v' + esc(u.terms_version) + ')' : 'not accepted') + '</div>' +
         (canAssign ? '<button class="btn btn-ghost btn-sm" type="button" data-assign-user="' + esc(u.id) + '" data-assign-name="' + esc(u.username) +
           '" data-assign-roles="' + esc(d.staffRoles.map(r => r.id).join(',')) + '">Change staff roles</button>' : '') +
+        '<div id="userSecurity"></div>' +
         '<h3>Organizations (' + d.organizations.length + ')</h3>' +
         table(['Name', 'URL name', 'Role', 'Joined'], d.organizations.map(o => [
           has('orgs.read') ? '<a href="#" data-open="org" data-id="' + esc(o.org_id) + '">' + esc(o.name) + '</a>' : esc(o.name),
@@ -715,6 +759,7 @@
           esc(s.auth_method), esc(s.last_ip ?? '—'), esc((s.user_agent ?? '').slice(0, 60)), esc(when(s.created_at)), esc(when(s.last_seen_at))])) +
         '<h3>Recent activity</h3>' +
         table(['When', 'Action', 'Item'], d.activity.map(a => [esc(when(a.created_at)), esc(a.action), esc([a.resource_type, a.resource_id].filter(Boolean).join(' '))]));
+      window.RC_staffSecurity.account({ box: $('userSecurity'), user: u, api, note, has, reload: () => openUser(u.id) });
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) { box.textContent = ''; note('error', e.message); }
   }

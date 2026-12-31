@@ -59,10 +59,16 @@
           </thead>
           <tbody>
             <tr>
+              <td><strong>Discord</strong>, only if an organization owner connects a bot: the connection's name, the game servers it covers, a one-way hash of the bot's key, and alerts about those servers (server and PC names, what happened and when). If you link your own Discord account: a keyed hash of your Discord user ID, and your Discord username, encrypted, only while the link waits for your confirmation.</td>
+              <td>To send server alerts to the bot the owner chose, and to let you start, stop or restart servers from Discord.</td>
+              <td>Performance of our contract with you (the Terms). Linking happens only when you ask for it, and you can unlink at any time.</td>
+            </tr>
+            <tr>
               <td>
                 <strong>Account:</strong> username, email address, your password (stored only as a one-way Argon2id hash,
                 never in readable form), the time and version of the terms you accepted, and the date you registered.
                 If you turn on two-factor authentication: an encrypted authenticator secret and hashed backup codes.
+                If you add one: a backup email address. If support resets your two-factor authentication: the reason, how you were identified, and hashed one-time codes.
               </td>
               <td>To create and run your account, sign you in, protect it, and send you account emails.</td>
               <td>Performance of our contract with you (the Terms).</td>
@@ -98,10 +104,20 @@
                 <strong>Organization and server data you add:</strong> organization names, members and roles, invitations
                 (including the invited person's email address), names and settings of your machines and game servers,
                 firewall rules, and the commands you send. Live status and console output from your servers pass through
-                the portal to your screen but are not stored by the portal.
+                the portal to your screen but are not stored by the portal. If you switch on the health report in Server
+                Manager, members you allow can see that PC's checks (such as free disk space, memory, firewall and Windows
+                support). The report also passes through without being stored, and our staff cannot see it.
               </td>
               <td>To provide the service you asked for.</td>
               <td>Contract.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Facts about your Server Manager connection:</strong> the Server Manager and Windows versions,
+                which of its portal switches are on, and which commands failed (the command, a short code and the time).
+              </td>
+              <td>To help you when something does not work.</td>
+              <td>Our legitimate interests in supporting and securing the service.</td>
             </tr>
             <tr>
               <td><strong>Technical request data:</strong> the IP address, requested address, and time of each request, kept in our hosting provider's logs.</td>
@@ -150,8 +166,9 @@
       <h2>5. Who at Ronin Citadel can see your data</h2>
       <p>
         A small number of authorised staff can look up accounts and organizations (members, machines, servers, invitations
-        and activity) to give support, keep the service secure, and investigate abuse. Staff access to your data is read-only,
-        requires two-factor authentication, and every time staff open an organization or account the view is
+        and activity) to give support, keep the service secure, and investigate abuse. Staff cannot change your organization's
+        servers or settings. Some staff can sign an account out, lock it, or help you recover two-step sign-in after
+        checking that it is you; you are emailed when they do. Staff access requires two-factor authentication, and every time staff open an organization or account the view is
         written to the activity log. Staff cannot see your password, your two-factor secret or your date of birth.
       </p>
 
@@ -162,6 +179,12 @@
         <li><strong>Cloudflare</strong>: network protection and delivery in front of the portal, visit and page speed statistics, and storage for game server files (which contain no personal data).</li>
         <li><strong>An email delivery provider</strong><span data-legal-optional="emailProvider"></span>: sends invitation and password-reset emails.</li>
       </ul>
+      <p>
+        <strong>Bots you connect.</strong> If an organization owner connects a Discord bot, we send it the names of the
+        servers they switch on, the PC's name and what happened. The bot is run by someone else, not by us, and what it
+        posts is stored by Discord under Discord's own terms. We do not send it addresses, player names, console text or
+        passwords.
+      </p>
       <p>
         People in the same organization as you can see your username and role. Organization administrators can see the
         email addresses of people they invite. We may disclose data if the law or
@@ -184,6 +207,11 @@
             <tr><td>Days you were active</td><td>400 days, or until you delete your account.</td></tr>
             <tr><td>Staff reports</td><td>The generated report is deleted after 30 days. The record that it was requested, approved and downloaded is kept as long as the activity log.</td></tr>
             <tr><td>Activity and security log</td><td><span data-legal="auditRetentionDays"></span> days, then deleted. When you delete your account, the IP addresses in your entries are removed and the entries are no longer linked to you.</td></tr>
+            <tr><td>Records of what our staff did with your account or organization</td><td>For as long as the account or organization exists, then as for the activity log.</td></tr>
+            <tr><td>Failed Server Manager commands</td><td>30 days, and no more than the last 20 for each machine.</td></tr>
+            <tr><td>Discord alerts</td><td>7 days. Removed at once when the connection is removed or alerts for the server are switched off.</td></tr>
+            <tr><td>Your linked Discord account</td><td>Until you unlink it, leave the organization, or the connection is removed. A link code lasts 10 minutes and is deleted within a day.</td></tr>
+            <tr><td>Commands received from Discord (to avoid running one twice)</td><td>1 day. What was done stays in the activity log.</td></tr>
             <tr><td>Password-reset links</td><td>Valid for 1 hour; deleted a day after they expire or are used.</td></tr>
             <tr><td>Organization data</td><td>Until the organization or the item is deleted by its administrators.</td></tr>
             <tr><td>Hosting request logs</td><td>For the short period set by our hosting provider.</td></tr>

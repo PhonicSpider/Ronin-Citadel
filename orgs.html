@@ -493,9 +493,27 @@
     _orgs = _orgs.map(o => o.id === orgId ? { ...o, member_count: data.members?.length } : o);
     renderOrgList();
     renderOrgDetail();
+    loadBillingCard(_selectedOrg);
     if (_selectedOrg.permissions.includes('members.manage')) {
       loadInvitations(_selectedOrg.id);
     }
+  }
+
+  // The way into the plan page. The server answers 404 while paid plans are off.
+  async function loadBillingCard(org) {
+    if (!org.permissions.includes('billing.manage')) return;
+    const res = await RC.apiFetch(`/api/orgs/${org.id}/billing`).catch(() => null);
+    const box = document.getElementById('orgBilling');
+    if (!res?.ok || !box || _selectedOrg !== org) return;
+    const data = await res.json();
+    const title = Object.assign(document.createElement('span'), { className: 'sb-label', textContent: 'Billing' });
+    const line = Object.assign(document.createElement('p'), {
+      textContent: `${data.plans.find((p) => p.id === data.plan)?.name ?? data.plan} plan.`
+        + (data.status === 'past_due' ? ' The last payment did not go through.' : ''),
+    });
+    const link = Object.assign(document.createElement('a'), { className: 'btn btn-ghost btn-sm', href: `/${org.slug}/billing`, textContent: 'Plan and invoices' });
+    box.replaceChildren(title, line, link);
+    box.hidden = false;
   }
 
   function renderOrgDetail() {
@@ -546,6 +564,13 @@
         </div>
       </div>` : `
       <div class="section-card" id="orgWarnings" style="margin-top:16px;" hidden></div>
+      <div class="section-card" id="orgBilling" style="margin-top:16px;" hidden></div>
+      ${_selectedOrg.permissions.includes('integrations.manage') ? `
+      <div class="section-card" style="margin-top:16px;">
+        <span class="sb-label">Discord</span>
+        <p>Hear in Discord when a server crashes, starts, stops or has an update.</p>
+        <a class="btn btn-ghost btn-sm" href="/${escHtml(slug)}/discord">Discord alerts</a>
+      </div>` : ''}
       <div class="org-grid">
         <div class="section-card">
           <div class="member-list-header">

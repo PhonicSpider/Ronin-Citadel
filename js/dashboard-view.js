@@ -30,6 +30,7 @@
     { id: 'servers', permission: 'servers.view' },
     { id: 'overview', permission: 'servers.view' },
     { id: 'system', permission: 'servers.view' },
+    { id: 'health', permission: 'machines.health' },
     { id: 'restart-rsm', permission: 'server_manager.restart' },
     { id: 'backup', permission: 'backups.manage' },
     { id: 'history', permission: 'activity.view' },
@@ -69,6 +70,7 @@
   const net = [];              // recent { rx, tx } samples for the graph
   let armed = null;            // the button waiting for its second click
   let armedTimer = null;
+  let loading = null;          // { id, action, asking }: a stop refused because it is still loading
   let generation = 0;          // replies for an earlier machine are dropped
   const open = { servers: true, system: false };
 
@@ -155,7 +157,7 @@
   async function getJson(path, options) {
     const res  = await RC.apiFetch(path, options);
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json.error || `Request failed (${res.status})`);
+    if (!res.ok) throw Object.assign(new Error(json.error || `Request failed (${res.status})`), { code: json.code });
     return json;
   }
 
@@ -200,6 +202,21 @@
     draw();
   }
 
+  // Asked when the overview is opened, not on a timer (js/pc-health.js).
+  async function loadHealth(again = false) {
+    if (!machine() || !isOnline() || !can('health') || route.page !== 'overview') return;
+    const id = machine().id;
+    const gen = generation;
+    if (!again && window.RC_health.current(id)) return;
+    const work = window.RC_health.load(id, () => getJson(`/api/agent/${encodeURIComponent(id)}/health`), again);
+    if (again) draw();    // shows "Checking…"
+    await work;
+    if (gen === generation) draw();
+  }
+
+  const healthCard = () => (can('health') && machine()
+    ? window.RC_health.card(machine().id, { el, button }, () => loadHealth(true)) : null);
+
   async function loadHistory() {
     if (!machine() || !can('history') || !['overview', 'server'].includes(route.page)) return;
     const gen = generation;
@@ -228,7 +245,7 @@
     draw();
   }
 
-  async function act(body, done) {
+  async function act(body, done, refused) {
     try {
       await relay(body);
       toast(done, 'success');
@@ -237,19 +254,59 @@
       [1500, 5000].forEach(ms => setTimeout(() => { if (gen === generation) { loadServers(); loadOverview(); } }, ms));
       setTimeout(() => { if (gen === generation) loadHistory(); }, 1500);
     } catch (err) {
-      toast(err.message, 'error');
+      if (!refused?.(err)) toast(err.message, 'error');
     }
   }
 
   // ── Server buttons ────────────────────────────────────────────────────────
   function serverButtons(server) {
     const controls = window.RC_serverControls(server, dash().permissions());
-    const send = (action, done) => act({ action, gameServer: server.rsm_id }, `${done} to ${server.name}.`);
+    const send = (action, done) => {
+      loading = null;
+      act({ action, gameServer: server.rsm_id }, `${done} to ${server.name}.`, (err) => {
+        if (err.code !== 'server_loading') return false;
+        loading = { id: server.id, action };
+        draw();
+        return true;
+      });
+    };
     return el('div', 'btn-row',
       controls.includes('start') && button('btn btn-start', '▶ Start', () => send('start', 'Start sent'), `start-${server.id}`),
-      controls.includes('restart') && confirmButton('btn btn-ghost', '↻ Restart', `restart-${server.id}`, () => send('restart', 'Restart sent')),
+      controls.includes('restart') && restartButton(server, () => send('restart', 'Restart sent')),
       controls.includes('stop') && confirmButton('btn btn-primary', '■ Stop', `stop-${server.id}`, () => send('stop', 'Stop sent')),
     );
+  }
+
+  // A PC that can count down asks when; an older one restarts after a second press.
+  function restartButton(server, now) {
+    if (!window.RC_countdown.supported(server)) return confirmButton('btn btn-ghost', '↻ Restart', `restart-${server.id}`, now);
+    return button('btn btn-ghost', '↻ Restart', () => window.RC_countdown.ask(
+      { machineId: machine().id, server, what: 'restart', now }), `restart-${server.id}`);
+  }
+
+  // Server Manager will not stop a server that is still loading. Going ahead
+  // anyway takes two presses.
+  function loadingNotice(server) {
+    if (loading?.id !== server.id) return null;
+    if (stateOf(server) === 'offline') { loading = null; return null; }
+    const restart = loading.action === 'restart';
+    const anyway = restart ? 'Restart anyway' : 'Stop anyway';
+    if (!loading.asking) {
+      return el('div', 'loading-notice', el('p', '', `${server.name} is still loading and cannot save yet. It has not been ${restart ? 'restarted' : 'stopped'}.`),
+        el('div', 'btn-row', button('btn btn-ghost', anyway, () => { loading.asking = true; draw(); }, `anyway-${server.id}`)));
+    }
+    const go = () => {
+      const { action } = loading;
+      loading = null;
+      act({ action, gameServer: server.rsm_id, force: true }, `${restart ? 'Restart' : 'Stop'} sent to ${server.name}.`);
+      draw();
+    };
+    return el('div', 'loading-notice',
+      el('p', 'loading-title', `${restart ? 'Restart' : 'Stop'} ${server.name} without waiting?`),
+      el('p', '', 'It is still loading, so it may not save. Anything since the last save could be lost, and anyone playing is disconnected.'),
+      el('div', 'btn-row',
+        button('btn btn-primary', anyway, go, `anyway-go-${server.id}`),
+        button('btn btn-ghost', 'Wait', () => { loading = null; draw(); }, `anyway-wait-${server.id}`)));
   }
 
   function backupButton(server) {
@@ -400,7 +457,7 @@
     'firewall.add': 'added a firewall rule', 'firewall.remove': 'removed a firewall rule', 'firewall.toggle': 'changed a firewall rule',
     'system.restart': 'restarted Server Manager', 'config.saved': 'saved a settings file',
     'server.install_started': 'started installing', 'server.uninstalled': 'removed', 'server.uninstall_failed': 'could not remove',
-    'schedule.saved': 'changed the schedule', 'server.update': 'started an update of',
+    'schedule.saved': 'changed the schedule', 'server.update': 'started an update of', 'countdown.started': 'started a countdown on', 'countdown.delayed': 'delayed the countdown on', 'countdown.cancelled': 'cancelled the countdown on',
     'server.restore': 'restored a backup of', 'server.restore_failed': 'could not restore a backup of', 'machine.registered': 'added this machine',
     'machine.token_created': 'made a new agent token', 'machine.token_revoked': 'revoked an agent token',
   };
@@ -432,6 +489,7 @@
       servers: serverTiles(),
       backups: backupsCard(),
       history: historyCard(),
+      health: healthCard(),
       log: log && el('div', 'card ov-log', el('div', 'card-title', 'Server Manager activity'), log),
     };
   }
@@ -454,6 +512,7 @@
       el('div', 'sb-label', 'Game servers'),
       part.servers,
       el('div', part.log ? 'ov-bottom' : 'ov-bottom no-log', ...[part.backups, part.history, part.log].filter(Boolean)),
+      part.health,
     ].filter(Boolean))];
   }
 
@@ -491,8 +550,8 @@
   }
 
   // On a wide window a server's page and a machine's overview are panels the user
-  // arranges (dock.js). Which ones there are depends only on the role, so a saved
-  // layout stays valid.
+  // arranges (dock.js). Which ones there are depends on the role, and PC health on
+  // the Server Manager being new enough; dock.js keeps a layout saved without it.
   function dockPanels() {
     if (route.page === 'overview') return overviewPanels();
     if (route.page !== 'server' || !machine() || !currentServer()) return null;
@@ -519,6 +578,7 @@
       { id: 'backups', title: 'Backups' },
       can('history') && { id: 'history', title: 'Recent actions' },
       can('console') && { id: 'log', title: 'Server Manager activity' },
+      healthCard() && { id: 'health', title: 'PC health' },
     ].filter(Boolean);
   }
 
@@ -555,7 +615,10 @@
   }
 
   function controlsCard(server, found, buttons) {
-    const parts = [buttons];
+    window.RC_countdown.watch(machine().id, server, draw);
+    const parts = [window.RC_countdown.banner(server, permitted('servers.power')), buttons].filter(Boolean);
+    const refusal = loadingNotice(server);
+    if (refusal) parts.push(refusal);
     // The live state, not the stored one, so it matches the Status card.
     const warning = window.RC_serverNote({ ...server, status: stateOf(server) });
     if (warning) parts.push(el('p', 'server-note', warning));
@@ -853,7 +916,7 @@
     // A redraw replaces the buttons; put the keyboard back where it was.
     const focused = document.activeElement?.dataset?.key;
     const logBox = document.querySelector('.ov-log .log-box');
-    const scrolled = ['.ov-backups', '.ov-history', '.issue-list', '.dk-servers', '.dk-backups', '.dk-history', '.dk-drives']
+    const scrolled = ['.ov-backups', '.ov-history', '.issue-list', '.dk-servers', '.dk-backups', '.dk-history', '.dk-drives', '.dk-health']
       .map(name => [name, document.querySelector(name)?.scrollTop ?? 0]);
     const logAt = logBox && logBox.scrollHeight - logBox.scrollTop > logBox.clientHeight + 24 ? logBox.scrollTop : null;
 
@@ -966,9 +1029,12 @@
     retryAfter = 0;
     system = null;
     history_ = null;
+    window.RC_health.forget();
     allWarnings = false;
     net.length = 0;
     armed = null;
+    loading = null;
+    window.RC_countdown.forget();
     shown = null;
     footFor = null;
     byId('viewFoot').replaceChildren();
@@ -989,6 +1055,7 @@
     showParts();            // a server page needs the list before it can open its console
     loadOverview();
     loadHistory();
+    loadHealth();
   }
 
   function go(next) {
@@ -1037,6 +1104,9 @@
     await dash().reloadMachines();
     await loadServers();
     showParts();
+    // A machine that went away is checked afresh when it is back.
+    if (!isOnline()) window.RC_health.forget();
+    else loadHealth();
   }
 
   // ── Background web ────────────────────────────────────────────────────────
