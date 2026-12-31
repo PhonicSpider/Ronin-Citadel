@@ -23,6 +23,7 @@ GROUPS = [
     ('Getting started', [('getting-started', 'getting-started.md', 'Install Server Manager')]),
     ('Citadel on the web', [('portal', 'portal.md', 'Connect and control from anywhere')]),
     ('Looking after servers', [('upkeep', 'upkeep.md', 'Backups, updates and schedules'),
+                               ('history', 'history.md', 'Player and performance history'),
                                ('troubleshooting', 'troubleshooting.md', 'Troubleshooting')]),
     ('Game guides', [('games', 'servers/index.md', 'All games')]
                     + [(g, f'servers/{g}.md', None) for g in GAMES]),

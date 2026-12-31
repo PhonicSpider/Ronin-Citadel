@@ -38,7 +38,7 @@
         <nav aria-label="Help topics">
 <details open><summary>Getting started</summary><ul><li><a href="/get-started">Set up Ronin Citadel</a></li><li><a href="#getting-started" data-topic="getting-started">Install Server Manager</a></li></ul></details>
 <details open><summary>Citadel on the web</summary><ul><li><a href="#portal" data-topic="portal">Connect and control from anywhere</a></li></ul></details>
-<details open><summary>Looking after servers</summary><ul><li><a href="#upkeep" data-topic="upkeep">Backups, updates and schedules</a></li><li><a href="#troubleshooting" data-topic="troubleshooting">Troubleshooting</a></li></ul></details>
+<details open><summary>Looking after servers</summary><ul><li><a href="#upkeep" data-topic="upkeep">Backups, updates and schedules</a></li><li><a href="#history" data-topic="history">Player and performance history</a></li><li><a href="#troubleshooting" data-topic="troubleshooting">Troubleshooting</a></li></ul></details>
 <details><summary>Game guides</summary><ul><li><a href="#games" data-topic="games">All games</a></li><li><a href="#7-days-to-die" data-topic="7-days-to-die">7 Days to Die</a></li><li><a href="#abiotic-factor" data-topic="abiotic-factor">Abiotic Factor</a></li><li><a href="#ark-survival" data-topic="ark-survival">ARK: Survival Evolved</a></li><li><a href="#ark-survival-ascended" data-topic="ark-survival-ascended">ARK: Survival Ascended</a></li><li><a href="#arma-reforger" data-topic="arma-reforger">Arma Reforger</a></li><li><a href="#conan-exiles" data-topic="conan-exiles">Conan Exiles</a></li><li><a href="#core-keeper" data-topic="core-keeper">Core Keeper</a></li><li><a href="#counter-strike-2" data-topic="counter-strike-2">Counter-Strike 2</a></li><li><a href="#dont-starve-together" data-topic="dont-starve-together">Don&#x27;t Starve Together</a></li><li><a href="#enshrouded" data-topic="enshrouded">Enshrouded</a></li><li><a href="#garrys-mod" data-topic="garrys-mod">Garry&#x27;s Mod</a></li><li><a href="#icarus" data-topic="icarus">Icarus</a></li><li><a href="#left-4-dead-2" data-topic="left-4-dead-2">Left 4 Dead 2</a></li><li><a href="#minecraft" data-topic="minecraft">Minecraft (Java Edition)</a></li><li><a href="#palworld" data-topic="palworld">Palworld</a></li><li><a href="#project-zomboid" data-topic="project-zomboid">Project Zomboid</a></li><li><a href="#rust" data-topic="rust">Rust</a></li><li><a href="#satisfactory" data-topic="satisfactory">Satisfactory</a></li><li><a href="#sons-of-the-forest" data-topic="sons-of-the-forest">Sons of the Forest</a></li><li><a href="#soulmask" data-topic="soulmask">Soulmask</a></li><li><a href="#space-engineers" data-topic="space-engineers">Space Engineers</a></li><li><a href="#squad" data-topic="squad">Squad</a></li><li><a href="#team-fortress-2" data-topic="team-fortress-2">Team Fortress 2</a></li><li><a href="#terraria" data-topic="terraria">Terraria</a></li><li><a href="#tmodloader" data-topic="tmodloader">tModLoader</a></li><li><a href="#unturned" data-topic="unturned">Unturned</a></li><li><a href="#v-rising" data-topic="v-rising">V Rising</a></li><li><a href="#valheim" data-topic="valheim">Valheim</a></li></ul></details>
         </nav>
       </details>
@@ -58,6 +58,10 @@
 <p class="admonition-title">Run as Administrator</p>
 <p>Right-click the RSM shortcut and choose <strong>Run as administrator</strong>. It is needed to open firewall ports, and for some games such as Space Engineers. A green <strong>ADMIN</strong> badge at the top left shows it worked.</p>
 </div>
+<div class="admonition info">
+<p class="admonition-title">Versions marked Needs 1.12</p>
+<p>Versions 1.12 are test versions (beta). On the Releases page they are marked <strong>Pre-release</strong>. A part of these guides that needs one says so.</p>
+</div>
 <h2 id="getting-started--2-look-around">2. Look around</h2>
 <p><img src="/images/help/app-home.webp" alt="The RSM home screen" width="1280" height="860" loading="lazy"></p>
 <div class="table-wrap"><table>
@@ -70,7 +74,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Network Home</strong></td>
-<td style="text-align: left;">How busy your computer is, and a log of what RSM has done</td>
+<td style="text-align: left;">How busy your computer is, your servers' last backups, a <strong>PC health</strong> check and a log of what RSM has done</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Firewall Manager</strong></td>
@@ -95,6 +99,10 @@
 <tr>
 <td style="text-align: left;"><strong>Help &amp; Docs</strong></td>
 <td style="text-align: left;">Opens this website</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What's New</strong></td>
+<td style="text-align: left;">What changed in the latest versions</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Minimize to Tray</strong></td>
@@ -142,41 +150,34 @@
 <td style="text-align: left;">Stops it properly, saving first where the game allows</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Force Kill</strong></td>
-<td style="text-align: left;">Ends a frozen server at once. Unsaved progress is lost</td>
+<td style="text-align: left;"><strong>More</strong></td>
+<td style="text-align: left;"><strong>Open Folder</strong>, and <strong>Force Kill</strong>, which ends a frozen server at once and loses unsaved progress</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Open Folder</strong></td>
-<td style="text-align: left;">Opens the server's folder</td>
+<td style="text-align: left;"><strong>Server</strong> tab</td>
+<td style="text-align: left;">The live console with a box for commands, who is on, and quick action buttons</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Edit Config</strong></td>
-<td style="text-align: left;">Edits the game's settings files. Shown only for games that have them</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Auto-Restart</strong></td>
-<td style="text-align: left;">Starts this server again if it crashes. Each server has its own tick</td>
+<td style="text-align: left;"><strong>History</strong> tab</td>
+<td style="text-align: left;"><a href="#history">Players, load, crashes and disk space over 30 days</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Upkeep</strong> tab</td>
-<td style="text-align: left;"><a href="#upkeep">Backups, game updates, daily restarts</a></td>
+<td style="text-align: left;"><a href="#upkeep">Backups, game updates, restarts and schedules</a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Firewall Ports</strong></td>
-<td style="text-align: left;"><strong>Apply Rules</strong> opens the ports in Windows Firewall</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Live Console</strong></td>
-<td style="text-align: left;">What the server is saying. Type commands in the box underneath</td>
+<td style="text-align: left;"><strong>Settings</strong> tab</td>
+<td style="text-align: left;">Launch settings, <strong>Auto-Restart</strong> (starts the server again if it crashes), <strong>Edit Config</strong> for the game's settings files, ports with <strong>Apply rules</strong> for Windows Firewall, and delete</td>
 </tr>
 </tbody>
 </table></div>
-<p>Open a server and go to its <strong>Settings</strong> tab to change its <strong>Launch settings</strong> and ports, turn on Auto-Restart, open its folder or delete it. Deleting removes it from Server Manager's list; you are asked first, and can keep or delete its files.</p>
+<p><img src="/images/help/app-settings.webp" alt="The Settings tab" width="949" height="724" loading="lazy"></p>
+<p>Deleting a server removes it from Server Manager's list; you are asked first, and can keep or delete its files.</p>
 <p>In Launch settings, the port and password are what RSM uses to send commands, so they have to match the game's own settings. A warning appears there when a port does not match, or when another server uses the same one. Program files and start-up options are under <strong>Advanced</strong>.</p>
 <h2 id="getting-started--letting-friends-connect">Letting friends connect</h2>
 <p>Two doors are usually in the way.</p>
 <ol>
-<li><strong>Windows Firewall</strong> on your computer. On the server's screen, click <strong>Apply Rules</strong> (RSM must be running as Administrator).</li>
+<li><strong>Windows Firewall</strong> on your computer. On the server's <strong>Settings</strong> tab, click <strong>Apply rules</strong> (RSM must be running as Administrator).</li>
 <li><strong>Your router</strong>, only for friends outside your home. Only you, the host, do this. Your friends change nothing on their routers. Sign in to the router (the address and password are often on a sticker on it), find <strong>Port forwarding</strong>, and forward the ports listed on your game's page to your computer's local address. Router menus differ, so your router's manual is the best guide.</li>
 </ol>
 <p>Friends on your home network connect to your computer's local address. Friends elsewhere use your public address, which you can find by searching "what is my IP". Share it only with people you trust.</p>
@@ -201,7 +202,7 @@
 <p>Older versions have no box for a connection code and do not hide passwords in console text. Update first: <strong>App Settings</strong>, then <strong>Check for Updates</strong>.</p>
 </div>
 <p>Ronin Citadel is a website that shows your servers and lets you start, stop and watch them from a phone or another computer. It is still being tested. RSM works fully without it.</p>
-<p><img src="/images/help/app-portal.webp" alt="The portal settings in Server Manager" width="620" height="187" loading="lazy"></p>
+<p><img src="/images/help/app-portal.webp" alt="The portal settings in Server Manager" width="620" height="320" loading="lazy"></p>
 <h2 id="portal--connect-in-three-steps">Connect in three steps</h2>
 <ol>
 <li><strong>In the portal</strong>, open your machine, click <strong>Setup</strong>, give the token a name (for example <em>Home PC</em>) and click <strong>Generate token</strong>. Click <strong>Copy connection code</strong>. You need to be the owner of the organisation to do this.</li>
@@ -260,6 +261,7 @@
 <ul>
 <li><strong>Overview:</strong> the whole PC's CPU, memory, network and drives, a tile for each server, backups, and recent errors and warnings.</li>
 <li><strong>A page for each server:</strong> CPU, RAM, players and how long it has been online.</li>
+<li><strong>History:</strong> players, load, crashes and disk space over 30 days, as on the <a href="#history">History tab</a>. Needs 1.12.35 or newer.</li>
 <li><strong>Controls:</strong> Start, Restart, Stop, Force kill, Back up, and <strong>Restart if it crashes</strong>.</li>
 <li><strong>Console:</strong> watch it live, send commands, or pick one from <strong>Quick actions</strong>.</li>
 <li><strong>Details:</strong> backup and schedule settings, the ports players use, the world name and the player limit. A dash means RSM could not find it for that game. Changing schedules needs a switch on your PC (see below).</li>
@@ -289,7 +291,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Allow restore, updates and schedules from Citadel</strong></td>
-<td style="text-align: left;">Change schedules, restore a backup to a stopped server, and update a game. A restart countdown and cancelling one work without it</td>
+<td style="text-align: left;">Change schedules, restore a backup to a stopped server, update a game, and clear a server's history. A restart countdown and cancelling one work without it</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Show this PC's health checks on Citadel</strong></td>
@@ -351,7 +353,7 @@
 <p>Open a server and click the <strong>Upkeep</strong> tab. Everything on it is per server.</p>
 <h2 id="upkeep--backups">Backups</h2>
 <p>A backup is a copy of your world and the server's settings, so a mistake, a griefer or a bad update can be undone.</p>
-<p><img src="/images/help/app-upkeep.webp" alt="The Upkeep tab" width="989" height="635" loading="lazy"></p>
+<p><img src="/images/help/app-upkeep.webp" alt="The Upkeep tab" width="901" height="760" loading="lazy"></p>
 <ul>
 <li><strong>Back up now</strong> makes one straight away. The <strong>Network Home</strong> screen has the same button for every server, and <strong>Back up all</strong>.</li>
 <li><strong>Every __ hours</strong> makes them on their own while the server is running. Leave it empty to turn that off.</li>
@@ -376,6 +378,7 @@
 <div class="admonition info">
 <p class="admonition-title">Needs Server Manager 1.12.19 or newer</p>
 </div>
+<p><img src="/images/help/app-countdown.webp" alt="Choosing when to restart" width="420" height="317" loading="lazy"></p>
 <p>Click <strong>Restart server…</strong> or <strong>Update game…</strong> and choose:</p>
 <ul>
 <li><strong>In 5 minutes</strong>, which is already chosen</li>
@@ -386,6 +389,20 @@
 <p>Pick how many minutes before the end the players are warned. While the countdown runs, a bar at the top of the server shows the time left, with <strong>Delay</strong> and <strong>Cancel</strong>. Players are told when you delay or cancel. Stopping or restarting the server yourself cancels it, and so does closing Server Manager.</p>
 <p>A countdown that ends while the server is still loading waits until it has loaded. If a backup or update is running, it waits up to 30 minutes and then gives up.</p>
 <p>Space Engineers can take about a minute to shut down, so its restarts take that much longer. Server Manager says so when you pick one.</p>
+<h2 id="upkeep--updating-a-game-on-its-own">Updating a game on its own</h2>
+<div class="admonition info">
+<p class="admonition-title">Needs Server Manager 1.12.27 or newer</p>
+</div>
+<p>Server Manager looks for new game versions when it opens and every 6 hours. On a server's <strong>Upkeep</strong> tab, <strong>When a game update is out</strong> says what happens then:</p>
+<ul>
+<li><strong>Tell me</strong>, which is already chosen. The server is marked and gets an <strong>Update game</strong> button.</li>
+<li><strong>Update when no one is on</strong>. The update starts once no one has been on for 5 minutes. A stopped server is updated right away.</li>
+<li><strong>Update after a countdown</strong>. Players are warned and the countdown runs, 15 minutes unless you change it. You can delay or cancel it. A stopped server is updated right away.</li>
+</ul>
+<p>A backup is made before every update. Each new version is tried once: if the update fails, or you cancel its countdown, press <strong>Update game</strong> yourself or wait for the next version.</p>
+<p>Servers that share one install are updated together, and only if none of them is set to <strong>Tell me</strong>.</p>
+<p><strong>Update when no one is on</strong> is offered only for games that say for certain that nobody is on: 7 Days to Die, ARK (both), Conan Exiles, Counter-Strike 2, Garry's Mod, Left 4 Dead 2, Palworld, Project Zomboid, Rust, Satisfactory, Space Engineers, Squad, Team Fortress 2 and tModLoader. The server needs its player list set up (RCON or the remote API, where the game uses one). If the answer cannot be read, Server Manager waits.</p>
+<p>Minecraft, Terraria and copies installed through Steam are not updated by Server Manager, so they do not show this choice.</p>
 <h2 id="upkeep--schedules">Schedules</h2>
 <div class="admonition info">
 <p class="admonition-title">Needs Server Manager 1.12.19 or newer</p>
@@ -414,6 +431,61 @@
 <p class="admonition-title">Keep this file private</p>
 <p>It holds your server passwords. Only bring in a file you made yourself, because it says which programs RSM should run.</p>
 </div>
+</article>
+<article class="help-topic" id="history">
+<h1 id="history--history">History</h1>
+<div class="admonition info">
+<p class="admonition-title">Needs Server Manager 1.12.35 or newer (beta)</p>
+</div>
+<p>Open a server and click the <strong>History</strong> tab. It shows what that server has been doing over the last <strong>24 hours</strong>, <strong>7 days</strong> or <strong>30 days</strong>.</p>
+<p><img src="/images/help/app-history.webp" alt="The History tab" width="949" height="998" loading="lazy"></p>
+<p><em>The pictures here use made-up servers and players.</em></p>
+<h2 id="history--what-it-shows">What it shows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Most on at once</strong> and <strong>Players online</strong></td>
+<td style="text-align: left;">How busy the server was, and when</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Different players</strong> and <strong>Time played</strong></td>
+<td style="text-align: left;">Who joined, and for how long</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Processor</strong> and <strong>Memory</strong></td>
+<td style="text-align: left;">What the server cost your PC. A steady climb in memory is a reason for a daily restart</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What happened</strong></td>
+<td style="text-align: left;">Crashes, starts, game updates and backups, also marked on the graphs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>How long it takes to start</strong></td>
+<td style="text-align: left;">Whether starting is getting slower</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Disk space</strong></td>
+<td style="text-align: left;">The size of the world, logs, backups and server folder, and the free space on the drive. Measured once a day</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where the server was off, the line breaks. A figure that could not be read says <strong>unknown</strong>, never zero.</p>
+<h2 id="history--good-to-know">Good to know</h2>
+<ul>
+<li>Recording starts when you install a version with this tab. Nothing from before is shown.</li>
+<li>A sample is taken each minute while the server runs. Where players have to be asked for in the server's console, that happens every 5 minutes.</li>
+<li>Not every game can say who is on. Those show <strong>unknown</strong> for players.</li>
+<li>History is kept for 30 days, on your PC. Player names are not put in support logs or in <strong>Back up everything</strong>.</li>
+<li><strong>Clear history</strong> deletes it for that server. The server, its world and its backups are not touched.</li>
+</ul>
+<h2 id="history--from-ronin-citadel">From Ronin Citadel</h2>
+<p>If your PC is <a href="#portal">connected to Citadel</a>, the same history shows on the server's page there. Clearing it from the web needs <strong>Allow restore, updates and schedules from Citadel</strong> to be ticked on your PC, and Server Manager 1.12.36 or newer.</p>
 </article>
 <article class="help-topic" id="troubleshooting">
 <h1 id="troubleshooting--troubleshooting">Troubleshooting</h1>
@@ -790,7 +862,7 @@
 </details>
 <details class="question">
 <summary>The server closes soon after starting with <code>NoLoginTicket</code></summary>
-<p>Epic's online service refused this computer. Open <code>platform.cfg</code> next to the server program and change <code>crossplatform=EOS</code> to <code>crossplatform=</code>. Epic and console players cannot join while it is off, and a game update may undo the change.</p>
+<p>Epic's online service turned this server away, and the console says so (1.12.37 or newer). It is often temporary: wait a while and try again. If it keeps happening, open <code>platform.cfg</code> next to the server program and change <code>crossplatform=EOS</code> to <code>crossplatform=</code>. Epic and console players cannot join while it is off, and a game update may undo the change.</p>
 </details>
 <p>More help: <a href="#troubleshooting">Troubleshooting</a>.</p>
 <hr />
@@ -2242,7 +2314,64 @@
 <h3 id="palworld--admin-password">Admin password</h3>
 <p>RSM makes the admin password for you and uses it for its own buttons. It is shown on your server's screen with a <strong>Copy</strong> button. Do not share it.</p>
 <h3 id="palworld--commands">Commands</h3>
-<p>No typed commands. RSM shows the player count only.</p>
+<div class="admonition info">
+<p class="admonition-title">Needs Server Manager 1.12 or newer (beta)</p>
+</div>
+<p>There are buttons for <strong>Server Info</strong>, <strong>List Players</strong>, <strong>Server Performance</strong>, <strong>Show Settings</strong>, <strong>Save World</strong>, <strong>Send Message</strong> and <strong>Kick Player</strong>, and you can type these in the command box:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>info</code></td>
+<td style="text-align: left;">The server's name and version</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>players</code></td>
+<td style="text-align: left;">Who is on, with each player's userid</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>metrics</code></td>
+<td style="text-align: left;">How well the server is running</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>settings</code></td>
+<td style="text-align: left;">The settings in use</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>save</code></td>
+<td style="text-align: left;">Saves the world</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>announce &lt;message&gt;</code></td>
+<td style="text-align: left;">Shows a message to everyone</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kick &lt;userid&gt; [reason]</code></td>
+<td style="text-align: left;">Removes a player</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ban &lt;userid&gt; [reason]</code></td>
+<td style="text-align: left;">Bans a player</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>unban &lt;userid&gt;</code></td>
+<td style="text-align: left;">Lifts a ban</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>shutdown &lt;seconds&gt; [message]</code></td>
+<td style="text-align: left;">Shuts down after a countdown</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stop</code></td>
+<td style="text-align: left;">Stops at once, without saving</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="palworld--shutting-down">Shutting down</h3>
 <p>Click <strong>Shutdown</strong>. RSM asks the server to save and shut down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
 <h2 id="palworld--if-something-goes-wrong">If something goes wrong</h2>
