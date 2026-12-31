@@ -5,14 +5,14 @@
       "date": "2026-12-31",
       "type": "feature",
       "title": "Discord alerts and server commands",
-      "text": "Organization owners can connect a Discord bot to get server alerts, and members can link their Discord account to start, stop or restart servers. It needs a bot that supports Citadel, and alerts need a Server Manager beta that is not out yet."
+      "text": "Organization owners can connect a Discord bot to get server alerts, and members can link their Discord account to start, stop or restart servers. It needs a bot that supports Citadel, and alerts need Server Manager beta 1.12.26 or newer."
     },
     {
       "id": "restart-countdowns",
       "date": "2026-12-31",
       "type": "feature",
       "title": "Countdowns and schedules for restarts and updates",
-      "text": "Restart or update a server after a countdown that warns players, delay or cancel it, and set schedules. Scheduled restarts are free. It needs a Server Manager beta newer than 1.12.14, which is not out yet."
+      "text": "Restart or update a server after a countdown that warns players, delay or cancel it, and set schedules. Scheduled restarts are free. It needs Server Manager beta 1.12.26 or newer."
     },
     {
       "id": "backup-email",
