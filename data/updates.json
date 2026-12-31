@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "automatic-updates",
+      "date": "2026-12-31",
+      "type": "feature",
+      "title": "Automatic game updates",
+      "text": "On a server's Backups and schedule window, choose to update when no one is on or after a countdown. It needs Server Manager beta 1.12.27 or newer, which is not out yet."
+    },
+    {
       "id": "discord-integration",
       "date": "2026-12-31",
       "type": "feature",

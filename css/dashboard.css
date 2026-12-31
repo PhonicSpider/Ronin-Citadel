@@ -641,7 +641,7 @@ button.tile, .tile-add { font: inherit; text-align: left; }
 @media (max-width: 600px) { .al-list li { grid-template-columns: 1fr; } .al-list code { grid-column: 1; } }
 
 /* Backups and schedule */
-.as-body[hidden], .as-fields[hidden] { display: none; }
+.as-body[hidden], .as-fields[hidden], .up-auto [hidden] { display: none; }
 .up-list { list-style: none; margin: 0; padding: 0; }
 .up-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 6px 0; border-bottom: 1px solid var(--border); }
 

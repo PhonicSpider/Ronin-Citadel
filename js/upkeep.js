@@ -51,8 +51,19 @@
   const update = button('btn btn-ghost', 'Update game', () => confirmUpdate());
   const updateNote = el('small', 'dim');
   const list = el('ul', 'up-list');
+
+  // What happens when a game update is out. Only a PC that can do it says so.
+  const CHOICES = [['off', 'Tell me'], ['empty', 'Update when no one is on'], ['countdown', 'Update after a countdown']];
+  const autoMode = el('select', 'modal-input');
+  const autoMinutes = input('number', { min: 1, max: 1440, required: true });
+  const autoMinutesField = field('Count down (minutes)', autoMinutes);
+  const autoNote = el('small', 'dim');
+  const autoSave = el('button', 'btn btn-primary', 'Save');
+  autoSave.type = 'submit';
+  const automatic = el('form', 'as-fields up-auto', field('When a game update is out', autoMode),
+    autoMinutesField, autoNote, el('div', 'btn-row', autoSave));
   const body = el('div', 'as-body', el('h3', '', 'Schedule'), schedule,
-    el('h3', '', 'Game update'), updateNote, el('div', 'btn-row', update),
+    el('h3', '', 'Game update'), updateNote, el('div', 'btn-row', update), automatic,
     el('h3', '', 'Backups'), list);
 
   // Restoring is confirmed by typing the server's name.
@@ -93,7 +104,30 @@
   const size = (bytes) => bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(1)} GB` : `${Math.max(1, Math.round(bytes / 1024 ** 2))} MB`;
   const when = (iso) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 
+  function shapeAuto() {
+    const mode = autoMode.value;
+    autoMinutesField.hidden = mode !== 'countdown';
+    autoMinutes.disabled = mode !== 'countdown';   // a hidden field must not block the save
+    autoNote.textContent = mode === 'empty'
+      ? 'Updates once no one has been on for 5 minutes. A backup is made first. A stopped server is updated right away.'
+      : mode === 'countdown' ? 'Players are warned first. You can delay or cancel it. A backup is made first.'
+        : 'Nothing updates on its own.';
+  }
+  autoMode.addEventListener('change', () => { shapeAuto(); say('Not saved yet. Press Save.', 'is-warn'); });
+
+  function showAuto(data) {
+    automatic.hidden = !data.autoUpdate;
+    if (!data.autoUpdate) return;
+    // Server Manager leaves out what a game cannot do; the current choice always shows.
+    const offered = CHOICES.filter(([v]) => v === data.autoUpdate || (data.autoUpdateChoices ?? []).includes(v));
+    autoMode.replaceChildren(...offered.map(([v, text]) => Object.assign(el('option', '', text), { value: v })));
+    autoMode.value = data.autoUpdate;
+    autoMinutes.value = data.autoUpdateMinutes ?? 15;
+    shapeAuto();
+  }
+
   function show(data) {
+    showAuto(data);
     every.value = data.settings.backupEveryHours;
     keep.value = data.settings.keep;
     restartAt.value = data.settings.restartAt;
@@ -231,6 +265,7 @@
         restartAt: restartAt.value, startAfterBoot: afterBoot.checked,
       }, ...(schedules ? { schedules } : {}) });
       if (ctx === mine) {
+        if (saved.settings) mine.data.settings = saved.settings;
         if (schedules && saved.schedules) schedules = [...saved.schedules];   // now with their ids
         restartField.hidden = Boolean(schedules);
         drawTimes();
@@ -240,6 +275,25 @@
       if (ctx === mine) say(err.message, 'is-error');
     } finally {
       save.disabled = false;
+    }
+  });
+
+  // Sends the settings as last saved, so half-typed schedule changes stay unsaved.
+  automatic.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const mine = ctx;
+    autoSave.disabled = true;
+    say('Saving…');
+    try {
+      await send('/schedule', 'PUT', {
+        settings: mine.data.settings, autoUpdate: autoMode.value,
+        ...(autoMode.value === 'countdown' ? { autoUpdateMinutes: autoMinutes.valueAsNumber } : {}),
+      });
+      if (ctx === mine) say('Saved.');
+    } catch (err) {
+      if (ctx === mine) say(err.message, 'is-error');
+    } finally {
+      autoSave.disabled = false;
     }
   });
 
