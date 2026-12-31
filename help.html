@@ -386,20 +386,6 @@
 <p>Pick how many minutes before the end the players are warned. While the countdown runs, a bar at the top of the server shows the time left, with <strong>Delay</strong> and <strong>Cancel</strong>. Players are told when you delay or cancel. Stopping or restarting the server yourself cancels it, and so does closing Server Manager.</p>
 <p>A countdown that ends while the server is still loading waits until it has loaded. If a backup or update is running, it waits up to 30 minutes and then gives up.</p>
 <p>Space Engineers can take about a minute to shut down, so its restarts take that much longer. Server Manager says so when you pick one.</p>
-<h2 id="upkeep--updating-a-game-on-its-own">Updating a game on its own</h2>
-<div class="admonition info">
-<p class="admonition-title">Needs Server Manager 1.12.27 or newer</p>
-</div>
-<p>Server Manager looks for new game versions when it opens and every 6 hours. On a server's <strong>Upkeep</strong> tab, <strong>When a game update is out</strong> says what happens then:</p>
-<ul>
-<li><strong>Tell me</strong>, which is already chosen. The server is marked and gets an <strong>Update game</strong> button.</li>
-<li><strong>Update when no one is on</strong>. The update starts once no one has been on for 5 minutes. A stopped server is updated right away.</li>
-<li><strong>Update after a countdown</strong>. Players are warned and the countdown runs, 15 minutes unless you change it. You can delay or cancel it. A stopped server is updated right away.</li>
-</ul>
-<p>A backup is made before every update. Each new version is tried once: if the update fails, or you cancel its countdown, press <strong>Update game</strong> yourself or wait for the next version.</p>
-<p>Servers that share one install are updated together, and only if none of them is set to <strong>Tell me</strong>.</p>
-<p><strong>Update when no one is on</strong> is offered only for games that say for certain that nobody is on: 7 Days to Die, ARK (both), Conan Exiles, Counter-Strike 2, Garry's Mod, Left 4 Dead 2, Palworld, Project Zomboid, Rust, Satisfactory, Space Engineers, Squad, Team Fortress 2 and tModLoader. The server needs its player list set up (RCON or the remote API, where the game uses one). If the answer cannot be read, Server Manager waits.</p>
-<p>Minecraft, Terraria and copies installed through Steam are not updated by Server Manager, so they do not show this choice.</p>
 <h2 id="upkeep--schedules">Schedules</h2>
 <div class="admonition info">
 <p class="admonition-title">Needs Server Manager 1.12.19 or newer</p>
