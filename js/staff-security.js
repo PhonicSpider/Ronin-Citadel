@@ -96,5 +96,57 @@
     } catch (error) { call.note('error', error.message); }
   }
 
-  window.RC_staffSecurity = { account, events };
+  // A person's Vitals licence files that hold a place, under their account tools.
+  async function licenceFiles({ box, user, api, note, has }) {
+    const { files } = await api(`/api/staff/users/${encodeURIComponent(user.id)}/vitals-files`);
+    if (!files.length || !box.isConnected) return;
+    const canRelease = has('users.secure') && !user.is_root;
+    const section = document.createElement('div');
+    section.innerHTML = '<h3>Vitals licence files</h3>' +
+      `<div class="st-meta">${files.length === 1 ? '1 file holds a place' : `${files.length} files hold places`}. A saved file keeps working on a PC that is offline until its date.</div>` +
+      '<div class="st-table-wrap"><table class="st-table"><thead><tr><th>File ID</th><th>Downloaded</th><th>Works until</th><th></th></tr></thead><tbody>' +
+      files.map((f) => `<tr><td>${escapeHtml(f.fileId)}</td><td>${escapeHtml(when(f.createdAt))}</td><td>${escapeHtml(new Date(f.validUntil).toLocaleDateString())}</td>` +
+        `<td>${canRelease ? `<button class="btn btn-ghost btn-sm" type="button" data-release="${escapeHtml(f.id)}">Release</button>` : ''}</td></tr>`).join('') +
+      '</tbody></table></div><div data-release-form></div>';
+    box.append(section);
+    const slot = section.querySelector('[data-release-form]');
+    section.querySelectorAll('[data-release]').forEach((button) => button.addEventListener('click', () => {
+      const file = files.find((f) => f.id === button.dataset.release);
+      slot.innerHTML = `<form style="margin-top:var(--space-md);"><h4>Release file ${escapeHtml(file.fileId)}</h4>` +
+        `<p class="st-meta">The place frees up at once and Vitals stops using the file when it can reach Citadel. A PC that never goes online keeps working until ${escapeHtml(new Date(file.validUntil).toLocaleDateString())}. This does not use up the person's removals.</p>` +
+        field('ticket', 'Ticket number (if there is one)', 'text', 'maxlength="20" autocomplete="off"') +
+        field('reason', 'Reason (kept on the record)', 'text', 'required maxlength="500"') +
+        field('password', 'Your password', 'password', 'required autocomplete="current-password"') +
+        '<button class="btn btn-primary btn-sm" type="submit">Release file</button> <button class="btn btn-ghost btn-sm" type="button" data-cancel>Cancel</button></form>';
+      slot.querySelector('[data-cancel]').addEventListener('click', () => { slot.innerHTML = ''; });
+      slot.querySelector('form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const values = Object.fromEntries([...new FormData(event.target)].filter(([, value]) => value !== ''));
+        try {
+          await api(`/api/staff/users/${encodeURIComponent(user.id)}/vitals-files/${encodeURIComponent(file.id)}/release`, { method: 'POST', body: JSON.stringify(values) });
+          note('success', `File ${file.fileId} released.`);
+          section.remove();
+          await licenceFiles({ box, user, api, note, has });
+        } catch (error) { note('error', error.message); }
+      });
+      slot.querySelector('input').focus();
+    }));
+  }
+
+  // "Find a licence file" on the Users tab. A result opens the person's page.
+  function licenceFinder({ form, result, api, note }) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const id = new FormData(form).get('id').trim();
+      if (!id) return;
+      try {
+        const { files } = await api('/api/staff/vitals-files?id=' + encodeURIComponent(id));
+        result.innerHTML = files.length
+          ? files.map((f) => `<div><a href="#" data-open="user" data-id="${escapeHtml(f.userId)}">${escapeHtml(f.username)}</a> · File ${escapeHtml(f.fileId)} · downloaded ${escapeHtml(when(f.createdAt))} · holds a place until ${escapeHtml(new Date(f.validUntil).toLocaleDateString())}</div>`).join('')
+          : 'No file with that ID holds a place.';
+      } catch (error) { note('error', error.message); }
+    });
+  }
+
+  window.RC_staffSecurity = { account, events, licenceFiles, licenceFinder };
 })();

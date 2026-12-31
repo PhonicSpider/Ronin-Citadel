@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080808">
+  <title>Ronin Citadel — Sign in an app</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .auth-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl) var(--space-md);
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(139,21,0,0.07) 0%, transparent 70%),
+        var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--red-bright);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl) var(--space-xl);
+    }
+
+    .auth-card-header { text-align: center; margin-bottom: var(--space-xl); }
+    .auth-card-title  { font-size: var(--font-xl); font-weight: 700; color: var(--text); margin-bottom: var(--space-xs); }
+    .auth-card-sub    { font-size: var(--font-sm); color: var(--text-dim); line-height: 1.5; }
+
+    .auth-form { display: flex; flex-direction: column; gap: var(--space-md); }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-label {
+      font-size: var(--font-xs); font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--text-dim);
+    }
+
+    .form-input {
+      width: 100%; padding: 9px 12px; background: var(--bg-3);
+      border: 1px solid var(--border-2); border-radius: var(--radius-md);
+      font-size: var(--font-base); color: var(--text); font-family: inherit;
+      outline: none; transition: border-color var(--t-base), box-shadow var(--t-base);
+    }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input:focus { border-color: var(--red); box-shadow: 0 0 0 2px rgba(139, 21, 0, 0.2); }
+    .form-input.error { border-color: var(--red-bright); box-shadow: 0 0 0 2px rgba(204, 34, 0, 0.2); }
+
+    .form-error { font-size: var(--font-xs); color: var(--red-text); display: none; }
+    .form-error.visible { display: block; }
+
+    .auth-banner { padding: 10px 14px; border-radius: var(--radius-md); font-size: var(--font-sm); display: none; }
+    .auth-banner.error   { display: flex; background: rgba(139,21,0,0.15); border: 1px solid var(--red); color: #ff6655; gap: 8px; align-items: flex-start; }
+    .auth-banner.success { display: flex; background: rgba(0, 170, 68, 0.12); border: 1px solid #00aa44; color: #44dd88; gap: 8px; align-items: flex-start; }
+
+    .btn-auth {
+      width: 100%; padding: 10px; background: var(--red); border: 1px solid var(--red);
+      border-radius: var(--radius-md); color: var(--text); font-size: var(--font-base);
+      font-weight: 700; letter-spacing: 0.06em; cursor: pointer;
+      transition: background var(--t-base), box-shadow var(--t-base); font-family: inherit;
+    }
+    .btn-auth:hover { background: var(--red-bright); box-shadow: 0 0 16px var(--red-glow); }
+    .btn-auth:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .auth-footer { text-align: center; margin-top: var(--space-md); font-size: var(--font-sm); color: var(--text-dim); }
+    .auth-footer a { color: var(--cyan); text-decoration: none; font-weight: 600; transition: color var(--t-base); }
+    .auth-footer a:hover { color: #fff; }
+
+    .page-footer { padding: var(--space-md); text-align: center; font-size: var(--font-xs); color: var(--text-muted); border-top: 1px solid var(--border); }
+
+    .link-code { font: 700 27px Consolas, monospace; letter-spacing: 4px; text-align: center; padding: 10px; background: var(--bg-3); border: 1px solid var(--border-2); border-radius: var(--radius-md); }
+    .link-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--space-md); font-size: var(--font-sm); margin: 0; }
+    .link-facts dt { color: var(--text-dim); }
+    .link-facts dd { margin: 0; overflow-wrap: anywhere; }
+    .link-note { border: 1px solid #8a5300; background: #160f00; color: #ffcc80; border-radius: var(--radius-md); padding: 10px 12px; font-size: var(--font-sm); line-height: 1.5; }
+    .link-note a { color: var(--cyan); }
+    .btn-plain { width: 100%; padding: 10px; background: none; border: 1px solid var(--border-2); border-radius: var(--radius-md); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+    .auth-form[hidden] { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="top-accent-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
+    </a>
+    <div class="nav-center">
+      <span class="nav-title">Ronin Empire</span>
+    </div>
+    <div class="nav-actions">
+      <a href="/dashboard" class="btn btn-ghost">My portal</a>
+    </div>
+  </nav>
+
+  <main class="auth-body">
+    <div class="auth-card">
+
+      <div class="auth-card-header">
+        <h1 class="auth-card-title" id="title">Sign in an app</h1>
+        <div class="auth-card-sub" id="sub">Type the code shown on the other screen.</div>
+      </div>
+
+      <div class="auth-banner" id="errorBanner" role="alert"><span>⚠</span><span id="errorText"></span></div>
+
+      <form class="auth-form" id="codeStep" hidden>
+        <label class="form-label" for="userCode">Code</label>
+        <input class="form-input link-code" id="userCode" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="____-____">
+        <button class="btn-auth" type="submit">Continue</button>
+      </form>
+
+      <form class="auth-form" id="checkStep" hidden>
+        <div class="link-code" id="shownCode"></div>
+        <dl class="link-facts">
+          <dt>App</dt><dd id="appName"></dd>
+          <dt>PC</dt><dd id="pcName"></dd>
+          <dt>Licence</dt><dd id="licenceName"></dd>
+        </dl>
+        <div class="link-note">Only approve if you started this yourself. Citadel will never ask you to approve a code someone sends you.</div>
+        <label class="form-label" for="totp">Two-step code</label>
+        <input class="form-input" id="totp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 digits">
+        <button class="btn-auth" type="submit" id="approveBtn">Approve</button>
+        <button class="btn-plain" type="button" id="denyBtn">Not me, cancel</button>
+      </form>
+
+      <div class="link-note" id="blocked" hidden></div>
+
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    Ronin Citadel · Ronin Empire &nbsp;·&nbsp; Self-hosted portal &nbsp;·&nbsp; <a href="/terms">Terms</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/cookies">Cookies</a> &nbsp;·&nbsp; <button type="button" class="footer-link" data-cookie-settings>Cookie settings</button>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/link.js?v=20261231a"></script>
+  <script src="/js/cookie-notice.js" defer></script>
+</body>
+</html>

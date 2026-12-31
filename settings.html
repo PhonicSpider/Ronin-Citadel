@@ -361,6 +361,8 @@
           <div id="discordBody"></div>
         </div>
 
+        <div class="section-card" id="vitalsCard" style="margin-top:16px;" hidden></div>
+
         <!-- ── Your data ── -->
         <div class="section-card" style="margin-top:16px;">
           <div class="section-title" style="margin-bottom:4px;">Your data</div>
@@ -565,6 +567,7 @@
 <script src="/js/shell.js"></script>
 <script src="/js/backup-email.js?v=20261231a"></script>
 <script src="/js/discord-link.js"></script>
+<script src="/js/vitals-account.js?v=20261231a"></script>
 <script>
   let _fullUser    = null;
   let _otpauthUrl  = '';
@@ -580,6 +583,7 @@
     await loadProfile();
     loadSessions();
     loadDiscordLinks();
+    loadVitalsLicence();
   });
 
   // ── Your data: export and account deletion ────────────────────────────────

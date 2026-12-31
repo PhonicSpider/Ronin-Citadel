@@ -379,6 +379,7 @@
 <script src="/js/shell.js"></script>
 <script src="/js/verify-notice.js"></script>
 <script src="/js/org-roles.js?v=20261229a"></script>
+<script src="/js/vitals-seats.js?v=20261231a"></script>
 <script>
   // ── Slug helper ────────────────────────────────────────────────────────────
   function toSlug(name) {
@@ -565,6 +566,7 @@
       </div>` : `
       <div class="section-card" id="orgWarnings" style="margin-top:16px;" hidden></div>
       <div class="section-card" id="orgBilling" style="margin-top:16px;" hidden></div>
+      <div class="section-card" id="orgVitals" style="margin-top:16px;" hidden></div>
       ${_selectedOrg.permissions.includes('integrations.manage') ? `
       <div class="section-card" style="margin-top:16px;">
         <span class="sb-label">Discord</span>
@@ -618,7 +620,10 @@
       ${_invitesPage ? '' : '<div id="roleCards"></div>'}
 
       ${_invitesPage ? '' : dangerZone}`;
-    if (!_invitesPage) { RC_orgRoles.mount(document.getElementById('roleCards')); loadMachineStats(); }
+    if (!_invitesPage) {
+      RC_orgRoles.mount(document.getElementById('roleCards')); loadMachineStats();
+      if (_selectedOrg.permissions.includes('billing.manage')) RC_vitalsSeats.mount(document.getElementById('orgVitals'), _selectedOrg.id);
+    }
   }
 
   function machineRowsHtml() {

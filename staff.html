@@ -273,6 +273,12 @@
               <thead><tr><th>Username</th><th>Email</th><th>2FA</th><th>Staff roles</th><th>Joined</th></tr></thead>
               <tbody id="userRows"></tbody>
             </table></div>
+            <h3>Find a licence file</h3>
+            <form class="st-search" id="licenceFind">
+              <input class="field-input" type="search" name="id" maxlength="36" placeholder="File ID from a ticket or a file" aria-label="File ID">
+              <button class="btn btn-ghost" type="submit">Find</button>
+            </form>
+            <div class="st-meta" id="licenceFound" role="status"></div>
             <div class="st-detail" id="userDetail" aria-live="polite"></div>
           </section>
 
@@ -437,7 +443,7 @@
 <script src="/js/router.js"></script>
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
-<script src="/js/staff-security.js"></script>
+<script src="/js/staff-security.js?v=20261231"></script>
 <script src="/js/staff-charts.js"></script>
 <script src="/js/staff-billing.js?v=20261229a"></script>
 <script src="/js/staff-support.js?v=20261229a"></script>
@@ -760,6 +766,7 @@
         '<h3>Recent activity</h3>' +
         table(['When', 'Action', 'Item'], d.activity.map(a => [esc(when(a.created_at)), esc(a.action), esc([a.resource_type, a.resource_id].filter(Boolean).join(' '))]));
       window.RC_staffSecurity.account({ box: $('userSecurity'), user: u, api, note, has, reload: () => openUser(u.id) });
+      window.RC_staffSecurity.licenceFiles({ box: $('userSecurity'), user: u, api, note, has }).catch(e => note('error', e.message));
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) { box.textContent = ''; note('error', e.message); }
   }
@@ -991,6 +998,7 @@
     }
   });
 
+  window.RC_staffSecurity.licenceFinder({ form: $('licenceFind'), result: $('licenceFound'), api, note });
   document.querySelectorAll('form[data-search]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
     if (f.dataset.search === 'orgs') loadOrgs(); else loadUsers();
