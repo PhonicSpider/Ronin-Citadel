@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "access-limits",
+      "date": "2027-01-01",
+      "type": "feature",
+      "title": "Give someone only some PCs or servers",
+      "text": "You can now limit a member to the PCs or single servers you pick. Open Organization, then Change beside their name, or pick when you add them. Their role still says what they can do. Everyone keeps the access they have until you change it."
+    },
+    {
       "id": "scheduled-messages",
       "date": "2027-01-01",
       "type": "feature",

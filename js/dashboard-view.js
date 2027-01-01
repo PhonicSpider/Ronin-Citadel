@@ -74,8 +74,11 @@
   let generation = 0;          // replies for an earlier machine are dropped
   const open = { servers: true, system: false };
 
+  // Pages about the PC itself, hidden from someone given only some of its servers.
+  const PC_ONLY = ['add-machine', 'setup', 'remove-machine', 'add-server', 'remove-server', 'firewall', 'system', 'health', 'restart-rsm'];
+
   const permitted = (permission) => dash().permissions().includes(permission);
-  const can = (id) => permitted(GATES.find(g => g.id === id).permission);
+  const can = (id) => permitted(GATES.find(g => g.id === id).permission) && !(machineRow()?.partial && PC_ONLY.includes(id));
   const needs = () => toast('Your role does not allow this. The organization owner can change that.', 'error');
 
   // ── Small DOM helpers ─────────────────────────────────────────────────────
@@ -218,7 +221,7 @@
     ? window.RC_health.card(machine().id, { el, button }, () => loadHealth(true)) : null);
 
   async function loadHistory() {
-    if (!machine() || !can('history') || !['overview', 'server'].includes(route.page)) return;
+    if (!machine() || machineRow()?.partial || !can('history') || !['overview', 'server'].includes(route.page)) return;
     const gen = generation;
     try {
       const data = await getJson(`/api/machines/${encodeURIComponent(machine().id)}/activity`);
@@ -497,6 +500,8 @@
   function overviewPage() {
     if (!can('overview')) return [note('Your role in this organization does not include machine details.')];
     if (!isOnline()) return [note('This machine is not connected. Open Ronin Server Manager on it.'), serverTiles()];
+    // Someone with only some of the servers gets those, not the PC's figures.
+    if (machineRow()?.partial) return [serverTiles()];
     if (!overview) {
       const old = /Unknown system op/i.test(overviewError ?? '');
       return [
@@ -553,7 +558,7 @@
   // arranges (dock.js). Which ones there are depends on the role, and PC health on
   // the Server Manager being new enough; dock.js keeps a layout saved without it.
   function dockPanels() {
-    if (route.page === 'overview') return overviewPanels();
+    if (route.page === 'overview') return machineRow()?.partial ? null : overviewPanels();
     if (route.page !== 'server' || !machine() || !currentServer()) return null;
     const node = (id) => byId(id);
     return [

@@ -196,6 +196,12 @@
     .permission-table td { text-align: center; width: 4.5em; }
     .permission-list { display: grid; gap: 8px; margin: 6px 0 12px; }
     .permission-extra { display: flex; gap: 10px; align-items: flex-start; font-size: var(--font-sm); }
+    .access-picker { margin: 0 0 16px; }
+    .access-option { display: flex; gap: 10px; align-items: center; padding: 4px 0; font-size: var(--font-sm); cursor: pointer; }
+    .access-tree { border: 1px solid var(--border-2); border-radius: 8px; padding: 6px 14px; margin: 6px 0; max-height: 40vh; overflow-y: auto; }
+    .access-server { padding-left: 28px; }
+    .access-note { font-size: var(--font-xs); color: var(--cyan); margin-right: 8px; }
+    #inviteMemberModal .modal-card { max-height: calc(100vh - 24px); overflow-y: auto; }
     .permission-sensitive { color: var(--red-text); font-size: var(--font-xs); }
     .permission-why { display: block; }
     .activity-row { justify-content: space-between; flex-wrap: wrap; }
@@ -365,6 +371,7 @@
       <select class="field-input" id="inviteRole"></select>
     </div>
 
+    <div id="inviteAccess"></div>
     <div id="inviteAlert" class="alert alert-error" style="display:none;"></div>
 
     <div class="modal-actions">
@@ -378,7 +385,7 @@
 <script src="/js/api.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/verify-notice.js"></script>
-<script src="/js/org-roles.js?v=20261229a"></script>
+<script src="/js/org-roles.js?v=20270101a"></script>
 <script src="/js/vitals-seats.js?v=20261231a"></script>
 <script>
   // ── Slug helper ────────────────────────────────────────────────────────────
@@ -486,7 +493,7 @@
     }
 
     _selectedOrg = { ...data.org, members: data.members ?? [], role: org?.role, roleName: org?.role_name, needs_2fa: org?.needs_2fa,
-      permissions: data.you?.permissions ?? [], rank: data.you?.rank ?? 0, machines, servers };
+      permissions: data.you?.permissions ?? [], rank: data.you?.rank ?? 0, limited: data.you?.limited, machines, servers };
     const selected = _selectedOrg;
     await RC_orgRoles.load(selected, async () => { await loadOrgs(); await selectOrg(orgId); });
     if (_selectedOrg !== selected) return;   // another organization was picked meanwhile
@@ -712,6 +719,7 @@
       <div class="member-row" id="member-${m.user_id}">
         <div class="member-avatar">${escHtml(m.username.charAt(0).toUpperCase())}</div>
         <div class="member-username">${escHtml(m.username)}</div>
+        <span class="access-note">${escHtml(RC_orgRoles.accessNote(m))}</span>
         <span class="role-badge ${m.custom_role_id ? '' : m.role}">${name}</span>
         ${changeable
           ? `<button class="btn btn-ghost btn-sm" data-act="edit-member" data-user-id="${escHtml(m.user_id)}"
@@ -840,6 +848,8 @@
   }
 
   // ── Invite member ──────────────────────────────────────────────────────────
+  let _inviteAccess = null;
+
   function openInviteMemberModal() {
     // Only the roles this person may hand out, lowest first and chosen by default.
     const choices = RC_orgRoles.assignable().slice().reverse();
@@ -847,6 +857,8 @@
     document.getElementById('inviteEmail').value = '';
     document.getElementById('inviteEmailError').classList.remove('visible');
     document.getElementById('inviteAlert').style.display = 'none';
+    _inviteAccess = RC_orgRoles.accessPicker(null, 'inviteAccess');
+    document.getElementById('inviteAccess').replaceChildren(_inviteAccess.node);
     document.getElementById('inviteMemberModal').classList.add('open');
     setTimeout(() => document.getElementById('inviteEmail').focus(), 60);
   }
@@ -881,7 +893,7 @@
 
     const res  = await RC.apiFetch(`/api/orgs/${_selectedOrg.id}/invitations`, {
       method: 'POST',
-      body: JSON.stringify({ email, role }),
+      body: JSON.stringify({ email, role, access: _inviteAccess.value() }),
     });
     const data = await res.json();
 

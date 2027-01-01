@@ -98,7 +98,72 @@
     return box;
   };
 
-  // ── One member's role and extra permissions ───────────────────────────────
+  // ── Which PCs and servers someone reaches ─────────────────────────────────
+  // `current` is null for everything, or a list of { machineId, rsmId } where a
+  // null rsmId means the whole PC. Only what the reader reaches is offered.
+  function accessPicker(current, name) {
+    const limitedReader = Boolean(org.limited);
+    const radio = (checked, text) => {
+      const input = el('input', { type: 'radio', name });
+      input.checked = checked;
+      return { input, node: el('label', { class: 'access-option' }, input, el('span', {}, text)) };
+    };
+    const startLimited = current !== null || limitedReader;
+    const everything = radio(!startLimited, 'Every PC and server, including ones added later');
+    const picked = radio(startLimited, 'Only the ones I pick');
+    const holds = (machineId, rsmId) => Boolean(current?.some((a) => a.machineId === machineId && a.rsmId === rsmId));
+
+    const pcs = (org.machines ?? []).map((machine) => {
+      const whole = checkbox(holds(machine.id, null), Boolean(machine.partial), `${machine.name}, the whole PC`);
+      const servers = (org.servers ?? []).filter((server) => server.machine_id === machine.id && server.rsm_id)
+        .map((server) => ({ rsmId: server.rsm_id, name: server.name, box: checkbox(holds(machine.id, server.rsm_id), false, server.name) }));
+      const draw = () => servers.forEach((server) => {
+        server.box.disabled = whole.checked;
+        if (whole.checked) server.box.checked = true;
+      });
+      whole.addEventListener('change', () => {
+        if (!whole.checked) servers.forEach((server) => { server.box.checked = false; });
+        draw();
+      });
+      draw();
+      return { machine, whole, servers };
+    });
+
+    const tree = el('div', { class: 'access-tree' }, ...pcs.map(({ machine, whole, servers }) => el('div', {},
+      el('label', { class: 'access-option' }, whole, el('span', {}, machine.name, ' ',
+        el('span', { class: 'row-note' }, machine.partial ? 'you have only some of its servers' : 'the whole PC, including servers added later'))),
+      ...servers.map((server) => el('label', { class: 'access-option access-server' }, server.box, el('span', {}, server.name))))));
+    if (!pcs.length) tree.append(el('div', { class: 'row-note' }, 'No PCs yet.'));
+    const note = el('div', { class: 'row-note' },
+      'Ticking single servers does not give the PC itself: its health, firewall and adding servers stay hidden.');
+
+    const show = () => { tree.hidden = note.hidden = !picked.input.checked; };
+    for (const { input } of [everything, picked]) input.addEventListener('change', show);
+    show();
+
+    return {
+      node: el('div', { class: 'access-picker' }, el('div', { class: 'field-label' }, 'Access'),
+        !limitedReader && everything.node, picked.node, tree, note),
+      value: () => (everything.input.checked && !limitedReader ? null : pcs.flatMap(({ machine, whole, servers }) => (whole.checked
+        ? [{ machineId: machine.id, rsmId: null }]
+        : servers.filter((server) => server.box.checked).map((server) => ({ machineId: machine.id, rsmId: server.rsmId }))))),
+    };
+  }
+
+  // The same list in a different order is not a change.
+  const accessKey = (access) => (access === null ? 'all' : access.map((a) => `${a.machineId}/${a.rsmId ?? ''}`).sort().join());
+
+  // What the people list says beside someone who is limited.
+  function accessNote(member) {
+    const access = member.access;
+    if (!access) return '';
+    const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+    const pcs = access.filter((a) => a.rsmId === null).length;
+    const servers = access.length - pcs;
+    return [pcs && count(pcs, 'PC'), servers && count(servers, 'server')].filter(Boolean).join(' and ') || 'No PCs';
+  }
+
+  // ── One member's role, access and extra permissions ───────────────────────
   function openMember(member) {
     const current = roleOfMember(member);
     const choices = assignable();
@@ -125,10 +190,12 @@
     }
     select.addEventListener('change', drawExtras);
     drawExtras();
+    const access = accessPicker(member.access ?? null, 'memberAccess');
 
-    openDialog(member.username, 'Pick a role. Extra permissions are for this person only.',
+    openDialog(member.username, 'Their role says what they can do. Access says where.',
       el('div', {},
         el('div', { class: 'field' }, el('label', { class: 'field-label', for: 'memberRole' }, 'Role'), select),
+        access.node,
         el('div', { class: 'field-label' }, 'Extra permissions'), list),
       [{
         label: 'Save',
@@ -139,6 +206,10 @@
           const before = (member.extra_permissions ?? []).filter((key) => boxes.has(key));
           if (wanted.length !== before.length || wanted.some((key) => !before.includes(key))) {
             await request(`/members/${member.user_id}/permissions`, 'PUT', { permissions: wanted });
+          }
+          const reach = access.value();
+          if (accessKey(reach) !== accessKey(member.access ?? null)) {
+            await request(`/members/${member.user_id}/access`, 'PUT', { access: reach });
           }
         },
       }]);
@@ -247,5 +318,5 @@
       el('time', { class: 'row-note', datetime: entry.created_at }, new Date(entry.created_at).toLocaleString()));
   }
 
-  window.RC_orgRoles = { load, mount, openMember, canChange, assignable };
+  window.RC_orgRoles = { accessPicker, accessNote, load, mount, openMember, canChange, assignable };
 }());
