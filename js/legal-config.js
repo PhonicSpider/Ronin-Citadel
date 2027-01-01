@@ -25,7 +25,7 @@ window.RC_LEGAL = {
   // Name your email delivery provider here if you want it listed (optional).
   emailProvider: 'Resend',
 
-  termsVersion: '2026-10-29',
-  effectiveDate: '24 December 2026',
+  termsVersion: '2027-01-01',
+  effectiveDate: '1 January 2027',
   auditRetentionDays: 730,
 };

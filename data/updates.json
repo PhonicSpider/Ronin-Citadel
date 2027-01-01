@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "id": "email-and-webhook-alerts",
+      "date": "2027-01-01",
+      "type": "feature",
+      "title": "Email alerts and webhooks",
+      "text": "On your organization page, choose to get an email when a server crashes or a PC goes offline. Owners can also send alerts to a Discord channel or their own tool with a webhook, with no bot needed. Server alerts need Server Manager 1.12 beta."
+    },
+    {
       "id": "server-history",
       "date": "2026-12-31",
       "type": "feature",

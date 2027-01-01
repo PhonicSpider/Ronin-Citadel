@@ -567,11 +567,12 @@
       <div class="section-card" id="orgWarnings" style="margin-top:16px;" hidden></div>
       <div class="section-card" id="orgBilling" style="margin-top:16px;" hidden></div>
       <div class="section-card" id="orgVitals" style="margin-top:16px;" hidden></div>
-      ${_selectedOrg.permissions.includes('integrations.manage') ? `
+      ${_selectedOrg.permissions.includes('servers.view') ? `
       <div class="section-card" style="margin-top:16px;">
-        <span class="sb-label">Discord</span>
-        <p>Hear in Discord when a server crashes, starts, stops or has an update.</p>
-        <a class="btn btn-ghost btn-sm" href="/${escHtml(slug)}/discord">Discord alerts</a>
+        <span class="sb-label">Alerts</span>
+        <p>Hear by email, webhook or Discord when something goes wrong.</p>
+        <a class="btn btn-ghost btn-sm" href="/${escHtml(slug)}/alerts">Email and webhooks</a>
+        ${_selectedOrg.permissions.includes('integrations.manage') ? `<a class="btn btn-ghost btn-sm" href="/${escHtml(slug)}/discord">Discord alerts</a>` : ''}
       </div>` : ''}
       <div class="org-grid">
         <div class="section-card">

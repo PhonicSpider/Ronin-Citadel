@@ -20,18 +20,44 @@ function showConsentGate(user) {
   card.setAttribute('aria-modal', 'true');
   card.setAttribute('aria-labelledby', 'consentGateTitle');
 
+  // Someone who accepted an earlier version is told what is new (termsNotice).
+  const announce = user.termsNotice === 'email-alerts';
+  if (announce) {
+    const logo = document.createElement('img');
+    logo.className = 'consent-gate-logo';
+    logo.src = '/images/screenshots/rclogo.webp';
+    logo.alt = 'Ronin Citadel';
+    card.appendChild(logo);
+  }
+
   const title = document.createElement('h2');
   title.id = 'consentGateTitle';
   title.className = 'consent-gate-title';
-  title.textContent = 'Before you continue';
+  title.textContent = announce ? 'Email alerts are now active' : 'Before you continue';
   card.appendChild(title);
 
-  const intro = document.createElement('p');
-  intro.className = 'consent-gate-text';
-  intro.textContent = user.needsBirthday
-    ? 'Please confirm your age and accept our Terms of Service and Privacy Policy to keep using Ronin Citadel.'
-    : 'We have updated our Terms of Service and Privacy Policy. Please review and accept them to keep using Ronin Citadel.';
-  card.appendChild(intro);
+  function paragraph(...parts) {
+    const p = document.createElement('p');
+    p.className = 'consent-gate-text';
+    p.append(...parts);
+    card.appendChild(p);
+  }
+  function strong(text) {
+    const b = document.createElement('strong');
+    b.textContent = text;
+    return b;
+  }
+
+  if (announce) {
+    paragraph('To use them, open ', strong('Organizations'), ', pick yours, and choose ', strong('Email and webhooks'),
+      ' under Alerts. Choose what to hear about and press ', strong('Turn on'), '. Nothing is sent until you do.');
+    paragraph('If you don’t see Alerts there, your role doesn’t include it.');
+    paragraph('Please read and accept the new privacy changes that go with it.');
+  } else {
+    paragraph(user.needsBirthday
+      ? 'Please confirm your age and accept our Terms of Service and Privacy Policy to keep using Ronin Citadel.'
+      : 'We have updated our Terms of Service and Privacy Policy. Please review and accept them to keep using Ronin Citadel.');
+  }
 
   let dobInput = null;
   if (user.needsBirthday) {

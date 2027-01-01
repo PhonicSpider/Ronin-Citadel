@@ -307,6 +307,7 @@ body {
   font-size: var(--font-sm);
   line-height: 1.55;
 
+  & .consent-gate-logo  { width: 130px; margin-bottom: var(--space-md); }
   & .consent-gate-title { font-size: var(--font-xl); color: var(--text); margin-bottom: var(--space-sm); }
   & .consent-gate-text  { margin-bottom: var(--space-md); }
   & .consent-gate-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-md); }

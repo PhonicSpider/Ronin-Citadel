@@ -69,6 +69,11 @@
               <td>Performance of our contract with you (the Terms).</td>
             </tr>
             <tr>
+              <td><strong>Alerts</strong>, only if you turn on email alerts or an organization owner adds a webhook: which alerts and servers were chosen, when alert emails were sent to you, the webhook's name and address (encrypted), and alerts about those servers (server and PC names, what happened and when).</td>
+              <td>To send the alerts that were asked for, and to keep within our email provider's limits.</td>
+              <td>Performing our contract with you.</td>
+            </tr>
+            <tr>
               <td><strong>Discord</strong>, only if an organization owner connects a bot: the connection's name, the game servers it covers, a one-way hash of the bot's key, and alerts about those servers (server and PC names, what happened and when). If you link your own Discord account: a keyed hash of your Discord user ID, and your Discord username, encrypted, only while the link waits for your confirmation.</td>
               <td>To send server alerts to the bot the owner chose, and to let you start, stop or restart servers from Discord.</td>
               <td>Performance of our contract with you (the Terms). Linking happens only when you ask for it, and you can unlink at any time.</td>
@@ -187,13 +192,18 @@
       <ul>
         <li><strong>Railway</strong>: hosts the portal and its database.</li>
         <li><strong>Cloudflare</strong>: network protection and delivery in front of the portal, visit and page speed statistics, and storage for game server files (which contain no personal data).</li>
-        <li><strong>An email delivery provider</strong><span data-legal-optional="emailProvider"></span>: sends invitation and password-reset emails.</li>
+        <li><strong>An email delivery provider</strong><span data-legal-optional="emailProvider"></span>: sends invitation, password-reset and alert emails.</li>
       </ul>
       <p>
         <strong>Bots you connect.</strong> If an organization owner connects a Discord bot, we send it the names of the
         servers they switch on, the PC's name and what happened. The bot is run by someone else, not by us, and what it
         posts is stored by Discord under Discord's own terms. We do not send it addresses, player names, console text or
         passwords.
+      </p>
+      <p>
+        <strong>Webhooks you add.</strong> If an organization owner adds a webhook, we send the chosen alerts (server
+        and PC names, what happened and when, and the organization's name) to that address. Whoever runs that address,
+        such as Discord, keeps them under their own terms.
       </p>
       <p>
         People in the same organization as you can see your username and role. Organization administrators can see the
@@ -219,7 +229,8 @@
             <tr><td>Activity and security log</td><td><span data-legal="auditRetentionDays"></span> days, then deleted. When you delete your account, the IP addresses in your entries are removed and the entries are no longer linked to you.</td></tr>
             <tr><td>Records of what our staff did with your account or organization</td><td>For as long as the account or organization exists, then as for the activity log.</td></tr>
             <tr><td>Failed Server Manager commands</td><td>30 days, and no more than the last 20 for each machine.</td></tr>
-            <tr><td>Discord alerts</td><td>7 days. Removed at once when the connection is removed or alerts for the server are switched off.</td></tr>
+            <tr><td>Alerts about your servers</td><td>7 days. Removed at once when a Discord connection is removed and nothing else asks for them.</td></tr>
+            <tr><td>Your email alert choices, and webhooks</td><td>Until turned off or removed, or you leave the organization (your choices) or it is deleted. The record of when an alert email was sent is deleted after 40 days.</td></tr>
             <tr><td>Your linked Discord account</td><td>Until you unlink it, leave the organization, or the connection is removed. A link code lasts 10 minutes and is deleted within a day.</td></tr>
             <tr><td>Commands received from Discord (to avoid running one twice)</td><td>1 day. What was done stays in the activity log.</td></tr>
             <tr><td>Password-reset links</td><td>Valid for 1 hour; deleted a day after they expire or are used.</td></tr>
