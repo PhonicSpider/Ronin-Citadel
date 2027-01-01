@@ -284,10 +284,15 @@
     const mine = ctx;
     autoSave.disabled = true;
     say('Saving…');
+    // Sent with every choice: Server Manager goes back to 15 when it is left out.
+    // An unusable number is only sent when it matters, so the refusal is shown.
+    // (checkValidity() cannot tell here: it passes anything in a disabled field.)
+    const minutes = autoMinutes.valueAsNumber;
+    const usable = Number.isInteger(minutes) && minutes >= 1 && minutes <= 1440;
     try {
       await send('/schedule', 'PUT', {
         settings: mine.data.settings, autoUpdate: autoMode.value,
-        ...(autoMode.value === 'countdown' ? { autoUpdateMinutes: autoMinutes.valueAsNumber } : {}),
+        ...(autoMode.value === 'countdown' || usable ? { autoUpdateMinutes: minutes } : {}),
       });
       if (ctx === mine) say('Saved.');
     } catch (err) {
