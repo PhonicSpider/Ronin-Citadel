@@ -22,6 +22,6 @@
     if (server?.game !== 'ark-survival-ascended' || (status !== 'online' && status !== 'starting')) return null;
     return 'ARK takes about 2 to 3 minutes to load after starting, sometimes longer, and shows Online before it is done. '
       + 'It cannot save until the console says “advertising for join”. Stopping or restarting it from Citadel before then '
-      + 'closes it without saving, and Citadel does not ask first. Saving on stop needs Server Manager 1.12.8-beta or newer.';
+      + 'closes it without saving, and Citadel does not ask first. Saving on stop needs Server Manager 1.12 or newer.';
   };
 })();

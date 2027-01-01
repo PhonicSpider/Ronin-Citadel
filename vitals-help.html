@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronin Vitals help | Ronin Citadel</title>
+  <meta name="description" content="Guides from Ronin Vitals for finding and fixing problems on a Windows PC: crashes, drivers, drives, network, speed and security.">
+  <link rel="canonical" href="https://ronincitadel.com/help/vitals">
+  <meta property="og:url" content="https://ronincitadel.com/help/vitals">
+  <meta property="og:title" content="Ronin Vitals help | Ronin Citadel">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/help.css">
+</head>
+<body>
+  <!-- Written by scripts/build-vitals-help.py from Ronin Vitals' help pages. Edit those, or the template. -->
+  <div class="top-accent-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
+    </a>
+    <div class="nav-center help-switch"><span class="nav-title">Help</span>
+      <a class="btn btn-ghost" href="/help">Server Manager</a>
+      <a class="btn btn-primary" href="/help/vitals" aria-current="page"><img src="/images/apps/vitals-logo.png" alt="">Ronin Vitals</a>
+    </div>
+    <div class="nav-actions">
+      <a href="/" class="btn btn-ghost">Home</a>
+      <a href="/login" class="btn btn-primary">Open Portal</a>
+    </div>
+  </nav>
+
+  <div class="help-layout">
+    <aside class="help-side">
+      <input type="search" id="helpSearch" class="help-search" placeholder="Search Vitals help" aria-label="Search Vitals help">
+      <p id="helpNone" class="help-none" hidden>Nothing found.</p>
+      <details class="help-menu" id="helpMenu" open>
+        <summary>All topics</summary>
+        <nav aria-label="Help topics">
+<details open><summary>Errors and crashes</summary><ul><li><a href="#errors-app-crashes" data-topic="errors-app-crashes">A program crashed or stopped responding</a></li><li><a href="#errors-blue-screens" data-topic="errors-blue-screens">Blue screens and sudden restarts</a></li><li><a href="#errors-error-codes" data-topic="errors-error-codes">Windows error codes and messages</a></li><li><a href="#errors-failed-services" data-topic="errors-failed-services">Services and drivers that failed to start</a></li></ul></details>
+<details><summary>Logs</summary><ul><li><a href="#logs-event-viewer" data-topic="logs-event-viewer">Using Event Viewer</a></li><li><a href="#logs-reliability" data-topic="logs-reliability">Reliability Monitor</a></li><li><a href="#logs-vitals-logs" data-topic="logs-vitals-logs">Vitals&#x27; own logs and crash reports</a></li></ul></details>
+<details><summary>Devices and drivers</summary><ul><li><a href="#devices-problem-devices" data-topic="devices-problem-devices">Find devices with problems</a></li><li><a href="#devices-drivers" data-topic="devices-drivers">Check and update a driver</a></li><li><a href="#devices-screen" data-topic="devices-screen">Screen refresh rate and graphics resets</a></li><li><a href="#devices-hardware-list" data-topic="devices-hardware-list">See what the PC is made of</a></li></ul></details>
+<details><summary>Drives and storage</summary><ul><li><a href="#drives-free-space" data-topic="drives-free-space">Free up disk space</a></li><li><a href="#drives-drive-health" data-topic="drives-drive-health">Check drive health and type</a></li><li><a href="#drives-file-errors" data-topic="drives-file-errors">Check a drive for file errors</a></li><li><a href="#drives-optimize" data-topic="drives-optimize">Fragmentation and optimising</a></li></ul></details>
+<details><summary>Network and Wi-Fi</summary><ul><li><a href="#network-connection" data-topic="network-connection">Check how the PC is connected</a></li><li><a href="#network-internet-and-dns" data-topic="network-internet-and-dns">Test the router, the internet and DNS</a></li><li><a href="#network-wifi" data-topic="network-wifi">Wi-Fi signal, band, security and drops</a></li><li><a href="#network-blocks" data-topic="network-blocks">Proxy, VPN, hosts file and firewall blocks</a></li></ul></details>
+<details><summary>Speed, heat and battery</summary><ul><li><a href="#performance-busy" data-topic="performance-busy">Find what is slowing the PC</a></li><li><a href="#performance-startup" data-topic="performance-startup">Startup programs and boot time</a></li><li><a href="#performance-heat-power" data-topic="performance-heat-power">Heat, fans and the power plan</a></li><li><a href="#performance-battery" data-topic="performance-battery">Battery health</a></li></ul></details>
+<details><summary>Windows and updates</summary><ul><li><a href="#windows-updates" data-topic="windows-updates">Windows updates</a></li><li><a href="#windows-repair" data-topic="windows-repair">Repair damaged Windows files</a></li><li><a href="#windows-edition" data-topic="windows-edition">Activation, support and who manages the PC</a></li><li><a href="#windows-profile-apps" data-topic="windows-profile-apps">Start, Settings and user profile problems</a></li></ul></details>
+<details><summary>Sound, printers and sleep</summary><ul><li><a href="#sound-sound" data-topic="sound-sound">No sound</a></li><li><a href="#sound-printers" data-topic="sound-printers">Printer will not print</a></li><li><a href="#sound-bluetooth-usb" data-topic="sound-bluetooth-usb">Bluetooth and USB devices dropping</a></li><li><a href="#sound-sleep" data-topic="sound-sleep">PC will not sleep, or wakes by itself</a></li></ul></details>
+<details><summary>Security</summary><ul><li><a href="#security-antivirus" data-topic="security-antivirus">Antivirus and a Defender scan</a></li><li><a href="#security-suspicious" data-topic="security-suspicious">Suspicious files, startup entries and tasks</a></li><li><a href="#security-ports-firewall" data-topic="security-ports-firewall">Open ports, firewall and remote access</a></li></ul></details>
+<details><summary>About Ronin Vitals</summary><ul><li><a href="#vitals-results" data-topic="vitals-results">Reading Vitals&#x27; results</a></li><li><a href="#vitals-security-checks" data-topic="vitals-security-checks">What the security checks do</a></li><li><a href="#vitals-what-vitals-changes" data-topic="vitals-what-vitals-changes">What Vitals changes</a></li></ul></details>
+        </nav>
+      </details>
+    </aside>
+    <main class="help-main" id="helpMain">
+<article class="help-topic" id="errors-app-crashes">
+<h1>A program crashed or stopped responding</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Application log events 1000 (crash) and 1002 (hang), counted by program.</p></div>
+<h2>The easy way: Reliability Monitor</h2><ol><li>Press the Windows key, type <b>reliability</b>, open <b>View reliability history</b>.</li><li>Click a day with a red cross.</li><li>Read the list underneath. <b>Stopped working</b> is a crash, <b>Stopped responding</b> is a freeze.</li><li>Click <b>View technical details</b> for the faulting module.</li></ol>
+<figure><img src="/images/help-vitals/reliability.webp" width="1264" height="340" loading="lazy" alt="Reliability Monitor: one column per day. Click a red cross."><figcaption>Reliability Monitor: one column per day. Click a red cross.</figcaption></figure>
+<h2>In Event Viewer</h2><ol><li>Right-click Start, choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>, then <b>Application</b>.</li><li>On the right choose <b>Filter Current Log</b>.</li><li>In the box that says <b>&lt;All Event IDs&gt;</b> type <code>1000,1002</code> and press OK.</li></ol>
+<h2>Worked example</h2>
+<p>A game closed by itself. This is what <b>View technical details</b> shows in Reliability Monitor. The names and numbers are made up.</p>
+<pre class="sample">Source      ExampleGame.exe
+Summary     Stopped working
+Date        3/14 9:42 PM
+Status      Report sent
+
+Problem signature
+  Problem Event Name:     APPCRASH
+  Application Name:       ExampleGame.exe
+  Application Version:    2.4.0.0
+  Application Timestamp:  65a1b2c3
+  Fault Module Name:      nvwgf2umx.dll
+  Fault Module Version:   32.0.15.6094
+  Fault Module Timestamp: 66b2c3d4
+  Exception Code:         c0000005
+  Exception Offset:       00000000001a2b3c
+  OS Version:             10.0.26100.2.0.0.256.48
+  Locale ID:              1033</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Problem Event Name</td><td>APPCRASH is a crash. AppHangB1 is a freeze.</td></tr><tr><td>Application Name and Version</td><td>Which program broke, and which release of it.</td></tr><tr><td>Fault Module Name</td><td>The file that was running when it broke. It is the best clue, but not always the cause.</td></tr><tr><td>Exception Code</td><td>c0000005 means it touched memory it was not allowed to.</td></tr><tr><td>Exception Offset</td><td>The spot inside the module. The same offset every time means the same fault every time.</td></tr><tr><td>Timestamp, OS Version, Locale ID</td><td>For the program's maker. You can ignore them.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> nvwgf2umx.dll belongs to the NVIDIA graphics driver (files starting nv are NVIDIA, amd or ati are AMD, ig is Intel). Update or reinstall the graphics driver first. If other games are fine, update this game too. The same entry in Event Viewer is Application Error 1000, with these values under the names <b>Faulting module name</b> and <b>Exception code</b>.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>The same program again and again</td><td>Update or reinstall that program.</td></tr><tr><td>Faulting module is a graphics file (nv..., amd..., ig...)</td><td>Update the graphics driver.</td></tr><tr><td>Faulting module is ntdll.dll or KERNELBASE.dll</td><td>These only report the failure. Look at which program it was.</td></tr><tr><td>Many different programs crash</td><td>Suspect memory, the drive or damaged Windows files.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="errors-blue-screens">
+<h1>Blue screens and sudden restarts</h1><div class="admonition info"><p><b>What Vitals looks at.</b> System log events Kernel-Power 41 and BugCheck 1001.</p></div>
+<h2>In Event Viewer</h2><ol><li>Right-click Start, choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>, then <b>System</b>.</li><li>On the right choose <b>Filter Current Log</b>.</li><li>In the box that says <b>&lt;All Event IDs&gt;</b> type <code>41,1001,6008</code> and press OK.</li></ol>
+<figure><img src="/images/help-vitals/eventsystem.webp" width="1280" height="278" loading="lazy" alt="The System log. Level, time, source and Event ID are the columns to read."><figcaption>The System log. Level, time, source and Event ID are the columns to read.</figcaption></figure>
+<h2>Find the stop code</h2><ol><li>Open the 1001 event from BugCheck: the text holds a code such as <code>0x00000116</code>.</li><li>Note what you were doing and anything new: a driver, device or program.</li></ol>
+<h2>Worked example</h2>
+<p>The PC restarted by itself. System log, event 1001 from BugCheck. The names and numbers are made up.</p>
+<pre class="sample">Log Name:  System          Source: BugCheck
+Event ID:  1001            Level:  Error
+Logged:    3/14 9:47 PM
+
+The computer has rebooted from a bugcheck.  The bugcheck was:
+0x00000116 (0xffffc90412345010, 0xfffff80512345678,
+0xffffffffc000009a, 0x0000000000000004). A dump was saved in:
+C:\Windows\MEMORY.DMP. Report Id: 1a2b3c4d-....</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Source and Event ID</td><td>BugCheck 1001 is Windows' record of a blue screen.</td></tr><tr><td>Logged</td><td>Written after the restart, so the crash was just before.</td></tr><tr><td>0x00000116</td><td>The stop code. This is the part to search for.</td></tr><tr><td>The four numbers in brackets</td><td>Details that depend on the stop code. Mostly for a technician.</td></tr><tr><td>MEMORY.DMP</td><td>A copy of memory at the crash, which a technician can analyse.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> 0x116 is VIDEO_TDR_FAILURE: the graphics driver stopped answering and could not be restarted. Look at the graphics driver, temperature and card. A Kernel-Power 41 event at the same time only says the restart was not clean.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>41 with no 1001</td><td>The PC lost power, was forced off, or froze without writing anything. Check the power supply, heat and cables.</td></tr><tr><td>6008</td><td>The last shutdown was not clean.</td></tr><tr><td>0x116 (VIDEO_TDR_FAILURE)</td><td>Graphics driver, heat or the card.</td></tr><tr><td>0x1A or 0x50</td><td>Memory or a driver. Run Windows Memory Diagnostic.</td></tr><tr><td>0xEF (CRITICAL_PROCESS_DIED)</td><td>Damaged system files or a failing drive.</td></tr><tr><td>0x124 (WHEA)</td><td>Hardware: processor, memory, power or overclocking.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="errors-error-codes">
+<h1>Windows error codes and messages</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Recent error events, grouped by where they came from.</p></div>
+<h2>Codes you may see</h2><div class="table-wrap"><table><tr><th>Code</th><th>Usual meaning</th></tr><tr><td><code>0x80070005</code></td><td>Access denied. A permission, or security software, blocked it.</td></tr><tr><td><code>0x80070002, 0x80070003</code></td><td>A file or folder was not found. Often damaged update files.</td></tr><tr><td><code>0x80070070</code></td><td>Not enough disk space.</td></tr><tr><td><code>0x800F081F</code></td><td>Windows could not find the files to repair itself.</td></tr><tr><td><code>0x80072EE7, 0x80072EFD</code></td><td>Could not reach the server: connection, DNS, proxy or VPN.</td></tr><tr><td><code>0xC000021A</code></td><td>A core Windows process failed. Use recovery tools.</td></tr></table></div>
+<h2>To look a code up</h2><ol><li>Copy the whole code, including 0x.</li><li>Search Microsoft's support site with the code and the name of what you were doing.</li><li>Trust Microsoft or the maker of the program over sites selling a repair tool.</li></ol>
+<h2>Worked example</h2>
+<p>A Windows update failed, and Update history shows a code. The names and numbers are made up.</p>
+<pre class="sample">2026-11 Cumulative Update for Windows 11 (KB5000000)
+Failed to install on 12/3/2026 - 0x80070070</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>The title</td><td>What was being installed.</td></tr><tr><td>KB number</td><td>Microsoft's number for that update. You can search for it.</td></tr><tr><td>0x</td><td>The code is written in base 16. Keep the 0x when you search.</td></tr><tr><td>8007</td><td>A Windows error passed along. The last four digits, 0070, are the error itself.</td></tr><tr><td>0x80070070</td><td>Not enough disk space.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Free up space on the Windows drive, restart, and check for updates again. The message around a code matters as much as the code.</p></div>
+
+</article>
+<article class="help-topic" id="errors-failed-services">
+<h1>Services and drivers that failed to start</h1><div class="admonition info"><p><b>What Vitals looks at.</b> System log events from Service Control Manager: 7000, 7001, 7009, 7011, 7023, 7026, 7031, 7034.</p></div>
+<h2>In Event Viewer</h2><ol><li>Right-click Start, choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>, then <b>System</b>.</li><li>On the right choose <b>Filter Current Log</b>.</li><li>In the box that says <b>&lt;All Event IDs&gt;</b> type <code>7000,7001,7009,7011,7023,7026,7031,7034</code> and press OK.</li></ol>
+<h2>Check the service</h2><ol><li>Press the Windows key, type <b>Services</b>, open it.</li><li>Find the name from the event. Look at <b>Status</b> and <b>Startup Type</b>.</li><li>Right-click it and choose <b>Start</b> if it should be running. Read any error it gives.</li></ol>
+<figure><img src="/images/help-vitals/services.webp" width="1280" height="340" loading="lazy" alt="Services: name, status and startup type."><figcaption>Services: name, status and startup type.</figcaption></figure>
+<h2>Worked example</h2>
+<p>Something that should start with Windows did not. System log. The names and numbers are made up.</p>
+<pre class="sample">Source: Service Control Manager    Event ID: 7000    Level: Error
+
+The Example Update Service service failed to start due to the
+following error:
+The service did not respond to the start or control request in a
+timely fashion.</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Source</td><td>The part of Windows that starts services.</td></tr><tr><td>Event ID 7000</td><td>A service failed to start. 7034 would mean it started and then stopped.</td></tr><tr><td>Example Update Service</td><td>The name to look for in Services.</td></tr><tr><td>The last sentence</td><td>Why: here it took too long. It may also say a file was not found.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Once, on a busy start, can be ignored. Every start means the program it belongs to needs repairing or removing. 'The system cannot find the file specified' usually means leftovers from something uninstalled.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Manual or Trigger Start, not running</td><td>Normal. It starts when needed.</td></tr><tr><td>Automatic but not running</td><td>Worth a look, unless its startup type says Delayed or Trigger.</td></tr><tr><td>A service of a program you removed</td><td>Leftover. Reinstall and uninstall that program properly.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="logs-event-viewer">
+<h1>Using Event Viewer</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Most of Vitals' history checks read these logs.</p></div>
+<h2>Open a log</h2><ol><li>Right-click Start and choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>. <b>System</b> holds drivers, drives and power. <b>Application</b> holds programs.</li><li>Click an event to read it below the list.</li></ol>
+<figure><img src="/images/help-vitals/eventsystem.webp" width="1280" height="278" loading="lazy" alt="Event Viewer with the System log open."><figcaption>Event Viewer with the System log open.</figcaption></figure>
+<h2>Narrow it down</h2><ol><li>Choose <b>Filter Current Log</b> on the right.</li><li>Tick <b>Critical</b> and <b>Error</b>.</li><li>Set <b>Logged</b> to <b>Last 24 hours</b> or <b>Last 7 days</b>.</li><li>To keep a copy, right-click the log and choose <b>Save Filtered Log File As</b>. It can name your computer and account, so check before sharing.</li></ol>
+<h2>Worked example</h2>
+<p>One event, as shown under the list. The names and numbers are made up.</p>
+<pre class="sample">Error     3/14 9:40 PM    disk    153
+
+The IO operation at logical block address 0x1a2b3c for Disk 1
+(PDO name: \Device\0000003a) was retried.
+
+Log Name:      System
+Source:        disk
+Event ID:      153
+Level:         Error
+User:          N/A
+Computer:      EXAMPLE-PC
+Task Category: None</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Level</td><td>Information is normal, Warning is worth noting, Error and Critical need a look.</td></tr><tr><td>Date and time</td><td>Match it with when you noticed the problem.</td></tr><tr><td>Source</td><td>Which part of Windows or which program wrote it.</td></tr><tr><td>Event ID</td><td>The kind of event. Source plus ID is what you search for.</td></tr><tr><td>General text</td><td>The plain description. Read this first.</td></tr><tr><td>Log Name</td><td>Which log it is in.</td></tr><tr><td>User, Computer</td><td>Who and where. Remove these before sharing a picture.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Source disk, ID 153 on Disk 1: a read or write had to be tried again. One is noise. Many over several days point at the cable or the drive. Disk Management shows which drive is Disk 1.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Errors that line up with the time of your problem</td><td>Start there.</td></tr><tr><td>The same warning for months with no symptoms</td><td>Usually harmless, such as DistributedCOM 10016.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>. Type this and press Enter:</p><pre><code>Get-WinEvent -FilterHashtable @{LogName='System';Level=1,2} -MaxEvents 20</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>Get-WinEvent</code></td><td>Reads Windows event logs.</td></tr><tr><td><code>-FilterHashtable @{ }</code></td><td>Only events matching what is inside the braces.</td></tr><tr><td><code>LogName='System'</code></td><td>Which log.</td></tr><tr><td><code>Level=1,2</code></td><td>1 is Critical, 2 is Error.</td></tr><tr><td><code>-MaxEvents 20</code></td><td>The newest 20.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="logs-reliability">
+<h1>Reliability Monitor</h1><div class="admonition info"><p><b>What Vitals looks at.</b> The same crashes and failures, shown day by day.</p></div>
+<h2>Open it</h2><ol><li>Press the Windows key, type <b>reliability</b>, open <b>View reliability history</b>.</li><li>Or: Control Panel, System and Security, Security and Maintenance, open Maintenance, <b>View reliability history</b>.</li><li>Click a day to list what happened.</li></ol>
+<figure><img src="/images/help-vitals/reliability.webp" width="1264" height="340" loading="lazy" alt="Red crosses are failures, blue dots are installs and updates."><figcaption>Red crosses are failures, blue dots are installs and updates.</figcaption></figure>
+<h2>Worked example</h2>
+<p>One day clicked in Reliability Monitor. The names and numbers are made up.</p>
+<pre class="sample">Reliability details for: 3/14
+
+Critical events
+  ExampleGame.exe     Stopped working            9:42 PM
+  Windows             Windows was not properly   9:47 PM
+                      shut down
+Informational events
+  Example Driver      Successful driver          6:05 PM
+                      installation</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Critical events</td><td>Failures: red crosses on the chart.</td></tr><tr><td>Informational events</td><td>Installs and updates: blue dots.</td></tr><tr><td>Source</td><td>The program, or Windows itself.</td></tr><tr><td>Time</td><td>The order of events is the clue.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> A driver was installed at 6:05, and the first crash came a few hours later. Roll that driver back and see if the crashes stop.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Problems that start right after an install or update</td><td>That change is the first suspect.</td></tr><tr><td>A slowly rising line</td><td>The PC has been stable lately.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="logs-vitals-logs">
+<h1>Vitals' own logs and crash reports</h1>
+<div class="table-wrap"><table><tr><th>What</th><th>Where</th></tr><tr><td>Action log: what was changed</td><td><code>C:\ProgramData\Ronin Vitals\action-log.jsonl</code> or <code>%LOCALAPPDATA%\Ronin Vitals\action-log.jsonl</code> (look in both), one change per line, newest last</td></tr><tr><td>Crash reports (last ten)</td><td><code>%LOCALAPPDATA%\Ronin Vitals\Crash reports</code></td></tr><tr><td>Update and repair log</td><td><code>%LOCALAPPDATA%\RoninVitals\update.log</code></td></tr></table></div>
+<h2>Open them</h2><ol><li>Press <b>Windows+R</b>.</li><li>Paste the folder path and press Enter.</li><li>Open the file with Notepad.</li></ol>
+<p>A portable copy keeps these in its own folder. <code>%LOCALAPPDATA%</code> is the folder of the account Vitals runs as.</p>
+<h2>Reading a crash report</h2><p>The top gives time, version and Windows. The next line names the error and its message: start there. Lines beginning "at" show where it happened, newest first. Check it for names you would rather not share before sending it.</p>
+<h2>Worked example</h2>
+<p>Two lines from the action log, and the top of a crash report. The names and numbers are made up.</p>
+<pre class="sample">{"Timestamp":"2026-03-14T21:50:12-04:00","Description":"Flush DNS cache","Note":"Not needed for this fix.","Format":1}
+{"Timestamp":"2026-03-14T21:55:03-04:00","Description":"Clean temporary files","Note":"Not needed for this fix.","Format":1}
+
+Ronin Vitals stopped because of an unexpected error.
+Time:         2026-03-14 22:01:09 -04:00
+Version:      0.5.0
+Windows:      Microsoft Windows 10.0.26100
+Process type: X64
+
+System.IO.IOException: The device is not ready.
+   at RoninVitals.Services.ExampleService.Read()</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Timestamp</td><td>When, with your time zone offset at the end.</td></tr><tr><td>Description</td><td>What was changed.</td></tr><tr><td>Note</td><td>Whether a restore point was needed or made.</td></tr><tr><td>System.IO.IOException</td><td>The kind of error: something about reading or writing.</td></tr><tr><td>The device is not ready</td><td>The message. Start here.</td></tr><tr><td>at ...</td><td>Where in the program it happened. For the developer.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Two fixes ran, then reading a drive failed. A removable drive being pulled out could do this.</p></div>
+
+</article>
+<article class="help-topic" id="devices-problem-devices">
+<h1>Find devices with problems</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Every device whose error code in Windows is not zero.</p></div>
+<h2>In Device Manager</h2><ol><li>Right-click Start and choose <b>Device Manager</b>.</li><li>Look for a yellow triangle, or a section called <b>Other devices</b>.</li><li>If nothing stands out, open the <b>View</b> menu and tick <b>Show hidden devices</b>.</li><li>Right-click the device, <b>Properties</b>. Read <b>Device status</b> for the code.</li></ol>
+<figure><img src="/images/help-vitals/devicemanager.webp" width="640" height="610" loading="lazy" alt="Device Manager. Open a group with the arrow beside it."><figcaption>Device Manager. Open a group with the arrow beside it.</figcaption></figure>
+<h2>Worked example</h2>
+<p>The Properties box of a device with a yellow triangle. The names and numbers are made up.</p>
+<pre class="sample">Example Wireless Adapter Properties
+
+Device type:   Network adapters
+Manufacturer:  Example Co.
+Location:      PCI bus 3, device 0, function 0
+
+Device status
+  This device cannot start. (Code 10)</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Device type</td><td>Which group it sits in.</td></tr><tr><td>Manufacturer</td><td>Whose driver you need.</td></tr><tr><td>Location</td><td>Where it is plugged in.</td></tr><tr><td>Device status</td><td>Windows' own words, with the code at the end.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Code 10 on a Wi-Fi adapter: restart once, then install the driver from the PC or adapter maker. If the PC has no network without it, download the driver on another device first.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Code 10</td><td>The device cannot start. Update or reinstall the driver.</td></tr><tr><td>Code 22</td><td>It is switched off. Right-click, Enable device.</td></tr><tr><td>Code 28</td><td>No driver. Get it from the maker.</td></tr><tr><td>Code 43</td><td>The device reported a fault. Try another port or cable, then the driver.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>. Type this and press Enter:</p><pre><code>Get-CimInstance Win32_PnPEntity | Where-Object ConfigManagerErrorCode -ne 0 | Select-Object Name, ConfigManagerErrorCode</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>Get-CimInstance Win32_PnPEntity</code></td><td>Lists every plug and play device.</td></tr><tr><td><code>|</code></td><td>Passes the list on to the next command.</td></tr><tr><td><code>Where-Object ... -ne 0</code></td><td>Keeps only those whose error code is not 0.</td></tr><tr><td><code>Select-Object</code></td><td>Shows just the name and code.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="devices-drivers">
+<h1>Check and update a driver</h1><div class="admonition info"><p><b>What Vitals looks at.</b> The driver version and date of your network, Wi-Fi and graphics devices.</p></div>
+<h2>See the version</h2><ol><li>Right-click Start, <b>Device Manager</b>.</li><li>Open the group, right-click the device, <b>Properties</b>.</li><li>Open the <b>Driver</b> tab: provider, date and version.</li></ol>
+<h2>Update or go back</h2><ol><li>Settings, <b>Windows Update</b>, <b>Advanced options</b>, <b>Optional updates</b> lists drivers Windows has.</li><li>For graphics, use the maker's own site or app (NVIDIA, AMD, Intel).</li><li>If the problem started after an update, use <b>Roll Back Driver</b> on the Driver tab.</li></ol>
+<h2>Worked example</h2>
+<p>The Driver tab of a graphics card. The names and numbers are made up.</p>
+<pre class="sample">Driver Provider:  NVIDIA
+Driver Date:      2/11/2026
+Driver Version:   32.0.15.6094
+Digital Signer:   Microsoft Windows Hardware Compatibility Publisher</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Provider</td><td>Who wrote it. Microsoft here would mean a basic stand-in driver.</td></tr><tr><td>Date</td><td>When that driver was built, not when you installed it.</td></tr><tr><td>Version</td><td>Compare it with the maker's download page.</td></tr><tr><td>Digital Signer</td><td>Who vouched for it. Not signed is a warning sign.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> NVIDIA shows versions its own way: the last five digits of 32.0.15.6094 are its 560.94. A provider of Microsoft on a graphics card means the real driver is missing.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>An old date on a Windows driver</td><td>Often normal. Windows dates many of its own drivers 2006.</td></tr><tr><td>Roll Back Driver is greyed out</td><td>Windows kept no earlier version.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="devices-screen">
+<h1>Screen refresh rate and graphics resets</h1><div class="admonition info"><p><b>What Vitals looks at.</b> The current refresh rate against the best one offered, and System log event Display 4101.</p></div>
+<h2>Refresh rate</h2><ol><li>Settings, <b>System</b>, <b>Display</b>, <b>Advanced display</b>.</li><li>Under <b>Choose a refresh rate</b> pick the highest your screen supports.</li></ol>
+<h2>In Event Viewer</h2><ol><li>Right-click Start, choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>, then <b>System</b>.</li><li>On the right choose <b>Filter Current Log</b>.</li><li>Under <b>Event sources</b> tick <b>Display</b>.</li><li>In the box that says <b>&lt;All Event IDs&gt;</b> type <code>4101</code> and press OK.</li></ol>
+<h2>Worked example</h2>
+<p>A 144 Hz monitor that feels choppy, and a graphics reset in the log. The names and numbers are made up.</p>
+<pre class="sample">Advanced display
+  Choose a refresh rate:  60 Hz        (also offered: 120 Hz, 144 Hz)
+
+System log
+  Source: Display    Event ID: 4101    Level: Warning
+  Display driver nvlddmkm stopped responding and has successfully
+  recovered.</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>60 Hz</td><td>The screen redraws 60 times a second.</td></tr><tr><td>Also offered</td><td>What this screen and cable can do.</td></tr><tr><td>nvlddmkm</td><td>The NVIDIA driver file. amdkmdag is AMD, igfx is Intel.</td></tr><tr><td>successfully recovered</td><td>The screen may have gone black for a moment, without a restart.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Set 144 Hz. For the reset, update the driver and watch the temperature; several a week is not normal.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>60 Hz on a faster screen</td><td>Change it. If the higher rate is missing, check the cable and port.</td></tr><tr><td>4101 entries</td><td>The graphics driver stopped and recovered. Update it and check heat.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="devices-hardware-list">
+<h1>See what the PC is made of</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Processor, graphics, motherboard, BIOS and memory sticks.</p></div>
+<h2>System Information</h2><ol><li>Press <b>Windows+R</b>, type <code>msinfo32</code>, press Enter.</li><li><b>System Summary</b> shows processor, memory, BIOS version and Secure Boot.</li><li>Open <b>Components</b> for displays, network and storage.</li></ol>
+<figure><img src="/images/help-vitals/sysinfo.webp" width="1280" height="140" loading="lazy" alt="System Information: the tree on the left, the answers on the right."><figcaption>System Information: the tree on the left, the answers on the right.</figcaption></figure>
+<h2>Memory sticks</h2><ol><li>Right-click Start, <b>Task Manager</b>, <b>Performance</b>, <b>Memory</b>.</li><li>Read <b>Speed</b> and <b>Slots used</b>.</li><li>To test memory: press the Windows key, type <b>Windows Memory Diagnostic</b>, restart when asked.</li><li>The result appears in the System log from source <b>MemoryDiagnostics-Results</b>.</li></ol>
+<h2>Worked example</h2>
+<p>Lines from System Information and the Memory page of Task Manager. The names and numbers are made up.</p>
+<pre class="sample">Processor                 Example CPU @ 3.60GHz, 6 Cores, 12 Logical
+BIOS Version/Date         Example Inc. 1.40, 5/2/2023
+Secure Boot State         On
+
+Memory: 16.0 GB    Speed: 2133 MT/s    Slots used: 2 of 4</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Cores and Logical</td><td>6 real cores that handle 12 things at once.</td></tr><tr><td>BIOS Version/Date</td><td>Compare with the motherboard maker's page.</td></tr><tr><td>Secure Boot State</td><td>On is what Windows 11 expects.</td></tr><tr><td>Speed</td><td>How fast the memory is running now.</td></tr><tr><td>Slots used</td><td>Room to add more.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> If the sticks are sold as 3200 but run at 2133, the faster profile (XMP or EXPO) is probably off in the BIOS. That is normal from the factory, and changing it is optional.</p></div>
+
+</article>
+<article class="help-topic" id="drives-free-space">
+<h1>Free up disk space</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Used and free space on each drive, and leftover update downloads.</p></div>
+<h2>In Settings</h2><ol><li>Settings, <b>System</b>, <b>Storage</b>.</li><li>Open <b>Temporary files</b>, tick what you do not need, <b>Remove files</b>. Look before ticking Downloads.</li><li>Open <b>Cleanup recommendations</b> for large and unused files.</li></ol>
+<p>The Analyzer on Vitals' Home screen shows which folders are largest.</p>
+<h2>Worked example</h2>
+<p>The Storage page of a nearly full drive. The names and numbers are made up.</p>
+<pre class="sample">Local Disk (C:)          Used 446 GB    Free 30 GB    of 476 GB
+
+  Apps &amp; features        210 GB
+  Temporary files         38 GB
+  Documents               95 GB
+  System &amp; reserved       48 GB</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Used and Free</td><td>30 of 476 GB is about 6 percent free.</td></tr><tr><td>Apps &amp; features</td><td>Installed programs and games.</td></tr><tr><td>Temporary files</td><td>The safest place to start.</td></tr><tr><td>System &amp; reserved</td><td>Windows itself. Leave it.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Below 10 percent free. Clearing temporary files gets it to 68 GB, about 14 percent. Then uninstall games you no longer play.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Less than about 10 percent free</td><td>Updates can fail and the PC can slow down.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>. Type this and press Enter:</p><pre><code>Get-Volume | Select-Object DriveLetter, Size, SizeRemaining</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>Get-Volume</code></td><td>Lists every volume.</td></tr><tr><td><code>Select-Object ...</code></td><td>Shows the letter, total size and free space, in bytes.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="drives-drive-health">
+<h1>Check drive health and type</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Each drive's health, whether it predicts failure, its wear and temperature, and whether Windows is on an SSD.</p></div>
+<h2>In Settings</h2><ol><li>Settings, <b>System</b>, <b>Storage</b>, <b>Advanced storage settings</b>, <b>Disks &amp; volumes</b>.</li><li>Open <b>Properties</b> on a disk. Some drives show health and temperature.</li></ol>
+<h2>Disk Management</h2><ol><li>Right-click Start, <b>Disk Management</b>.</li><li>The lower half shows each physical disk and whether it says <b>Online</b> and <b>Healthy</b>.</li></ol>
+<figure><img src="/images/help-vitals/diskmanagement.webp" width="1280" height="700" loading="lazy" alt="Disk Management (names blanked here)."><figcaption>Disk Management (names blanked here).</figcaption></figure>
+<h2>Worked example</h2>
+<p>The result of the command further down, for two drives. The names and numbers are made up.</p>
+<pre class="sample">FriendlyName        MediaType HealthStatus
+------------        --------- ------------
+Example NVMe 1TB    SSD       Healthy
+Example HDD 2TB     HDD       Warning</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>FriendlyName</td><td>The model, to tell the drives apart.</td></tr><tr><td>MediaType</td><td>SSD has no moving parts, HDD spins.</td></tr><tr><td>HealthStatus</td><td>What the drive itself reports.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> The hard disk says Warning: copy anything you need off it today, then plan to replace it. The SSD is fine.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Anything but Healthy, or new disk errors</td><td>Back up now, then replace the drive.</td></tr><tr><td>Healthy</td><td>Good, but a drive can still fail without warning. Keep backups.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>. Type this and press Enter:</p><pre><code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>Get-PhysicalDisk</code></td><td>Lists the real drives.</td></tr><tr><td><code>FriendlyName</code></td><td>The drive's model.</td></tr><tr><td><code>MediaType</code></td><td>SSD or HDD.</td></tr><tr><td><code>HealthStatus</code></td><td>Healthy, Warning or Unhealthy.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="drives-file-errors">
+<h1>Check a drive for file errors</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Disk and file system events, and whether Windows has flagged a drive to be scanned.</p></div>
+<h2>In File Explorer</h2><ol><li>Open <b>This PC</b>, right-click the drive, <b>Properties</b>.</li><li>Open <b>Tools</b>, under Error checking choose <b>Check</b>.</li></ol>
+<h2>In Event Viewer</h2><ol><li>Right-click Start, choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>, then <b>System</b>.</li><li>On the right choose <b>Filter Current Log</b>.</li><li>In the box that says <b>&lt;All Event IDs&gt;</b> type <code>7,51,55,153</code> and press OK.</li></ol>
+<h2>Worked example</h2>
+<p>An error on drive D and the command's answer. The names and numbers are made up.</p>
+<pre class="sample">Source: Ntfs    Event ID: 55    Level: Error
+A corruption was discovered in the file system structure on
+volume D:.
+
+&gt; fsutil dirty query D:
+Volume - D: is Dirty</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Ntfs</td><td>The system that keeps track of files on the drive.</td></tr><tr><td>volume D:</td><td>Which drive.</td></tr><tr><td>is Dirty</td><td>Windows has flagged it to be checked. 'is NOT Dirty' is the good answer.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Back up, then run the drive's <b>Check</b>. If the errors come back after a clean check, suspect the drive itself and look for disk events 7 or 153.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>disk 7</td><td>A bad block: back up.</td></tr><tr><td>disk 51 or 153</td><td>Reads or writes are being retried. Check cables, then the drive.</td></tr><tr><td>Ntfs 55</td><td>The file system is damaged. Run the check.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal (Admin)</b>. Type this and press Enter:</p><pre><code>fsutil dirty query C:</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>fsutil</code></td><td>Windows' file system tool.</td></tr><tr><td><code>dirty query</code></td><td>Asks whether the volume is flagged for a scan.</td></tr><tr><td><code>C:</code></td><td>Which drive.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="drives-optimize">
+<h1>Fragmentation and optimising</h1><div class="admonition info"><p><b>What Vitals looks at.</b> How fragmented a hard disk is.</p></div>
+<h2>In Windows</h2><ol><li>Press the Windows key, type <b>defragment</b>, open <b>Defragment and Optimize Drives</b>.</li><li>Select a drive and choose <b>Analyze</b>, then <b>Optimize</b>.</li><li>Leave <b>Scheduled optimization</b> on.</li></ol>
+<h2>Worked example</h2>
+<p>The list in Defragment and Optimize Drives. The names and numbers are made up.</p>
+<pre class="sample">Drive    Media type          Last analyzed     Current status
+C:       Solid state drive   3/10              OK (4 days since last run)
+D:       Hard disk drive     1/02              Needs optimization (23%)</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Media type</td><td>Decides what Optimize does.</td></tr><tr><td>Last analyzed or run</td><td>Shows whether the schedule is working.</td></tr><tr><td>23%</td><td>How much of the hard disk's files are in scattered pieces.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Optimize D. C needs nothing. A D drive not looked at since January suggests scheduled optimisation is off.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Solid state drive</td><td>Do not defragment it. Optimize only sends it a trim.</td></tr><tr><td>Hard disk over about 10 percent fragmented</td><td>Optimising helps.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="network-connection">
+<h1>Check how the PC is connected</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Adapter status, link speed, IP address, how it was assigned, and error counts.</p></div>
+<h2>In Settings</h2><ol><li>Settings, <b>Network &amp; internet</b>. The top says whether you are connected.</li><li>Open <b>Ethernet</b> or <b>Wi-Fi</b> to see the IP address, DNS servers and link speed.</li><li><b>Advanced network settings</b>, <b>More network adapter options</b> shows every adapter.</li></ol>
+<h2>Worked example</h2>
+<p>Part of <code>ipconfig /all</code> on a PC with no internet. The names and numbers are made up.</p>
+<pre class="sample">Ethernet adapter Ethernet:
+   Description . . . . . . . . : Example Gigabit Controller
+   DHCP Enabled. . . . . . . . : Yes
+   Autoconfiguration IPv4. . . : 169.254.23.7
+   Subnet Mask . . . . . . . . : 255.255.0.0
+   Default Gateway . . . . . . :
+   DNS Servers . . . . . . . . : </pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Description</td><td>The network card.</td></tr><tr><td>DHCP Enabled</td><td>The PC asks the router for an address.</td></tr><tr><td>169.254.x.x</td><td>The router did not answer, so Windows made an address up.</td></tr><tr><td>Default Gateway</td><td>The router. Empty means none was found.</td></tr><tr><td>DNS Servers</td><td>Used to turn names into numbers.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> The PC and router are not talking. Check the cable and its light, restart the router, then use <b>Renew IP address</b>. A good result looks like 192.168.1.20 with a gateway of 192.168.1.1.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>An address starting 169.254</td><td>No address was received from the router. Restart router and PC.</td></tr><tr><td>100 Mbps on a wired connection</td><td>Try another cable or router port.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>ipconfig /all</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>ipconfig</code></td><td>Shows network settings.</td></tr><tr><td><code>/all</code></td><td>Everything: address, gateway (your router), DNS servers and whether DHCP is used.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="network-internet-and-dns">
+<h1>Test the router, the internet and DNS</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Replies from your router and from the internet, lost packets, and how long names take to look up.</p></div>
+<p>Windows has no menu or app for these tests, so use a command. First run <code>ipconfig</code> and note the <b>Default Gateway</b>.</p>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>ping -n 20 192.168.1.1</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>ping</code></td><td>Sends a small message and times the reply.</td></tr><tr><td><code>-n 20</code></td><td>Send 20 of them.</td></tr><tr><td><code>192.168.1.1</code></td><td>Replace with your own gateway. Then repeat with <code>1.1.1.1</code>, a public server.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>nslookup www.microsoft.com 1.1.1.1</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>nslookup</code></td><td>Looks up a web address.</td></tr><tr><td><code>www.microsoft.com</code></td><td>The name to look up.</td></tr><tr><td><code>1.1.1.1</code></td><td>Ask this public DNS server instead of yours. Leave it off to test yours.</td></tr></table></div>
+<h2>Worked example</h2>
+<p>Results of the router test and the internet test. The names and numbers are made up.</p>
+<pre class="sample">&gt; ping -n 20 192.168.1.1
+Packets: Sent = 20, Received = 20, Lost = 0 (0% loss),
+Minimum = 1ms, Maximum = 3ms, Average = 1ms
+
+&gt; ping -n 20 1.1.1.1
+Packets: Sent = 20, Received = 17, Lost = 3 (15% loss),
+Minimum = 14ms, Maximum = 420ms, Average = 96ms</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Sent, Received, Lost</td><td>Any steady loss is a problem.</td></tr><tr><td>Minimum</td><td>The best the link can do.</td></tr><tr><td>Maximum</td><td>Spikes cause stutter in games and calls.</td></tr><tr><td>Average</td><td>Under about 50 ms is comfortable.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> The link to the router is perfect, but beyond it 15 percent is lost with big spikes. The fault is past your PC: restart the router, then report these numbers to your provider.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Router fails</td><td>Cable, Wi-Fi or router.</td></tr><tr><td>Router answers, 1.1.1.1 fails</td><td>Router to internet: restart the router, then call the provider.</td></tr><tr><td>Numbers work, names fail</td><td>DNS. Try <code>ipconfig /flushdns</code>.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="network-wifi">
+<h1>Wi-Fi signal, band, security and drops</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Signal strength, band, channel crowding, security type, power saving and disconnect events.</p></div>
+<h2>In Settings</h2><ol><li>Settings, <b>Network &amp; internet</b>, <b>Wi-Fi</b>, open your network's properties.</li><li>Read <b>Security type</b>, <b>Network band</b> and <b>Link speed</b>.</li></ol>
+<h2>Power saving</h2><ol><li>Right-click Start, <b>Device Manager</b>, <b>Network adapters</b>.</li><li>Open your Wi-Fi adapter. On <b>Power Management</b>, untick <b>Allow the computer to turn off this device</b>.</li></ol>
+<h2>Worked example</h2>
+<p><code>netsh wlan show interfaces</code> far from the router. The names and numbers are made up.</p>
+<pre class="sample">    SSID                 : ExampleHome
+    Radio type           : 802.11n
+    Authentication       : WPA2-Personal
+    Band                 : 2.4 GHz
+    Channel              : 6
+    Receive rate (Mbps)  : 26
+    Signal               : 34%</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>SSID</td><td>The network's name.</td></tr><tr><td>Radio type</td><td>The Wi-Fi generation. 802.11ax is Wi-Fi 6, 802.11n is older.</td></tr><tr><td>Authentication</td><td>The security type. WPA2 or WPA3 is good.</td></tr><tr><td>Band and Channel</td><td>2.4 GHz reaches further and is more crowded.</td></tr><tr><td>Receive rate</td><td>The link speed, not your internet speed.</td></tr><tr><td>Signal</td><td>Above 60 percent is good.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> A weak signal explains the slow link. Move closer or add a mesh point before changing anything on the PC. (Some Windows versions leave out the Band line; channels 1 to 14 are 2.4 GHz.)</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>WEP, WPA or TKIP</td><td>Old security. Change the router to WPA2 or WPA3.</td></tr><tr><td>2.4 GHz and slow</td><td>Join the 5 GHz name if there is one.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal (Admin)</b>. Type this and press Enter:</p><pre><code>netsh wlan show wlanreport</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>netsh wlan</code></td><td>Wi-Fi settings and tools.</td></tr><tr><td><code>show wlanreport</code></td><td>Builds a page of recent connections and drops, and prints where it saved it.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>netsh wlan show interfaces</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>show interfaces</code></td><td>Current signal as a percentage, channel and speed.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="network-blocks">
+<h1>Proxy, VPN, hosts file and firewall blocks</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Proxy settings, VPN adapters, hosts file entries, outbound block rules and the clock.</p></div>
+<h2>Proxy and VPN</h2><ol><li>Settings, <b>Network &amp; internet</b>, <b>Proxy</b>: all should be off unless your workplace needs it.</li><li>Settings, <b>Network &amp; internet</b>, <b>VPN</b>: disconnect to test.</li></ol>
+<h2>Hosts file</h2><ol><li>Press <b>Windows+R</b>, type <code>notepad C:\Windows\System32\drivers\etc\hosts</code>.</li><li>Lines starting with # are comments. Other lines redirect a web address.</li></ol>
+<h2>Firewall blocks</h2><ol><li>Press the Windows key, type <b>Windows Defender Firewall with Advanced Security</b>.</li><li>Open <b>Outbound Rules</b> and look for red block icons.</li></ol>
+<figure><img src="/images/help-vitals/firewall.webp" width="1280" height="480" loading="lazy" alt="The firewall tool. Rules are listed on the left."><figcaption>The firewall tool. Rules are listed on the left.</figcaption></figure>
+<h2>Clock</h2><ol><li>Settings, <b>Time &amp; language</b>, <b>Date &amp; time</b>, <b>Sync now</b>. A wrong clock makes secure sites fail.</li></ol>
+<h2>Worked example</h2>
+<p>A hosts file that blocks one site and redirects another. The names and numbers are made up.</p>
+<pre class="sample"># Copyright (c) Microsoft Corp.
+#      102.54.94.97     rhino.acme.com          # source server
+127.0.0.1      updates.example.com
+203.0.113.50   www.examplebank.com</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Lines starting #</td><td>Comments. They do nothing.</td></tr><tr><td>127.0.0.1 name</td><td>Sends that site back to your own PC, which blocks it.</td></tr><tr><td>Another number and a name</td><td>Sends the site somewhere else.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> The first is often an ad blocker or a licence tool. The second is dangerous for a bank or sign-in site unless you know why it is there: do not sign in, run a virus scan and get help.</p></div>
+
+</article>
+<article class="help-topic" id="performance-busy">
+<h1>Find what is slowing the PC</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Processor, memory and disk use, and the programs using the most.</p></div>
+<h2>Task Manager</h2><ol><li>Press <b>Ctrl+Shift+Esc</b>.</li><li>On <b>Processes</b>, click the <b>CPU</b>, <b>Memory</b> or <b>Disk</b> column to sort.</li><li><b>Performance</b> shows each one over time.</li></ol>
+<figure><img src="/images/help-vitals/taskmgr.webp" width="1280" height="400" loading="lazy" alt="Task Manager: click a column heading to sort."><figcaption>Task Manager: click a column heading to sort.</figcaption></figure>
+<h2>For more detail: Resource Monitor</h2><ol><li>Press the Windows key, type <b>Resource Monitor</b>.</li><li>The CPU, Memory, Disk and Network tabs show each program's share.</li></ol>
+<figure><img src="/images/help-vitals/resmon.webp" width="1280" height="330" loading="lazy" alt="Resource Monitor (program list blanked here)."><figcaption>Resource Monitor (program list blanked here).</figcaption></figure>
+<h2>Worked example</h2>
+<p>Task Manager sorted by Memory on a slow 8 GB PC. The names and numbers are made up.</p>
+<pre class="sample">Name                 CPU     Memory      Disk        (totals: CPU 34%, Memory 93%, Disk 100%)
+Example Browser (41)  6%    4,120 MB    0.4 MB/s
+Example Antivirus    21%      610 MB   48.0 MB/s
+Example Chat          1%      890 MB    0.1 MB/s</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>(41)</td><td>One program running 41 processes, such as browser tabs.</td></tr><tr><td>Totals at the top</td><td>How full the whole PC is.</td></tr><tr><td>Memory 93%</td><td>Little room left, so Windows uses the disk instead.</td></tr><tr><td>Disk 100%</td><td>The drive is busy all the time.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> The browser fills the memory and the antivirus is busy on the disk, probably scanning. Let the scan finish and close tabs. If memory is this full every day, add more.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Memory over about 85 percent</td><td>Close programs, or add memory.</td></tr><tr><td>Disk at 100 percent with little else</td><td>A slow or failing drive, or a scan running.</td></tr><tr><td>High CPU for a few minutes after start</td><td>Often normal: updates and scans.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="performance-startup">
+<h1>Startup programs and boot time</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Programs that start with Windows, time since the last full restart, and startup timing events.</p></div>
+<h2>Startup apps</h2><ol><li>Settings, <b>Apps</b>, <b>Startup</b>. Turn off what you do not need at sign-in.</li><li>Do not turn off antivirus or device software you rely on.</li></ol>
+<h2>A real restart</h2><ol><li>Use <b>Restart</b>, not Shut down. Shut down can keep the old Windows session (Fast Startup).</li></ol>
+<h2>Boot time</h2><ol><li>Right-click Start, <b>Event Viewer</b>.</li><li>Open <b>Applications and Services Logs</b>, <b>Microsoft</b>, <b>Windows</b>, <b>Diagnostics-Performance</b>, <b>Operational</b>.</li><li>Event <b>100</b> gives the boot time in milliseconds. 101 to 103 name what slowed it.</li></ol>
+<h2>Worked example</h2>
+<p>A slow start in the Diagnostics-Performance log. The names and numbers are made up.</p>
+<pre class="sample">Event ID: 100    Windows has started up:
+                 Boot Duration : 94213ms
+                 IsDegradation : true
+Event ID: 101    This application took longer than usual to start up.
+                 Name : ExampleLauncher.exe
+                 Total Time : 31044ms
+                 Degradation Time : 22010ms</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Boot Duration</td><td>In milliseconds: 94213 is about 94 seconds.</td></tr><tr><td>IsDegradation</td><td>Slower than Windows considers normal for this PC.</td></tr><tr><td>Name</td><td>What held things up.</td></tr><tr><td>Degradation Time</td><td>How much longer than usual it took.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> ExampleLauncher added about 22 seconds. Turn it off under Startup apps. A single slow start after an update is normal.</p></div>
+
+</article>
+<article class="help-topic" id="performance-heat-power">
+<h1>Heat, fans and the power plan</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Temperature readings Windows offers, events saying the processor was slowed, and the power plan.</p></div>
+<h2>Power mode</h2><ol><li>Settings, <b>System</b>, <b>Power &amp; battery</b>, <b>Power mode</b>.</li><li>Best performance is faster. Best power efficiency runs cooler.</li></ol>
+<h2>Temperature</h2><ol><li>Task Manager, <b>Performance</b>, <b>GPU</b> shows graphics temperature.</li><li>Windows has no reliable processor temperature screen. Use the maker's tool.</li></ol>
+<h2>In Event Viewer</h2><ol><li>Right-click Start, choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>, then <b>System</b>.</li><li>On the right choose <b>Filter Current Log</b>.</li><li>Under <b>Event sources</b> tick <b>Kernel-Processor-Power</b>.</li><li>In the box that says <b>&lt;All Event IDs&gt;</b> type <code>37</code> and press OK.</li></ol>
+<h2>Worked example</h2>
+<p>A processor being held back. The names and numbers are made up.</p>
+<pre class="sample">Source: Kernel-Processor-Power    Event ID: 37    Level: Warning
+The speed of processor 3 in group 0 is being limited by system
+firmware. The processor has been in this reduced performance state
+for 71 seconds since the last report.</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>processor 3</td><td>One of the logical processors. There is often one event for each.</td></tr><tr><td>limited by system firmware</td><td>The motherboard asked it to slow, not Windows.</td></tr><tr><td>71 seconds</td><td>How long it was held back.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Common reasons are heat, a weak charger on a laptop, or a power limit. If it appears while gaming, check temperatures and vents. A few right after waking are harmless.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Event 37</td><td>The processor was held back, often by heat or firmware.</td></tr><tr><td>Loud fans and slowdowns</td><td>Clean the vents and check the fans turn.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="performance-battery">
+<h1>Battery health</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Design capacity against full charge capacity, and cycle count.</p></div>
+<p>Windows has no screen for battery wear, so use a command.</p>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal (Admin)</b>. Type this and press Enter:</p><pre><code>powercfg /batteryreport /output "$env:USERPROFILE\battery.html"</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>powercfg</code></td><td>Power settings and reports.</td></tr><tr><td><code>/batteryreport</code></td><td>Makes a battery report.</td></tr><tr><td><code>/output ...</code></td><td>Saves it as battery.html in your user folder. Open it in a browser.</td></tr></table></div>
+<h2>Worked example</h2>
+<p>The top of a battery report. The names and numbers are made up.</p>
+<pre class="sample">DESIGN CAPACITY          57,000 mWh
+FULL CHARGE CAPACITY     31,350 mWh
+CYCLE COUNT              612</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Design capacity</td><td>What it held when new.</td></tr><tr><td>Full charge capacity</td><td>What it holds now.</td></tr><tr><td>Cycle count</td><td>Full charges used so far.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> 31,350 divided by 57,000 is 55 percent of new, so it runs about half as long as it did. Plan to replace it. A swollen battery is urgent: stop using it.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Full charge capacity far below design capacity</td><td>The battery is worn. Below about 60 percent, plan to replace it.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="windows-updates">
+<h1>Windows updates</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Update services, pause or policy settings, update servers, failed updates and pending restart.</p></div>
+<h2>In Settings</h2><ol><li>Settings, <b>Windows Update</b>, <b>Check for updates</b>.</li><li><b>Update history</b> lists what failed, with a code.</li><li>Restart if it asks.</li></ol>
+<h2>If it fails</h2><ol><li>Settings, <b>System</b>, <b>Troubleshoot</b>, <b>Other troubleshooters</b>, run Windows Update if listed.</li><li>Check free space and that updates are not paused.</li><li>In <b>Services</b>, Windows Update and Background Intelligent Transfer Service should not be Disabled.</li></ol>
+<figure><img src="/images/help-vitals/services.webp" width="1280" height="340" loading="lazy" alt="Services: check the Startup Type column."><figcaption>Services: check the Startup Type column.</figcaption></figure>
+<h2>Worked example</h2>
+<p>Update history with one failure. The names and numbers are made up.</p>
+<pre class="sample">Quality Updates
+  2026-11 Cumulative Update (KB5000000)
+    Failed to install on 12/3 - 0x800f0922
+    Successfully installed on 11/5   2026-10 Cumulative Update
+Driver Updates
+  Example - Net - 2.1.0.5     Successfully installed on 12/1</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Quality Updates</td><td>The monthly fixes.</td></tr><tr><td>Failed, with a date and code</td><td>What to look up.</td></tr><tr><td>Successfully installed</td><td>When updating last worked.</td></tr><tr><td>Driver Updates</td><td>Drivers installed by Windows Update.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Updates worked in November and this one failed. 0x800f0922 often means the small system partition is full or a VPN is in the way: disconnect the VPN, restart, try again.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Some settings are managed by your organization</td><td>A policy controls updates. Ask whoever manages the PC.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="windows-repair">
+<h1>Repair damaged Windows files</h1><div class="admonition info"><p><b>What Vitals looks at.</b> System File Checker in verify-only mode, and the component store health check.</p></div>
+<p>Windows has no menu for these two, so use commands. Run them in this order.</p>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal (Admin)</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>sfc /scannow</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>sfc</code></td><td>System File Checker.</td></tr><tr><td><code>/scannow</code></td><td>Check all protected files and repair what it can. <code>/verifyonly</code> only checks.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal (Admin)</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>DISM /Online /Cleanup-Image /RestoreHealth</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>DISM</code></td><td>Windows' image servicing tool.</td></tr><tr><td><code>/Online</code></td><td>Work on the Windows that is running.</td></tr><tr><td><code>/Cleanup-Image</code></td><td>Maintain its stored copy of system files.</td></tr><tr><td><code>/RestoreHealth</code></td><td>Repair that copy, downloading if needed. <code>/CheckHealth</code> only reports.</td></tr></table></div>
+<h2>Worked example</h2>
+<p>What a repair run looks like. The names and numbers are made up.</p>
+<pre class="sample">&gt; sfc /scannow
+Verification 100% complete.
+Windows Resource Protection found corrupt files but was unable to
+fix some of them.
+
+&gt; DISM /Online /Cleanup-Image /RestoreHealth
+[==========================100.0%==========================]
+The restore operation completed successfully.
+
+&gt; sfc /scannow
+Windows Resource Protection found corrupt files and successfully
+repaired them.</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>First sfc</td><td>Damage it could not fix on its own.</td></tr><tr><td>DISM</td><td>Repaired the stored copy sfc takes files from.</td></tr><tr><td>Second sfc</td><td>Now had good files to use.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> This is a success. Restart. The details are in <code>C:\Windows\Logs\CBS\CBS.log</code> if a technician needs them.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Did not find any integrity violations</td><td>System files are fine.</td></tr><tr><td>Found corrupt files and repaired them</td><td>Restart and run it again.</td></tr><tr><td>Could not fix some files</td><td>Run DISM, then sfc again.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="windows-edition">
+<h1>Activation, support and who manages the PC</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Activation state, Windows version, and work or school management.</p></div>
+<h2>Activation</h2><ol><li>Settings, <b>System</b>, <b>Activation</b>.</li></ol>
+<h2>Version</h2><ol><li>Press <b>Windows+R</b>, type <code>winver</code>.</li><li>Settings, <b>Windows Update</b> says when a version is near the end of support.</li></ol>
+<h2>Managed PC</h2><ol><li>Settings, <b>Accounts</b>, <b>Access work or school</b>.</li><li>Anything listed there may be applying rules to this PC.</li></ol>
+<h2>Worked example</h2>
+<p>What winver and the Activation page show. The names and numbers are made up.</p>
+<pre class="sample">winver
+  Windows 11 Pro
+  Version 23H2 (OS Build 22631.4000)
+
+Activation
+  Activation state:  Active</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Pro</td><td>The edition. Home lacks some business features.</td></tr><tr><td>Version 23H2</td><td>The yearly release: second half of 2023.</td></tr><tr><td>OS Build</td><td>The exact patch level.</td></tr><tr><td>Active</td><td>Windows is genuine and licensed.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Activated, but on an older release. Check Windows Update for a newer version, and Microsoft's lifecycle page for when this one stops getting security fixes.</p></div>
+
+</article>
+<article class="help-topic" id="windows-profile-apps">
+<h1>Start, Settings and user profile problems</h1><div class="admonition info"><p><b>What Vitals looks at.</b> The built-in apps behind Start and Settings, damaged profile entries and locked settings.</p></div>
+<h2>Test with another account</h2><ol><li>Settings, <b>Accounts</b>, <b>Other users</b>, <b>Add account</b>.</li><li>Sign in as the new user. If the problem is gone, the old profile is damaged.</li></ol>
+<h2>Built-in apps</h2><ol><li>Settings, <b>Apps</b>, <b>Installed apps</b>, the app's menu, <b>Advanced options</b>, <b>Repair</b>.</li><li>Then run the file repair in <b>Repair damaged Windows files</b>.</li></ol>
+<h2>Worked example</h2>
+<p>Signing in to a damaged profile. The names and numbers are made up.</p>
+<pre class="sample">Notification:  We can't sign in to your account
+
+Application log
+  Source: User Profile Service    Event ID: 1511
+  Windows cannot find the local profile and is logging you on with
+  a temporary profile. Changes you make to this profile will be lost
+  when you log off.</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>The notification</td><td>Shown at sign-in.</td></tr><tr><td>User Profile Service</td><td>The part that loads your settings and folders.</td></tr><tr><td>temporary profile</td><td>A blank stand-in. Your files are not in it.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Do not save anything here. Restart once. If it repeats, your files are normally still in <code>C:\Users</code> under your name: copy them, then use a new account.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Signed in with a temporary profile</td><td>Sign out, restart, and back up your files before changing anything.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="sound-sound">
+<h1>No sound</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Which device sound goes to, its volume, and the sound services.</p></div>
+<h2>In Settings</h2><ol><li>Settings, <b>System</b>, <b>Sound</b>.</li><li>Under <b>Output</b> pick the right device and raise the volume.</li><li>Open <b>Volume mixer</b> to check the program is not muted.</li></ol>
+<h2>Services</h2><ol><li>Press the Windows key, type <b>Services</b>.</li><li><b>Windows Audio</b> and <b>Windows Audio Endpoint Builder</b> should be Running.</li></ol>
+<h2>Worked example</h2>
+<p>The Sound page when the speakers are silent. The names and numbers are made up.</p>
+<pre class="sample">Output
+  (selected)  EXAMPLE MONITOR (High Definition Audio)    Volume 80
+              Speakers (Example Audio)                   Volume 80</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Selected device</td><td>Where sound goes right now.</td></tr><tr><td>In brackets</td><td>The driver that runs it.</td></tr><tr><td>Volume</td><td>Each device has its own.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Sound is going to the monitor over the video cable, and it may have no speakers. Select Speakers. This often happens after a graphics driver update.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Sound goes to a monitor or headset you are not using</td><td>Change the output device.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="sound-printers">
+<h1>Printer will not print</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Printers, offline state, errors, stuck jobs and the Print Spooler service.</p></div>
+<h2>In Settings</h2><ol><li>Settings, <b>Bluetooth &amp; devices</b>, <b>Printers &amp; scanners</b>.</li><li>Open the printer, then <b>Open print queue</b>.</li><li>Cancel stuck jobs, then print a test page.</li></ol>
+<h2>Restart the print service</h2><ol><li>In <b>Services</b>, right-click <b>Print Spooler</b> and choose <b>Restart</b>.</li></ol>
+<h2>Worked example</h2>
+<p>A queue with a stuck job. The names and numbers are made up.</p>
+<pre class="sample">Example LaserJet - Status: Offline
+
+Document          Status            Owner    Pages
+Invoice.pdf       Error - Printing  Sam      2
+Photo.jpg         Spooled           Sam      1</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Offline</td><td>The PC cannot reach the printer.</td></tr><tr><td>Error - Printing</td><td>The first job failed and blocks the rest.</td></tr><tr><td>Spooled</td><td>Waiting its turn.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Get the printer online first (power, network), cancel Invoice.pdf, then print it again. If it will not cancel, restart the Print Spooler service.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Offline</td><td>Check power, cable or Wi-Fi, and that <b>Use printer offline</b> is not ticked.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="sound-bluetooth-usb">
+<h1>Bluetooth and USB devices dropping</h1><div class="admonition info"><p><b>What Vitals looks at.</b> The Bluetooth adapter and service, and USB power saving.</p></div>
+<h2>Bluetooth</h2><ol><li>Settings, <b>Bluetooth &amp; devices</b>: check it is on.</li><li>Remove the device and pair it again.</li><li>In <b>Services</b>, Bluetooth Support Service should not be Disabled.</li></ol>
+<h2>USB power saving</h2><ol><li>Press the Windows key, type <b>Edit power plan</b>.</li><li><b>Change advanced power settings</b>, <b>USB settings</b>, <b>USB selective suspend setting</b>: Disabled.</li><li>Not every PC shows this setting.</li></ol>
+<h2>Worked example</h2>
+<p>A mouse that drops after a few idle minutes. The names and numbers are made up.</p>
+<pre class="sample">Bluetooth &amp; devices
+  Example Mouse      Paired      Battery 9%
+
+Power plan, USB settings
+  USB selective suspend setting:  Plugged in: Enabled</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Paired</td><td>Known to the PC, though not necessarily connected.</td></tr><tr><td>Battery 9%</td><td>Low batteries cause dropouts.</td></tr><tr><td>Selective suspend</td><td>Lets Windows power down idle USB devices, including a receiver.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Charge the mouse first. If it still drops and uses a USB receiver or Bluetooth stick, disable selective suspend.</p></div>
+
+</article>
+<article class="help-topic" id="sound-sleep">
+<h1>PC will not sleep, or wakes by itself</h1><div class="admonition info"><p><b>What Vitals looks at.</b> What is blocking sleep, which devices may wake the PC, and recent wakes.</p></div>
+<h2>Stop a device waking it</h2><ol><li><b>Device Manager</b>, open the mouse or network adapter.</li><li><b>Power Management</b> tab: untick <b>Allow this device to wake the computer</b>.</li></ol>
+<h2>In Event Viewer</h2><ol><li>Right-click Start, choose <b>Event Viewer</b>.</li><li>Open <b>Windows Logs</b>, then <b>System</b>.</li><li>On the right choose <b>Filter Current Log</b>.</li><li>Under <b>Event sources</b> tick <b>Power-Troubleshooter</b>.</li><li>In the box that says <b>&lt;All Event IDs&gt;</b> type <code>1</code> and press OK.</li></ol>
+<h2>Worked example</h2>
+<p>A PC that will not sleep, then what woke it. The names and numbers are made up.</p>
+<pre class="sample">&gt; powercfg /requests
+DISPLAY:
+[PROCESS] \Device\HarddiskVolume3\...\ExamplePlayer.exe
+Video Wake Lock
+SYSTEM:
+None.
+
+System log, Power-Troubleshooter, Event ID 1
+  Wake Source: Device -HID-compliant mouse</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>DISPLAY, SYSTEM</td><td>What is being held awake: the screen or the whole PC.</td></tr><tr><td>[PROCESS]</td><td>The program doing it. [DRIVER] would be hardware.</td></tr><tr><td>Video Wake Lock</td><td>Its reason.</td></tr><tr><td>Wake Source</td><td>What woke the PC.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Close ExamplePlayer to let the screen sleep. Untick the mouse's <b>Allow this device to wake the computer</b> so a bump on the desk no longer wakes it.</p></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal (Admin)</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>powercfg /requests</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>powercfg</code></td><td>Power settings and reports.</td></tr><tr><td><code>/requests</code></td><td>Lists what is keeping the PC awake right now.</td></tr></table></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>powercfg /devicequery wake_armed</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>/devicequery</code></td><td>Asks about devices.</td></tr><tr><td><code>wake_armed</code></td><td>Only those allowed to wake the PC.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="security-antivirus">
+<h1>Antivirus and a Defender scan</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Which antivirus is registered, whether Defender is on and current, and a quick scan.</p></div>
+<h2>Windows Security</h2><ol><li>Settings, <b>Privacy &amp; security</b>, <b>Windows Security</b>, <b>Virus &amp; threat protection</b>.</li><li>Check real-time protection is on and <b>Protection updates</b> are current.</li><li>Choose <b>Quick scan</b>. Read <b>Protection history</b> afterwards.</li></ol>
+<h2>Worked example</h2>
+<p>An entry in Protection history. The names and numbers are made up.</p>
+<pre class="sample">Threat quarantined                                   3/14 9:30 PM
+Severity: Severe
+
+Detected: Trojan:Win32/Example
+Status:   Quarantined
+Affected items:
+  file: C:\Users\sam\Downloads\free-game-setup.exe</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>Threat quarantined</td><td>It was locked away and cannot run.</td></tr><tr><td>Severity</td><td>How harmful that kind of threat is.</td></tr><tr><td>Detected</td><td>Type, platform and family name.</td></tr><tr><td>Affected items</td><td>Which file, and where it came from.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> It was caught in Downloads. Leave it quarantined and run a full scan. If it had already been opened, change important passwords from another device.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Another antivirus is listed</td><td>Defender stands aside. Scan with that program.</td></tr><tr><td>Two antivirus programs on</td><td>Keep one and uninstall the other.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="security-suspicious">
+<h1>Suspicious files, startup entries and tasks</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Programs disguised as documents, unsigned recent downloads, startup entries and scheduled tasks.</p></div>
+<h2>Show real file names</h2><ol><li>File Explorer, <b>View</b>, <b>Show</b>, <b>File name extensions</b>.</li><li>A file such as <code>invoice.pdf.exe</code> is a program. Do not open it.</li></ol>
+<h2>Check a signature</h2><ol><li>Right-click the program, <b>Properties</b>, <b>Digital Signatures</b> tab.</li><li>No tab means unsigned. That is not proof of harm, but know where it came from.</li></ol>
+<h2>Startup and tasks</h2><ol><li>Task Manager, <b>Startup apps</b>: look for names you do not know.</li><li>Press <b>Windows+R</b>, type <code>taskschd.msc</code>, open <b>Task Scheduler Library</b>.</li><li>To stop a task use <b>Disable</b>, not Delete.</li></ol>
+<h2>Worked example</h2>
+<p>A file and a task worth a second look. The names and numbers are made up.</p>
+<pre class="sample">Downloads folder, with file name extensions shown
+  holiday-photo.jpg.exe        Application      812 KB
+
+Task Scheduler
+  Name:     Updater
+  Trigger:  At log on
+  Action:   C:\Users\sam\AppData\Local\Temp\upd.exe</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>.jpg.exe</td><td>Only the last ending counts: this is a program.</td></tr><tr><td>Application</td><td>Windows calls it a program, not a picture.</td></tr><tr><td>Trigger</td><td>When the task runs.</td></tr><tr><td>Action</td><td>What it runs. Real software rarely runs from Temp.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Both are warning signs. Do not open the file. Disable the task, scan the PC, and get help if either comes back.</p></div>
+<h2>What it means</h2><div class="table-wrap"><table><tr><th>You see</th><th>It means</th></tr><tr><td>Something starting from Temp or Downloads</td><td>A common malware habit. Scan, and get help if it returns.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="security-ports-firewall">
+<h1>Open ports, firewall and remote access</h1><div class="admonition info"><p><b>What Vitals looks at.</b> Listening programs, the firewall, administrator prompts and Remote Desktop.</p></div>
+<h2>Open ports</h2><ol><li>Press the Windows key, type <b>Resource Monitor</b>.</li><li><b>Network</b> tab, open <b>Listening Ports</b>.</li></ol>
+<figure><img src="/images/help-vitals/resmon.webp" width="1280" height="330" loading="lazy" alt="Resource Monitor. Choose the Network tab (program list blanked here)."><figcaption>Resource Monitor. Choose the Network tab (program list blanked here).</figcaption></figure>
+<h2>Firewall</h2><ol><li>Windows Security, <b>Firewall &amp; network protection</b>: each network should be on.</li></ol>
+<figure><img src="/images/help-vitals/firewall.webp" width="1280" height="480" loading="lazy" alt="Each profile should say the firewall is on."><figcaption>Each profile should say the firewall is on.</figcaption></figure>
+<h2>Administrator prompts</h2><ol><li>Press the Windows key, type <b>UAC</b>. The second notch from the top is the normal setting.</li></ol>
+<h2>Remote Desktop</h2><ol><li>Settings, <b>System</b>, <b>Remote Desktop</b>: off unless you use it.</li></ol>
+<h2>Worked example</h2>
+<p>Lines from <code>netstat -ano</code>. The names and numbers are made up.</p>
+<pre class="sample">  Proto  Local Address      Foreign Address     State        PID
+  TCP    0.0.0.0:135        0.0.0.0:0           LISTENING    1024
+  TCP    127.0.0.1:5354     0.0.0.0:0           LISTENING    4120
+  TCP    0.0.0.0:3389       0.0.0.0:0           LISTENING    1388</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>0.0.0.0:port</td><td>Open to the network, if the firewall allows it.</td></tr><tr><td>127.0.0.1:port</td><td>Only programs on this PC can reach it.</td></tr><tr><td>LISTENING</td><td>Waiting for connections.</td></tr><tr><td>PID</td><td>The process. Find it in Task Manager, Details.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> 135 is normal Windows. 5354 is private to the PC. 3389 is Remote Desktop: if you do not use it, turn it off.</p></div>
+<h2>By command</h2><p>Right-click Start and choose <b>Terminal</b>, then type <code>cmd</code> and press Enter. Type this and press Enter:</p><pre><code>netstat -ano</code></pre><div class="table-wrap"><table><tr><th>Part</th><th>What it does</th></tr><tr><td><code>netstat</code></td><td>Lists network connections.</td></tr><tr><td><code>-a</code></td><td>Include listening ports.</td></tr><tr><td><code>-n</code></td><td>Show numbers, not names.</td></tr><tr><td><code>-o</code></td><td>Show the process ID. Match it in Task Manager's Details tab.</td></tr></table></div>
+
+</article>
+<article class="help-topic" id="vitals-results">
+<h1>Reading Vitals' results</h1>
+<div class="table-wrap"><table><tr><th>Result</th><th>Means</th></tr><tr><td>Passed</td><td>Nothing wrong was found by this check.</td></tr><tr><td>Needs a look</td><td>Not necessarily a fault. Read the text under it.</td></tr><tr><td>Problem found</td><td>Something is wrong and worth acting on.</td></tr><tr><td>Not checked</td><td>Vitals could not get an answer and does not guess. The text says why.</td></tr></table></div>
+<h2>PowerShell messages</h2><div class="table-wrap"><table><tr><th>Message</th><th>What to do</th></tr><tr><td>Blocked by your organization's rules, or restricted</td><td>A policy. Ask the IT department.</td></tr><tr><td>Missing, or stops with an error</td><td>Windows is damaged. See Repair damaged Windows files.</td></tr></table></div>
+<h2>Vitals will not start</h2><ul><li><b>Some files are missing or have been changed:</b> choose Repair. Check your antivirus history if it comes back.</li><li><b>This is an older copy:</b> run the newest setup.</li><li><b>Documents stays blank:</b> install Microsoft Edge WebView2 Runtime.</li></ul>
+<h2>Worked example</h2>
+<p>Two results from one card. The names and numbers are made up.</p>
+<pre class="sample">Needs a look    Checking memory usage
+                Memory is 91% used. Close some programs.
+
+Not checked     Checking drive temperatures
+                This drive doesn't report a temperature to Windows.</pre>
+<div class="table-wrap"><table><tr><th>Part</th><th>What it tells you</th></tr><tr><td>The status</td><td>How serious it is.</td></tr><tr><td>The check's name</td><td>What was looked at.</td></tr><tr><td>The text under it</td><td>What was found, or why nothing could be.</td></tr></table></div>
+<div class="admonition info"><p><b>Reading it.</b> Act on the first. The second is not a fault: that drive simply gives no answer.</p></div>
+
+</article>
+<article class="help-topic" id="vitals-security-checks">
+<h1>What the security checks do</h1>
+<p>They look and report. Apart from updating Defender's virus definitions when you ask, they change nothing and delete nothing.
+A yellow result means "worth a look", not "you are infected". "Run every check" runs all of the checks below and makes one report.</p>
+<!--security-->
+
+</article>
+<article class="help-topic" id="vitals-what-vitals-changes">
+<h1>What Vitals changes</h1>
+<p>Checks only read. Something changes only when you press a button for it, and it is written to the action log.</p>
+
+<h2>Fix buttons</h2>
+<table>
+<tr><th>Button</th><th>What it runs or does</th></tr>
+<tr><td>Flush DNS cache</td><td><code>ipconfig /flushdns</code>. Forgets saved website addresses so they are looked up again.</td></tr>
+<tr><td>Renew IP address</td><td><code>ipconfig /renew</code> on the network adapter in use. The connection can drop for a moment.</td></tr>
+<tr><td>Re-sync the clock</td><td><code>w32tm /resync /force</code>.</td></tr>
+<tr><td>Turn off Wi-Fi power saving</td><td>Sets the wireless adapter to maximum performance in the current power plan. It can be undone from the action log until you close Vitals.</td></tr>
+<tr><td>Clean temporary files, Free up disk space</td><td>Deletes files older than 24 hours from your Temp folder. Files in use are left.</td></tr>
+<tr><td>Clear browser caches</td><td>Empties the cache folders of Edge, Chrome, Firefox, Brave and Opera. Passwords, cookies and history are not touched. Close the browsers first.</td></tr>
+<tr><td>Update virus definitions</td><td><code>Update-MpSignature</code>, Defender's own update.</td></tr>
+</table>
+
+<h2>Safety checkpoint</h2>
+<p>"Create safety checkpoint" makes a Windows System Restore point. It needs System Restore to be turned on, and Windows may refuse a second one made soon after the first.</p>
+
+<h2>Tech Mode console</h2>
+<p>Tech Mode shows the commands behind each check, and its console runs whatever you type, with administrator rights. Only type or paste a command you understand.</p>
+
+<h2>Check and repair files</h2>
+<p>In Settings, under Maintenance. It closes Vitals, compares every program file with what this version shipped, and offers to download a fresh copy of the same version if any is missing or changed.</p>
+
+<h2>Debloat Windows</h2>
+<p>Nothing is chosen for you. Each item you tick is removed or switched off after you confirm, with a restore point made first.</p>
+<!--debloat-->
+
+</article>
+    </main>
+  </div>
+
+  <script src="/js/help.js"></script>
+  <script src="/js/cookie-notice.js" defer></script>
+</body>
+</html>

@@ -22,7 +22,10 @@
     <a href="/" class="nav-logo">
       <img class="logo-icon" src="/images/screenshots/rclogo.webp" alt="Ronin Citadel Logo">
     </a>
-    <div class="nav-center"><span class="nav-title">Help</span></div>
+    <div class="nav-center help-switch"><span class="nav-title">Help</span>
+      <a class="btn btn-primary" href="/help" aria-current="page">Server Manager</a>
+      <a class="btn btn-ghost" href="/help/vitals"><img src="/images/apps/vitals-logo.png" alt="">Ronin Vitals</a>
+    </div>
     <div class="nav-actions">
       <a href="/" class="btn btn-ghost">Home</a>
       <a href="/login" class="btn btn-primary">Open Portal</a>
@@ -59,8 +62,8 @@
 <p>Right-click the RSM shortcut and choose <strong>Run as administrator</strong>. It is needed to open firewall ports, and for some games such as Space Engineers. A green <strong>ADMIN</strong> badge at the top left shows it worked.</p>
 </div>
 <div class="admonition info">
-<p class="admonition-title">Versions marked Needs 1.12</p>
-<p>Versions 1.12 are test versions (beta). On the Releases page they are marked <strong>Pre-release</strong>. A part of these guides that needs one says so.</p>
+<p class="admonition-title">Parts marked Needs 1.12</p>
+<p>A part of these guides marked this way needs Server Manager 1.12 or newer. Update from 1.11 to get it.</p>
 </div>
 <h2 id="getting-started--2-look-around">2. Look around</h2>
 <p><img src="/images/help/app-home.webp" alt="The RSM home screen" width="1280" height="860" loading="lazy"></p>
@@ -313,7 +316,7 @@
 <h2 id="portal--alerts">Email alerts and webhooks</h2>
 <p>Open your organisation's page in Citadel and choose <strong>Email and webhooks</strong> under Alerts. Anyone who can see game servers can turn on email alerts for themselves: pick what to hear about and which servers. Several things at once arrive in one email, with no more than 10 a day.</p>
 <p>The owner can also add a <strong>webhook</strong>. Paste a Discord channel's webhook address to post alerts there without a bot, or the address of your own tool. Your own tool gets JSON signed as the Standard Webhooks specification describes, with a secret shown once when you add it. The address must be a public <code>https</code> address.</p>
-<p>Server alerts need Server Manager 1.12 beta. A PC going offline is noticed with any version.</p>
+<p>Server alerts need Server Manager 1.12 or newer. A PC going offline is noticed with any version.</p>
 <h2 id="portal--discord">Discord</h2>
 <p>Citadel can send your server alerts to Discord, and people can start, stop and restart servers from there. It needs a Discord bot that supports Citadel, and Server Manager 1.12.18 or newer.</p>
 <ol>
@@ -419,6 +422,19 @@
 <li>Times use this PC's clock. A time missed while the PC was off or asleep is skipped, not run late.</li>
 </ul>
 <p>The restart is backed up while the server is stopped.</p>
+<h2 id="upkeep--scheduled-messages-and-commands">Scheduled messages and commands</h2>
+<div class="admonition info">
+<p class="admonition-title">Needs Server Manager 1.12.46 or newer</p>
+</div>
+<p><strong>Add a schedule</strong> can also <strong>Send a message</strong> to players or <strong>Run a command</strong> in the server's console, such as <code>weather clear</code>. Choose <strong>every day</strong>, <strong>chosen days</strong>, <strong>once</strong> or <strong>every few hours</strong> (1 to 24).</p>
+<ul>
+<li>They are sent only while the server is running. A time missed is skipped.</li>
+<li>Every few hours counts from when the server starts.</li>
+<li>A message cannot contain <code>"</code>, <code>\</code> or <code>;</code>. Games that cannot show a message do not offer it.</li>
+<li>A command cannot make clickable text or contain a backslash, so a schedule can never put a link in front of your players to click.</li>
+<li>A command such as <code>stop</code> shuts the server down. Use a restart schedule instead.</li>
+<li>Set them up in Server Manager. Citadel does not show or change them, and saving its schedule list leaves them alone.</li>
+</ul>
 <h2 id="upkeep--games-that-cannot-warn-players">Games that cannot warn players</h2>
 <p>Some games have no command for a message, including Valheim, Satisfactory, Enshrouded, Icarus, Unturned, Arma Reforger, Abiotic Factor, Core Keeper, Soulmask and Sons of the Forest. Server Manager says so before you start a countdown. Tell your players another way.</p>
 <h2 id="upkeep--start-after-the-pc-restarts">Start after the PC restarts</h2>
@@ -439,7 +455,7 @@
 <article class="help-topic" id="history">
 <h1 id="history--history">History</h1>
 <div class="admonition info">
-<p class="admonition-title">Needs Server Manager 1.12.35 or newer (beta)</p>
+<p class="admonition-title">Needs Server Manager 1.12 or newer</p>
 </div>
 <p>Open a server and click the <strong>History</strong> tab. It shows what that server has been doing over the last <strong>24 hours</strong>, <strong>7 days</strong> or <strong>30 days</strong>.</p>
 <p><img src="/images/help/app-history.webp" alt="The History tab" width="949" height="998" loading="lazy"></p>
@@ -1198,7 +1214,7 @@
 <p>Click <strong>Shutdown</strong>. RSM saves the world, then shuts the server down. Use <strong>Force Kill</strong> only if the server is frozen: it closes without saving.</p>
 <div class="admonition warning">
 <p class="admonition-title">Wait for ARK to finish loading</p>
-<p>ARK takes about 2 to 3 minutes to load after <strong>Launch</strong>, and cannot save until it has. It is loaded when the console says <strong>advertising for join</strong> (the line "has successfully started!" comes much earlier). If you press <strong>Shutdown</strong> or <strong>Stop All</strong> before that, Server Manager 1.12.9-beta or newer asks first, because shutting down then closes it without saving. A shutdown or restart from Citadel, the API or a schedule does not ask. Saving at shutdown needs Server Manager 1.12.8-beta or newer.</p>
+<p>ARK takes about 2 to 3 minutes to load after <strong>Launch</strong>, and cannot save until it has. It is loaded when the console says <strong>advertising for join</strong> (the line "has successfully started!" comes much earlier). If you press <strong>Shutdown</strong> or <strong>Stop All</strong> before that, Server Manager 1.12 or newer asks first, because shutting down then closes it without saving. A shutdown or restart from Citadel, the API or a schedule does not ask. Saving at shutdown needs Server Manager 1.12 or newer.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Do not close ARK's own window</p>
@@ -2319,7 +2335,7 @@
 <p>RSM makes the admin password for you and uses it for its own buttons. It is shown on your server's screen with a <strong>Copy</strong> button. Do not share it.</p>
 <h3 id="palworld--commands">Commands</h3>
 <div class="admonition info">
-<p class="admonition-title">Needs Server Manager 1.12 or newer (beta)</p>
+<p class="admonition-title">Needs Server Manager 1.12 or newer</p>
 </div>
 <p>There are buttons for <strong>Server Info</strong>, <strong>List Players</strong>, <strong>Server Performance</strong>, <strong>Show Settings</strong>, <strong>Save World</strong>, <strong>Send Message</strong> and <strong>Kick Player</strong>, and you can type these in the command box:</p>
 <div class="table-wrap"><table>

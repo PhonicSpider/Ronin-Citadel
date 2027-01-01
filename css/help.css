@@ -9,6 +9,18 @@
   padding: var(--space-lg) var(--space-md) 64px;
   align-items: start;
 }
+.help-switch { display: flex; align-items: center; gap: 8px; }
+.help-switch img { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; }
+.help-topic pre { margin: 0 0 1em; padding: 10px 14px; overflow-x: auto; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: var(--radius-md); font-size: 0.9em; overflow-wrap: normal; }
+.help-topic figure { margin: 16px 0; }
+.help-topic figcaption { color: var(--text-muted); font-size: var(--font-sm); }
+@media (max-width: 800px) {
+  /* The switch gets its own line: there is no room beside the logo and buttons. */
+  .navbar { flex-wrap: wrap; height: auto; padding-block: 6px; row-gap: 6px; }
+  .navbar .logo-icon { height: 44px; }
+  .help-switch { position: static; transform: none; order: 3; width: 100%; justify-content: center; }
+  .help-switch .nav-title { display: none; }
+}
 .help-side {
   position: sticky;
   top: 80px;

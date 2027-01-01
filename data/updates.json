@@ -1,39 +1,53 @@
 {
   "updates": [
     {
+      "id": "server-manager-1-12",
+      "date": "2027-01-01",
+      "type": "feature",
+      "title": "Server Manager 1.12 is here",
+      "text": "The full 1.12 release is out. It brings the new server page, countdowns and schedules (messages and commands too), automatic game updates, server history, mods, four more games and updating itself from the sidebar. Download it from the Server Manager page on GitHub, or update from the one you have."
+    },
+    {
+      "id": "vitals-help",
+      "date": "2027-01-01",
+      "type": "feature",
+      "title": "Help pages for Ronin Vitals",
+      "text": "The help page now has a Ronin Vitals side: what each thing Vitals looks at means, and how to check or fix it in Windows yourself."
+    },
+    {
       "id": "email-and-webhook-alerts",
       "date": "2027-01-01",
       "type": "feature",
       "title": "Email alerts and webhooks",
-      "text": "On your organization page, choose to get an email when a server crashes or a PC goes offline. Owners can also send alerts to a Discord channel or their own tool with a webhook, with no bot needed. Server alerts need Server Manager 1.12 beta."
+      "text": "On your organization page, choose to get an email when a server crashes or a PC goes offline. Owners can also send alerts to a Discord channel or their own tool with a webhook, with no bot needed. Server alerts need Server Manager 1.12 or newer."
     },
     {
       "id": "server-history",
       "date": "2026-12-31",
       "type": "feature",
       "title": "Server history",
-      "text": "A server's page can show the last 30 days of players, time played, processor and memory use, crashes, start-up times and disk space. It is kept on your PC, and people who manage backups can clear it. It needs Server Manager beta 1.12.36 or newer."
+      "text": "A server's page can show the last 30 days of players, time played, processor and memory use, crashes, start-up times and disk space. It is kept on your PC, and people who manage backups can clear it. It needs Server Manager 1.12 or newer."
     },
     {
       "id": "automatic-updates",
       "date": "2026-12-31",
       "type": "feature",
       "title": "Automatic game updates",
-      "text": "On a server's Backups and schedule window, choose to update when no one is on or after a countdown. It needs Server Manager beta 1.12.27 or newer."
+      "text": "On a server's Backups and schedule window, choose to update when no one is on or after a countdown. It needs Server Manager 1.12 or newer."
     },
     {
       "id": "discord-integration",
       "date": "2026-12-31",
       "type": "feature",
       "title": "Discord alerts and server commands",
-      "text": "Organization owners can connect a Discord bot to get server alerts, and members can link their Discord account to start, stop or restart servers. It needs a bot that supports Citadel, and alerts need Server Manager beta 1.12.26 or newer."
+      "text": "Organization owners can connect a Discord bot to get server alerts, and members can link their Discord account to start, stop or restart servers. It needs a bot that supports Citadel, and alerts need Server Manager 1.12 or newer."
     },
     {
       "id": "restart-countdowns",
       "date": "2026-12-31",
       "type": "feature",
       "title": "Countdowns and schedules for restarts and updates",
-      "text": "Restart or update a server after a countdown that warns players, delay or cancel it, and set schedules. Scheduled restarts are free. It needs Server Manager beta 1.12.26 or newer."
+      "text": "Restart or update a server after a countdown that warns players, delay or cancel it, and set schedules. Scheduled restarts are free. It needs Server Manager 1.12 or newer."
     },
     {
       "id": "backup-email",
@@ -47,7 +61,7 @@
       "date": "2026-12-29",
       "type": "feature",
       "title": "ARK: Survival Ascended loading warning",
-      "text": "The server’s page now warns that ARK cannot save until it has finished loading, so stopping it too soon closes it without saving. Saving on stop needs Server Manager 1.12 beta."
+      "text": "The server’s page now warns that ARK cannot save until it has finished loading, so stopping it too soon closes it without saving. Saving on stop needs Server Manager 1.12 or newer."
     },
     {
       "id": "organization-roles",
@@ -82,42 +96,42 @@
       "date": "2026-12-27",
       "type": "feature",
       "title": "See who is on a server",
-      "text": "A server's page lists who is playing. Admins and owners can open a player to see their details and act on them. Needs Server Manager 1.12 beta."
+      "text": "A server's page lists who is playing. Admins and owners can open a player to see their details and act on them. Needs Server Manager 1.12 or newer."
     },
     {
       "id": "quick-actions-values",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Quick actions that need a name or value",
-      "text": "A command that needs a player name or a value now goes to the command box for you to fill in, and a long list of commands scrolls. Needs Server Manager 1.12 beta."
+      "text": "A command that needs a player name or a value now goes to the command box for you to fill in, and a long list of commands scrolls. Needs Server Manager 1.12 or newer."
     },
     {
       "id": "backups-schedule",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Backups, schedule and game updates",
-      "text": "Set automatic backups and daily restarts, update a game, and (owners) restore a backup from a server's page. Needs Server Manager 1.12 beta."
+      "text": "Set automatic backups and daily restarts, update a game, and (owners) restore a backup from a server's page. Needs Server Manager 1.12 or newer."
     },
     {
       "id": "activity-log",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Activity log on each server",
-      "text": "A new tab beside the console shows who did what to the server, and what Server Manager did by itself. The Server Manager entries need Server Manager 1.12 beta."
+      "text": "A new tab beside the console shows who did what to the server, and what Server Manager did by itself. The Server Manager entries need Server Manager 1.12 or newer."
     },
     {
       "id": "add-server",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Add and remove game servers from the portal",
-      "text": "Owners can install a new game server on their PC, and remove one, with or without its files. Turn it on in Server Manager first; it is off by default. Needs Server Manager 1.12 beta."
+      "text": "Owners can install a new game server on their PC, and remove one, with or without its files. Turn it on in Server Manager first; it is off by default. Needs Server Manager 1.12 or newer."
     },
     {
       "id": "settings-files",
       "date": "2026-12-27",
       "type": "feature",
       "title": "Edit server settings files",
-      "text": "Owners can edit a game server's settings files from its page, and can allow admins too. Turn it on in Server Manager first; it is off by default. Needs Server Manager 1.12 beta."
+      "text": "Owners can edit a game server's settings files from its page, and can allow admins too. Turn it on in Server Manager first; it is off by default. Needs Server Manager 1.12 or newer."
     },
     {
       "id": "machines-page",

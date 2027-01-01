@@ -181,7 +181,7 @@
     if (!got) return;
     data = got;
     $('view').replaceChildren(emailCard(), ...(data.webhooks ? [webhookCard()] : []),
-      para('Server alerts need Server Manager 1.12 beta. PC offline works with any version.', 'al-note al-wide'));
+      para('Server alerts need Server Manager 1.12 or newer. PC offline works with any version.', 'al-note al-wide'));
   }
 
   initShell('orgs', async function (_user, orgSlug) {
