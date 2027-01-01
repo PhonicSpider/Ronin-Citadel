@@ -646,6 +646,24 @@ button.tile, .tile-add { font: inherit; text-align: left; }
 .as-body[hidden], .as-fields[hidden], .up-auto [hidden] { display: none; }
 .up-list { list-style: none; margin: 0; padding: 0; }
 .up-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 6px 0; border-bottom: 1px solid var(--border); }
+.as-dialog [hidden] { display: none; }
+.up-tabs { display: flex; gap: var(--space-xs); border-bottom: 1px solid var(--border-2); }
+.up-tab { font: inherit; cursor: pointer; padding: 8px 14px; color: var(--text-muted); background: none; border: 0; border-bottom: 2px solid transparent; }
+.up-tab[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--red); font-weight: 700; }
+.up-list li.up-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: var(--space-sm); padding: 10px 0; }
+.up-row .btn { padding: 6px 10px; min-height: 0; font-size: var(--font-xs); }
+.up-tag { font-size: var(--font-xs); font-weight: 700; text-align: center; padding: 3px 0; color: var(--text-muted); border: 1px solid var(--border-2); border-radius: var(--radius-md); }
+.up-tag.is-typed { color: var(--cyan); border-color: var(--cyan); }
+.up-mid b, .up-mid small { display: block; overflow-wrap: anywhere; }
+.up-edit { min-height: 0; overflow-y: auto; }
+.up-seg { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.up-pick { font: inherit; cursor: pointer; padding: 8px 12px; color: var(--text-muted); background: none; border: 1px solid var(--border-2); border-radius: var(--radius-md); }
+.up-pick[aria-pressed="true"] { color: var(--text); background: var(--red); border-color: var(--red); font-weight: 700; }
+.up-label { font-size: var(--font-sm); font-weight: 700; }
+.up-counted { display: flex; justify-content: space-between; gap: var(--space-sm); }
+.up-sum { margin: 0; padding: 10px 14px; border-left: 3px solid var(--cyan); background: var(--bg); }
+.up-foot { justify-content: space-between; }
+@media (max-width: 600px) { .up-list li.up-row { grid-template-columns: 1fr; } .up-tag { width: 92px; } }
 
 /* ── Dockable panels (dock.js): a server's page and a machine's overview ── */
 .page-wrap:has(> #dock:not([hidden])) { max-width: none; }
