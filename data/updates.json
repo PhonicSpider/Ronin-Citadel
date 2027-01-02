@@ -5,7 +5,7 @@
       "date": "2027-01-01",
       "type": "feature",
       "title": "A game server's files, from the website",
-      "text": "Open a server and choose Files to look through its folder, download, upload, make folders, rename and delete. Only the owner can, until they give the permission. Turn it on in Server Manager with Allow file access from Citadel. Needs Server Manager 1.12.57 beta."
+      "text": "Open a server and choose Files to look through its folder, download, upload, make folders, rename and delete. Only the owner can, until they give the permission. Turn it on in Server Manager with Allow file access from Citadel. Needs Server Manager 1.12.57."
     },
     {
       "id": "access-limits",

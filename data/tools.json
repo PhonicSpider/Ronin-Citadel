@@ -138,7 +138,7 @@
           },
           {
             "title": "Your server files",
-            "desc": "Browse, upload, download, rename and delete them from Citadel. Off until you allow it. Needs the 1.12.57 beta."
+            "desc": "Browse, upload, download, rename and delete them from Citadel. Off until you allow it. Needs Server Manager 1.12.57."
           },
           {
             "title": "REST API",

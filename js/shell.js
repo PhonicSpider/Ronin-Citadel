@@ -63,7 +63,7 @@ function showConsentGate(user) {
     if (news.includes('files')) {
       heading('files');
       paragraph('Open a server and choose ', strong('Files'), '. It is for the owner and anyone they give permission, and stays off until ',
-        strong('Allow file access from Citadel'), ' is turned on in Server Manager (1.12.57 beta or newer).');
+        strong('Allow file access from Citadel'), ' is turned on in Server Manager (1.12.57 or newer).');
       paragraph('Files you move pass through Citadel without being stored. The activity log keeps their names and sizes.');
     }
     paragraph('Please read and accept the new privacy changes that go with ', news.length > 1 ? 'them.' : 'it.');
