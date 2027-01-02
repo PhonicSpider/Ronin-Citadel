@@ -19,7 +19,7 @@
       "date": "2027-01-01",
       "type": "feature",
       "title": "Scheduled messages and commands, and a tidier schedule window",
-      "text": "A server's Backups and schedule window now has tabs. You can also schedule a message to players or a console command, every day, on chosen days, once or every few hours. Commands need permission to use the console. Messages and commands need the Server Manager 1.12.50 beta or newer."
+      "text": "A server's Backups and schedule window now has tabs. You can also schedule a message to players or a console command, every day, on chosen days, once or every few hours. Commands need permission to use the console. Messages and commands need Server Manager 1.12.57 or newer."
     },
     {
       "id": "server-manager-1-12",
