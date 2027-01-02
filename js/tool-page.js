@@ -166,6 +166,25 @@ function render() {
       </div>`;
   }
 
+  // One row for each group of features: its picture on one side, the list on the
+  // other, swapping sides down the page as on the home page.
+  function buildRow(r, i) {
+    return `
+      <section class="tool-row${i % 2 ? ' tool-row--flip' : ''}">
+        <div class="tool-row-in">
+          <figure class="tool-shot">
+            ${zoomable(`/${r.img}`, `<img src="/${r.img}" alt="${r.caption}" loading="lazy">`)}
+            <figcaption class="screenshot-caption">${r.caption}</figcaption>
+          </figure>
+          <div>
+            <div class="tool-row-kick">${r.kick}</div>
+            <h2 class="tool-row-title">${r.title}</h2>
+            <ul class="tool-row-list">${r.items.map(f => `<li><strong>${f.title}</strong><span>${f.desc}</span></li>`).join('')}</ul>
+          </div>
+        </div>
+      </section>`;
+  }
+
   // Build the download / info panel at the bottom
   function buildInfoPanel(t) {
     if (t.type === 'feature' && !t.badge) {
@@ -206,9 +225,16 @@ function render() {
       </div>`;
   }
 
-  bodyEl.innerHTML = `
+  const intro = `<p class="tool-desc">${tool.desc}</p>`;
+  bodyEl.innerHTML = tool.rows
+    ? `
+    <div class="tool-container tool-container--intro">${intro}</div>
+    ${tool.rows.map(buildRow).join('')}
+    <div class="tool-container">${buildInfoPanel(tool)}</div>
+  `
+    : `
     <div class="tool-container">
-      <p class="tool-desc">${tool.desc}</p>
+      ${intro}
 
       <div class="tool-section-label">Features</div>
       <div class="tool-features-grid">

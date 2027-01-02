@@ -338,6 +338,88 @@
   color: var(--text-dim);
 }
 
+/* ── Rows: a picture beside a list, swapping sides ──────────────────────── */
+.tool-container--intro { max-width: 1120px; padding: 36px 22px 0; }
+.tool-container--intro .tool-desc { margin-bottom: 24px; }
+
+.tool-row { padding: 44px 0; }
+.tool-row:nth-of-type(even) {
+  background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+  border-block: 1px solid var(--border);
+}
+.tool-row-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.tool-row--flip .tool-shot { order: 2; }
+
+.tool-shot {
+  margin: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.tool-shot a { display: block; cursor: zoom-in; }
+.tool-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.tool-row-kick {
+  font-size: var(--tool-text-label);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b96ff;
+}
+.tool-row-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 6px 0 20px;
+}
+.tool-row-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  list-style: none;
+  padding: 0;
+
+  & li { position: relative; padding-left: 16px; }
+  & li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red-text);
+  }
+  & strong { display: block; font-size: var(--tool-text-md); color: var(--text); }
+  & span { display: block; font-size: 13px; line-height: 1.5; color: var(--text-dim); }
+}
+
+@media (max-width: 900px) {
+  .tool-row-in { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .tool-row--flip .tool-shot { order: 0; }
+}
+@media (max-width: 560px) {
+  .tool-row-list { grid-template-columns: 1fr; }
+}
+/* The logo is the app's own picture, so it is shown larger than an emoji was. */
+.tool-hero--rsm .tool-hero-logo { width: 120px; height: 120px; margin-bottom: 12px; }
+
 /* ── Info / download panel ───────────────────────────────────────────────── */
 .tool-info-panel {
   background: var(--bg-2);

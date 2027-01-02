@@ -8,54 +8,143 @@
     "eyebrow": "Server Management",
     "tagline": "Full control over your game servers, from anywhere.",
     "icon": "⚡",
+    "iconImg": "images/apps/server-manager-logo.png",
     "type": "app",
-    "desc": "Ronin Server Manager is a desktop application for managing game server processes on a Windows dedicated server. Start, stop, and restart servers, stream live console output, and monitor CPU and RAM in real time. It works standalone, and can connect to the Ronin Citadel portal for console viewing and firewall control from a browser.",
+    "desc": "A free Windows app that installs, runs and looks after your game servers. It works on its own, and connects to Ronin Citadel when you want it in a browser, on your computer or your phone.",
     "platform": "Windows 10 / 11",
     "requires": "Nothing extra (installer)",
     "version": "1.11.0",
     "size": "~118 MB",
     "download": "https://github.com/PhonicSpider/Ronin-Server-Manager/releases/latest",
     "github": "https://github.com/PhonicSpider/Ronin-Server-Manager",
-    "screenshots": [
+    "rows": [
       {
-        "src": "images/apps/rsm-overview.webp",
-        "caption": "Ronin Server Manager: CPU, RAM and the boot log across all your servers."
+        "kick": "Set up",
+        "title": "Set up your servers",
+        "img": "images/help/app-game-grid.webp",
+        "caption": "Pick a game to install",
+        "items": [
+          {
+            "title": "28 games",
+            "desc": "Pick a game, fill in a short form, and it downloads and starts."
+          },
+          {
+            "title": "Servers you already have",
+            "desc": "Add an existing folder. Worlds and settings are kept."
+          },
+          {
+            "title": "Firewall ports",
+            "desc": "Opens the ports a game needs. Needs Administrator."
+          },
+          {
+            "title": "Mods",
+            "desc": "Paste a mod ID, for games that take one."
+          }
+        ]
       },
       {
-        "src": "images/apps/portal-servers.webp",
-        "caption": "The same servers in the Citadel Portal, from any browser. Sample data."
-      }
-    ],
-    "features": [
-      {
-        "icon": "▶",
-        "title": "Process Control",
-        "desc": "Start, stop, and restart game server processes with a single click. No command line required."
+        "kick": "Run",
+        "title": "Run them",
+        "img": "images/help/app-manager.webp",
+        "caption": "One server: console, players and actions",
+        "items": [
+          {
+            "title": "Start, stop, restart",
+            "desc": "One click, with automatic restart after a crash."
+          },
+          {
+            "title": "Live console",
+            "desc": "Read the output and send commands."
+          },
+          {
+            "title": "Quick actions",
+            "desc": "Save, set the time, announce: buttons for each game."
+          },
+          {
+            "title": "Players",
+            "desc": "See who is on. Kick, ban or make admin, where the game allows."
+          },
+          {
+            "title": "Countdowns",
+            "desc": "Warn players in game before a restart or update."
+          },
+          {
+            "title": "Schedules",
+            "desc": "Restarts, updates, backups, messages and commands."
+          }
+        ]
       },
       {
-        "icon": "⌨",
-        "title": "Live Console",
-        "desc": "Stream real-time console output for any server. Send commands and read responses directly from the UI."
+        "kick": "Look after",
+        "title": "Look after them",
+        "img": "images/help/app-upkeep.webp",
+        "caption": "Backups and schedules",
+        "items": [
+          {
+            "title": "Backups and restore",
+            "desc": "Per server, on a timer, keeping as many as you choose."
+          },
+          {
+            "title": "Game updates",
+            "desc": "One click, or on its own when you choose."
+          },
+          {
+            "title": "Move to a new PC",
+            "desc": "One file holds your servers, settings and worlds."
+          },
+          {
+            "title": "Updates itself",
+            "desc": "A button appears when a new version is out."
+          }
+        ]
       },
       {
-        "icon": "📊",
-        "title": "Resource Monitor",
-        "desc": "Live CPU and RAM usage per server, updated in real time so you can catch runaway processes before they impact players."
+        "kick": "Watch",
+        "title": "Keep an eye on things",
+        "img": "images/help/app-history.webp",
+        "caption": "30 days of history",
+        "items": [
+          {
+            "title": "Live usage",
+            "desc": "CPU, memory and connections for each server."
+          },
+          {
+            "title": "30 days of history",
+            "desc": "Players, load, crashes, start-up time and disk space."
+          },
+          {
+            "title": "PC health",
+            "desc": "Disk space, sleep settings, firewall and unexpected shutdowns."
+          },
+          {
+            "title": "Why it will not load",
+            "desc": "Clearer reasons when a server does not start."
+          }
+        ]
       },
       {
-        "icon": "🔌",
-        "title": "REST API",
-        "desc": "Built-in API server exposes RSM functions over HTTP to tools on the same machine, or on your network if you turn that on."
-      },
-      {
-        "icon": "⚙",
-        "title": "Multi-Server",
-        "desc": "Manage any number of game servers from a single RSM instance. Each server runs as an independent managed process."
-      },
-      {
-        "icon": "📁",
-        "title": "Server Profiles",
-        "desc": "Store startup commands and working directories per server. Launch with one click every time."
+        "kick": "From anywhere",
+        "title": "Reach them from anywhere",
+        "img": "images/apps/portal-dashboard.webp",
+        "caption": "Your servers in Citadel, on a computer and a phone. Sample data.",
+        "items": [
+          {
+            "title": "Ronin Citadel",
+            "desc": "Connect with one code and manage your servers from any browser."
+          },
+          {
+            "title": "Works on your phone",
+            "desc": "Check on a server, restart it or read its console away from home."
+          },
+          {
+            "title": "Your server files",
+            "desc": "Browse, upload, download, rename and delete them from Citadel. Off until you allow it. Needs the 1.12.57 beta."
+          },
+          {
+            "title": "REST API",
+            "desc": "For your own tools. Stays on this PC unless you open it."
+          }
+        ]
       }
     ]
   },
