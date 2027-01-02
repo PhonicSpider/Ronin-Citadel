@@ -39,6 +39,7 @@
     { id: 'player-actions', permission: 'players.act' },
     { id: 'force-kill', permission: 'servers.force_kill' },
     { id: 'auto-restart', permission: 'servers.auto_restart' },
+    { id: 'files', permission: 'files.view' },
   ];
 
   // The API allows 300 requests per 15 minutes, so an open page has to be sparing:
@@ -457,6 +458,11 @@
     'server.command': 'sent a command to', 'server.backup': 'started a backup of',
     'server.kill': 'force killed', 'server.autorestart': 'changed auto-restart for',
     'server.player_action': 'used a player action on',
+    'files.downloaded': 'downloaded a file from this server',
+    'files.uploaded': 'uploaded a file to this server',
+    'files.folder_made': 'made a folder on this server',
+    'files.renamed': 'renamed a file on this server',
+    'files.deleted': 'deleted a file on this server',
     'firewall.add': 'added a firewall rule', 'firewall.remove': 'removed a firewall rule', 'firewall.toggle': 'changed a firewall rule',
     'system.restart': 'restarted Server Manager', 'config.saved': 'saved a settings file',
     'server.install_started': 'started installing', 'server.uninstalled': 'removed', 'server.uninstall_failed': 'could not remove',
@@ -647,6 +653,10 @@
         if (!allowed) return needs();
         window.RC_settingsFiles.open(machine(), server);
       }, `settings-${server.id}`));
+      parts.push(button(can('files') ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Files', () => {
+        if (!can('files')) return needs();
+        window.RC_files.open(machine(), server, permitted('files.manage'));
+      }, `files-${server.id}`));
       parts.push(button(can('upkeep') ? 'btn btn-ghost' : 'btn btn-ghost is-locked', 'Backups and schedule', () => {
         if (!can('upkeep')) return needs('upkeep');
         window.RC_upkeep.open(machine(), server, stateOf(server) === 'offline', can('restore'));

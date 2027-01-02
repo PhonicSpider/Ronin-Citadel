@@ -20,8 +20,9 @@ function showConsentGate(user) {
   card.setAttribute('aria-modal', 'true');
   card.setAttribute('aria-labelledby', 'consentGateTitle');
 
-  // Someone who accepted an earlier version is told what is new (termsNotice).
-  const announce = user.termsNotice === 'email-alerts';
+  // Someone who accepted an earlier version is told what is new since then.
+  const news = (user.termsNotices ?? []).filter(function (id) { return id === 'email-alerts' || id === 'files'; });
+  const announce = news.length > 0;
   if (announce) {
     const logo = document.createElement('img');
     logo.className = 'consent-gate-logo';
@@ -33,7 +34,8 @@ function showConsentGate(user) {
   const title = document.createElement('h2');
   title.id = 'consentGateTitle';
   title.className = 'consent-gate-title';
-  title.textContent = announce ? 'Email alerts are now active' : 'Before you continue';
+  const titles = { 'email-alerts': 'Email alerts are now active', files: 'Server files are now on the website' };
+  title.textContent = !announce ? 'Before you continue' : news.length > 1 ? 'New on Ronin Citadel' : titles[news[0]];
   card.appendChild(title);
 
   function paragraph(...parts) {
@@ -48,11 +50,23 @@ function showConsentGate(user) {
     return b;
   }
 
+  function heading(id) {
+    if (news.length > 1) paragraph(strong(titles[id]));
+  }
   if (announce) {
-    paragraph('To use them, open ', strong('Organizations'), ', pick yours, and choose ', strong('Email and webhooks'),
-      ' under Alerts. Choose what to hear about and press ', strong('Turn on'), '. Nothing is sent until you do.');
-    paragraph('If you don’t see Alerts there, your role doesn’t include it.');
-    paragraph('Please read and accept the new privacy changes that go with it.');
+    if (news.includes('email-alerts')) {
+      heading('email-alerts');
+      paragraph('To use them, open ', strong('Organizations'), ', pick yours, and choose ', strong('Email and webhooks'),
+        ' under Alerts. Choose what to hear about and press ', strong('Turn on'), '. Nothing is sent until you do.');
+      paragraph('If you don’t see Alerts there, your role doesn’t include it.');
+    }
+    if (news.includes('files')) {
+      heading('files');
+      paragraph('Open a server and choose ', strong('Files'), '. It is for the owner and anyone they give permission, and stays off until ',
+        strong('Allow file access from Citadel'), ' is turned on in Server Manager (1.12.57 beta or newer).');
+      paragraph('Files you move pass through Citadel without being stored. The activity log keeps their names and sizes.');
+    }
+    paragraph('Please read and accept the new privacy changes that go with ', news.length > 1 ? 'them.' : 'it.');
   } else {
     paragraph(user.needsBirthday
       ? 'Please confirm your age and accept our Terms of Service and Privacy Policy to keep using Ronin Citadel.'
